@@ -1,0 +1,34 @@
+import { getErpAuthSessionContext } from "@/features/auth/services/auth-service";
+import { getFinancialIntelligenceWorkspaceSnapshot } from "@/features/reports/services/financial-intelligence-service";
+import { ErpAppShell } from "@/components/layout/erp-app-shell";
+import { FinancialIntelligenceHub } from "@/features/reports/components/financial-intelligence-hub";
+import { CostAccountingHub } from "@/features/cost-centers/components/cost-accounting-hub";
+
+export default async function AnalyticsPage() {
+  const authContext = await getErpAuthSessionContext();
+  const workspace = await getFinancialIntelligenceWorkspaceSnapshot({
+    activeCompanyId: authContext.activeCompanyId,
+    memberships: authContext.memberships,
+  });
+
+  return (
+    <ErpAppShell
+      memberships={authContext.memberships}
+      activeCompanyId={authContext.activeCompanyId}
+      isDatabaseConnected={authContext.areCoreTablesPresent}
+      userEmail={authContext.user?.email ?? null}
+    >
+      <div className="space-y-8">
+        <FinancialIntelligenceHub
+          authContext={authContext}
+          workspace={workspace}
+          initialTab="analytics"
+        />
+        <CostAccountingHub
+          authContext={authContext}
+          snapshot={workspace.costSnapshot}
+        />
+      </div>
+    </ErpAppShell>
+  );
+}

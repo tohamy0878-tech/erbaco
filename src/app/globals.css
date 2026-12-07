@@ -1,0 +1,310 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222.2 47.4% 11.2%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 47.4% 11.2%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 47.4% 11.2%;
+    /* Pyramakerz Signature Vibrant Orange (#F97316 / #EA580C) */
+    --primary: 21 90% 48%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 38% 95.5%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 33% 96%;
+    --muted-foreground: 215.4 16.3% 43%;
+    --accent: 24 100% 96.5%;
+    --accent-foreground: 21 90% 38%;
+    --destructive: 0 84.2% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214.3 28% 89.5%;
+    --input: 214.3 28% 87%;
+    --ring: 21 90% 48%;
+    --radius: 0.75rem;
+    --chart-1: 21 90% 48%;
+    --chart-2: 221.2 83.2% 45%;
+    --chart-3: 160 84% 39%;
+    --chart-4: 38 92% 50%;
+    --chart-5: 258 75% 58%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 6.5%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 6.5%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 21 90% 52%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 21 90% 52%;
+    --chart-1: 21 90% 52%;
+    --chart-2: 220 70% 50%;
+    --chart-3: 160 60% 45%;
+    --chart-4: 30 80% 55%;
+    --chart-5: 280 65% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-orange-500/15 selection:text-orange-950;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Prioritize Cairo font cleanly when Arabic RTL is active */
+  html[dir="rtl"] body {
+    font-family: var(--font-arabic), var(--font-sans), system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Refined enterprise scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(214.3 25% 82%);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(215 20% 66%);
+  }
+}
+
+/* ============================================================================
+   GPU-COMPOSITED ENTERPRISE MOTION SYSTEM (60FPS, ZERO JS OVERHEAD)
+   ============================================================================ */
+@keyframes erpPageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes erpFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes erpSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes erpSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes erpFloatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.03);
+  }
+}
+
+@keyframes erpFloatReverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, 10px, 0) scale(0.97);
+  }
+}
+
+@keyframes erpPulseHalo {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes erpSheen {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+@layer utilities {
+  .erp-card-shadow {
+    box-shadow:
+      0 1px 2px 0 rgba(15, 23, 42, 0.04),
+      0 2px 6px -1px rgba(15, 23, 42, 0.04);
+  }
+  .erp-card-shadow-hover {
+    box-shadow:
+      0 14px 28px -10px rgba(15, 23, 42, 0.1),
+      0 4px 12px -4px rgba(234, 88, 12, 0.08);
+  }
+  .erp-hero-grid {
+    background-image: radial-gradient(
+      rgba(255, 255, 255, 0.09) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+  .erp-surface-mesh {
+    background-image:
+      radial-gradient(at 0% 0%, rgba(249, 115, 22, 0.06) 0px, transparent 42%),
+      radial-gradient(at 100% 0%, rgba(15, 23, 42, 0.04) 0px, transparent 40%);
+  }
+
+  /* Page & section animations */
+  .erp-page-enter {
+    animation: erpPageEnter 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .erp-fade-up {
+    animation: erpFadeUp 0.44s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .erp-delay-1 {
+    animation-delay: 60ms;
+  }
+  .erp-delay-2 {
+    animation-delay: 120ms;
+  }
+  .erp-delay-3 {
+    animation-delay: 180ms;
+  }
+  .erp-delay-4 {
+    animation-delay: 240ms;
+  }
+
+  /* Automatic staggered entrance for grids & cards */
+  .erp-stagger > * {
+    animation: erpFadeUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .erp-stagger > *:nth-child(1) { animation-delay: 30ms; }
+  .erp-stagger > *:nth-child(2) { animation-delay: 80ms; }
+  .erp-stagger > *:nth-child(3) { animation-delay: 130ms; }
+  .erp-stagger > *:nth-child(4) { animation-delay: 180ms; }
+  .erp-stagger > *:nth-child(5) { animation-delay: 230ms; }
+  .erp-stagger > *:nth-child(6) { animation-delay: 280ms; }
+  .erp-stagger > *:nth-child(7) { animation-delay: 330ms; }
+  .erp-stagger > *:nth-child(8) { animation-delay: 380ms; }
+  .erp-stagger > *:nth-child(9) { animation-delay: 430ms; }
+  .erp-stagger > *:nth-child(10) { animation-delay: 480ms; }
+
+  /* Circular Logo Orbital Animations */
+  .erp-spin-slow {
+    animation: erpSpinSlow 14s linear infinite;
+  }
+  .erp-spin-reverse {
+    animation: erpSpinReverse 22s linear infinite;
+  }
+  .erp-float-slow {
+    animation: erpFloatSlow 7s ease-in-out infinite;
+  }
+  .erp-float-reverse {
+    animation: erpFloatReverse 9s ease-in-out infinite;
+  }
+  .erp-pulse-halo {
+    animation: erpPulseHalo 3.4s ease-in-out infinite;
+  }
+
+  /* Subtle glossy sheen hover button */
+  .erp-btn-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+  .erp-btn-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.28),
+      transparent
+    );
+    transform: translateX(-140%) skewX(-20deg);
+    pointer-events: none;
+  }
+  .erp-btn-sheen:hover::after {
+    animation: erpSheen 0.85s ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .erp-page-enter,
+  .erp-fade-up,
+  .erp-stagger > *,
+  .erp-spin-slow,
+  .erp-spin-reverse,
+  .erp-float-slow,
+  .erp-float-reverse,
+  .erp-pulse-halo {
+    animation: none !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  aside,
+  header,
+  footer {
+    display: none !important;
+  }
+}
