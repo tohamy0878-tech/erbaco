@@ -6,8 +6,6 @@ import { useRouter } from "next/navigation";
 import { z } from "zod";
 import {
   AlertTriangle,
-  ArrowLeft,
-  ArrowRight,
   BarChart3,
   Building2,
   Eye,
@@ -35,7 +33,7 @@ const loginSchema = z.object({
 });
 
 export function LoginForm({ isEnvConfigured }: { isEnvConfigured: boolean }) {
-  const { t, dir, locale } = useLocale();
+  const { t, locale } = useLocale();
   const isAr = locale === "ar";
   const router = useRouter();
   const [mode, setMode] = React.useState<"signin" | "signup">("signin");
@@ -47,6 +45,16 @@ export function LoginForm({ isEnvConfigured }: { isEnvConfigured: boolean }) {
   const [successMessage, setSuccessMessage] = React.useState<string | null>(
     null
   );
+
+  function getPostLoginTarget(): string {
+    if (typeof window === "undefined") return "/";
+    const params = new URLSearchParams(window.location.search);
+    const nextParam = params.get("next");
+    if (nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//")) {
+      return nextParam;
+    }
+    return "/";
+  }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -83,7 +91,7 @@ export function LoginForm({ isEnvConfigured }: { isEnvConfigured: boolean }) {
         }
 
         if (data.session) {
-          router.push("/");
+          router.push(getPostLoginTarget());
           router.refresh();
           return;
         }
@@ -107,7 +115,7 @@ export function LoginForm({ isEnvConfigured }: { isEnvConfigured: boolean }) {
         return;
       }
 
-      router.push("/");
+      router.push(getPostLoginTarget());
       router.refresh();
     } catch (err) {
       setErrorMessage(
@@ -117,8 +125,6 @@ export function LoginForm({ isEnvConfigured }: { isEnvConfigured: boolean }) {
       setIsSubmitting(false);
     }
   }
-
-  const BackIcon = dir === "rtl" ? ArrowRight : ArrowLeft;
 
   const pillars = [
     {
@@ -247,13 +253,12 @@ export function LoginForm({ isEnvConfigured }: { isEnvConfigured: boolean }) {
       <div className="relative lg:col-span-6 xl:col-span-5 flex flex-col justify-between p-6 sm:p-10 bg-gradient-to-b from-slate-50 via-white to-orange-50/35 erp-surface-mesh">
         {/* Top bar */}
         <div className="flex items-center justify-between erp-fade-up">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors"
-          >
-            <BackIcon className="h-4 w-4" />
-            <span>{t.auth.backToWorkspace}</span>
-          </Link>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200/80 bg-orange-50/80 px-3 py-1 text-[11px] font-bold text-orange-700">
+            <ShieldCheck className="h-3.5 w-3.5" />
+            <span>
+              {isAr ? "بوابة الدخول الآمنة" : "Secure Enterprise Portal"}
+            </span>
+          </span>
           <LanguageToggle />
         </div>
 

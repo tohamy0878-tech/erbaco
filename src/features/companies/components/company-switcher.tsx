@@ -73,13 +73,9 @@ export function CompanySwitcher({
         <span className="font-medium text-slate-700">
           {!isDatabaseConnected
             ? t.companySwitcher.awaitingDatabaseConnection
-            : isAuthenticated
-              ? locale === "ar"
-                ? "لا توجد شركة نشطة"
-                : "No Active Company"
-              : locale === "ar"
-                ? "وضع الاستعراض العام"
-                : "Guest Mode"}
+            : locale === "ar"
+              ? "لا توجد شركة نشطة"
+              : "No Active Company"}
         </span>
         {isAuthenticated && (
           <Button

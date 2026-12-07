@@ -99,12 +99,12 @@ export function ResetPasswordForm() {
       <div className="w-full max-w-md space-y-4 erp-fade-up">
         <div className="flex items-center justify-between">
           <Link
-            href="/"
+            href="/login"
             className="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors"
           >
             <BackIcon className="h-4 w-4" />
             <span>
-              {isAr ? "العودة للوحة الرئيسية" : "Back to Dashboard"}
+              {isAr ? "العودة لتسجيل الدخول" : "Back to Sign In"}
             </span>
           </Link>
           <LanguageToggle />
