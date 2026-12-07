@@ -4,6 +4,9 @@
 
 @layer base {
   :root {
+    --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+    --font-arabic: "Cairo", "Inter", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     --background: 210 40% 98%;
     --foreground: 222.2 47.4% 11.2%;
     --card: 0 0% 100%;
