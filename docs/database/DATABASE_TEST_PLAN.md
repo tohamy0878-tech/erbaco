@@ -1,0 +1,20 @@
+# Multi-Company Financial ERP — PostgreSQL Database Test Plan
+
+All tests in [scripts/test-phase2-schema.sql](../../scripts/test-phase2-schema.sql) execute inside an explicit `BEGIN; ... ROLLBACK;` transaction block so that every constraint, trigger, and RPC invariant can be verified against a live PostgreSQL instance with zero residual test data.
+
+---
+
+## Test Suite Matrix (14 Core Financial & Security Rules)
+
+| Test ID | Rule Verified | Test Scenario | Expected PostgreSQL Outcome |
+| :--- | :--- | :--- | :--- |
+| **T-01** | **Rule 1 & 2**: Cross-Company Composite FK Isolation | Create `Company A` and `Company B`. Attempt to insert a `journal_entry_line` in `Company A` referencing an `account_id` belonging to `Company B`. | **PASS (Rejected)**: Fails with `23503 foreign_key_violation` on `(company_id, account_id)`. |
+| **T-02** | **Rule 4 & 5**: Multi-Currency & Fixed-Point `NUMERIC` | Insert a USD transaction in a SAR base-currency company with `exchange_rate = 3.75000000` (`100.0000 USD` -> `375.0000 SAR`). Attempt to post with mismatched header `base_currency = 'USD'`. | **PASS (Rejected)**: Trigger raises `Currency Mismatch: Journal base_currency (USD) does not match company base_currency (SAR)`. |
+| **T-03** | **Rule 6**: Accounting Period Lock & Date Window Controls | 1) Attempt to post a journal entry with `posting_date` outside `fiscal_periods.start_date..end_date`.<br>2) Set period `status = 'locked'` and attempt to post. | **PASS (Rejected)**: Raises `Posting Date Violation` and `Period Lock Violation`. |
+| **T-04** | **Rule 7**: Immutability of Posted Journal Entries & Lines | Post a balanced 2-line journal entry. Then attempt:<br>1) `UPDATE public.journal_entries SET description_en = 'Tampered'`<br>2) `DELETE FROM public.journal_entries`<br>3) `UPDATE public.journal_entry_lines SET base_debit = 999`<br>4) `DELETE FROM public.journal_entry_lines` | **PASS (Rejected)**: All 4 mutations fail with `Immutable Ledger Violation`. |
+| **T-05** | **Rule 8 & 10**: Transactional Reversal Entry (`erp_reverse_journal_entry`) | Invoke `public.erp_reverse_journal_entry(...)` on a posted entry. | **PASS**: Creates a new posted reversal entry with swapped debits/credits, marks original entry `status = 'reversed'`, and writes an `audit_logs` record. |
+| **T-06** | **Rule 9**: Double-Entry Balance Enforcement (`SUM(Debit) = SUM(Credit)`) | 1) Attempt to post a single-line entry.<br>2) Attempt to insert a line with both `base_debit > 0` and `base_credit > 0`.<br>3) Attempt to post an entry where `base_debit (1000) != base_credit (950)`. | **PASS (Rejected)**: Rejected by `CHECK` constraint and `Unbalanced Base Journal Violation` trigger. |
+| **T-07** | **Rule 9**: Non-Postable Control Account & Mandatory Dimension Guard | 1) Attempt to post to a header account (`is_postable = false`).<br>2) Attempt to post to an expense account with `requires_cost_center = true` when `cost_center_id IS NULL`. | **PASS (Rejected)**: Raises `Chart of Accounts Violation` and `Mandatory Dimension Violation`. |
+| **T-08** | **Rule 13**: Idempotent Posting & Gapless Sequences | 1) Call `erp_next_document_number` twice and verify `JE-FY2026-000001` then `JE-FY2026-000002`.<br>2) Call `erp_reverse_journal_entry` twice with the same `p_idempotency_key` and verify it returns the existing reversal UUID without duplicating. | **PASS**: Gapless numbering and idempotent deduplication verified. |
+| **T-09** | **Rule 13**: Append-Only `audit_logs` Tamper Protection | Attempt `UPDATE public.audit_logs` or `DELETE FROM public.audit_logs`. | **PASS (Rejected)**: Trigger raises `Audit Integrity Violation: public.audit_logs is strictly append-only`. |
+| **T-10** | **Rule 11 & 14**: Privilege Escalation & Unauthorized Self-Access Prevention | Simulate an unprivileged authenticated user (`User B`) attempting to:<br>1) `INSERT` themselves into `Company A`'s `company_memberships`<br>2) `UPDATE` their own role from `'viewer'` to `'owner'`. | **PASS (Rejected)**: Blocked by `user_can_insert_membership` RLS policy and `trg_enforce_company_membership_security` trigger. |

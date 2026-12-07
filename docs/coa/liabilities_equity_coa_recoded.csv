@@ -1,0 +1,76 @@
+﻿account_code,parent_account_code,level,account_name_ar,account_name_en,account_type,account_class,normal_balance,sub_ledger_type,posting_allowed,requires_cost_center,requires_project,statement_section,approval_status,decision_date,description_ar
+2,,1,الالتزامات,Liabilities,Liability,liability,Credit,none,No,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+3,,1,حقوق الملكية,Equity,Equity,equity,Credit,none,No,No,No,Equity,APPROVED,2026-12-07,[Equity] — حساب رئيسي هيكلي غير قابل للترحيل؛ لاستكمال التسلسل الهرمي للحسابات المعتمدة.
+21,2,2,الالتزامات غير المتداولة,Non-Current Liabilities,Liability,liability,Credit,none,No,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+22,2,2,الالتزامات المتداولة,Current Liabilities,Liability,liability,Credit,none,No,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+31,3,2,حقوق الملكية,Equity,Equity,equity,Credit,none,No,No,No,Equity,APPROVED,2026-12-07,[Equity] — حساب رئيسي هيكلي غير قابل للترحيل؛ لاستكمال التسلسل الهرمي للحسابات المعتمدة.
+2101,21,3,القروض والتسهيلات الائتمانية طويلة الأجل,Long-Term Loans & Credit Facilities,Liability,liability,Credit,none,No,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+2102,21,3,التزامات عقود الإيجار طويلة الأجل,Long-Term Lease Liabilities,Liability,liability,Credit,none,No,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+2103,21,3,المخصصات طويلة الأجل,Long-Term Provisions,Liability,liability,Credit,none,No,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+2104,21,3,الالتزامات الضريبية المؤجلة,Deferred Tax Liabilities,Liability,liability,Credit,none,No,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+2105,21,3,المنح الحكومية المؤجلة,Deferred Government Grants,Liability,liability,Credit,none,No,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+2201,22,3,الموردون والدائنون التجاريون,Suppliers & Trade Creditors,Liability,liability,Credit,none,No,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+2202,22,3,الشيكات الصادرة,Issued Cheques,Liability,liability,Credit,none,No,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+2203,22,3,المصروفات المستحقة,Accrued Expenses,Liability,liability,Credit,none,No,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+2204,22,3,الالتزامات الضريبية والحكومية,Tax & Government Liabilities,Liability,liability,Credit,none,No,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+2205,22,3,الالتزامات المتداولة الأخرى,Other Current Liabilities,Liability,liability,Credit,none,No,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+2206,22,3,القروض والتسهيلات الائتمانية قصيرة الأجل,Short-Term Loans & Credit Facilities,Liability,liability,Credit,none,No,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+2207,22,3,التزامات الإيجار – الجزء المتداول,Current Lease Liabilities,Liability,liability,Credit,none,No,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+2208,22,3,المخصصات قصيرة الأجل,Short-Term Provisions,Liability,liability,Credit,none,No,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+3101,31,3,رأس المال,Share Capital,Equity,equity,Credit,none,No,No,No,Equity,APPROVED,2026-12-06,[Equity] — الطبيعة: دائن — مجموعة تجميعية غير قابلة للترحيل
+3102,31,3,علاوة إصدار الحصص والمساهمات الرأسمالية,Premium on Ownership Interests & Capital Contributions,Equity,equity,Credit,none,No,No,No,Equity,APPROVED,2026-12-06,[Equity] — الطبيعة: دائن — مجموعة تجميعية غير قابلة للترحيل
+3103,31,3,الاحتياطيات,Reserves,Equity,equity,Credit,none,No,No,No,Equity,APPROVED,2026-12-06,[Equity] — الطبيعة: دائن
+3104,31,3,مكونات الدخل الشامل الآخر,Other Comprehensive Income Components,Equity,equity,Credit,none,No,No,No,Equity,APPROVED,2026-12-06,[Equity] — الطبيعة: دائن عادةً — لا يستخدم لفظ احتياطي في اسم المجموعة أو حساباتها
+3105,31,3,الأرباح والخسائر المرحلة,Retained Earnings / Accumulated Losses,Equity,equity,Credit,none,No,No,No,Equity,APPROVED,2026-12-06,[Equity] — الطبيعة: دائن أو مدين بحسب الرصيد
+3106,31,3,أرباح أو خسائر الفترة,Profit or Loss for the Period,Equity,equity,Credit,none,No,No,No,Equity,APPROVED,2026-12-06,[Equity] — الطبيعة: دائن أو مدين بحسب النتيجة
+3107,31,3,حقوق غير المسيطرين,Non-Controlling Interests,Equity,equity,Credit,none,No,No,No,Equity,APPROVED,2026-12-06,[Equity] — الطبيعة: دائن عادةً — يستخدم في القوائم المالية المجمعة فقط؛ يظهر مستقلاً ضمن حقوق الملكية
+210201,2102,4,التزامات عقود الإيجار – الجزء غير المتداول,Non-Current Lease Liabilities,Liability,liability,Credit,none,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability — يعاد تصنيف الجزء المستحق خلال 12 شهراً إلى 220701.
+210301,2103,4,مخصص المطالبات والقضايا القانونية,Legal Claims & Litigation Provision,Liability,liability,Credit,none,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+210302,2103,4,مخصص الضمانات,Warranty Provision,Liability,liability,Credit,none,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+210303,2103,4,مخصص إزالة الأصول وإعادة تأهيل المواقع,Decommissioning & Site Restoration Provision,Liability,liability,Credit,none,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+210401,2104,4,الالتزامات الضريبية المؤجلة,Deferred Tax Liabilities,Liability,liability,Credit,none,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability — تفاصيل الفروق المؤقتة في سجل تحليلي.
+210501,2105,4,منح حكومية مؤجلة,Deferred Government Grants,Liability,liability,Credit,none,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220101,2201,4,موردون محليون,Local Suppliers,Liability,liability,Credit,accounts_payable,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220102,2201,4,موردون أجانب,Foreign Suppliers,Liability,liability,Credit,accounts_payable,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220103,2201,4,التزامات عن مشتريات وخدمات مستلمة غير مفوترة,Liabilities for Received but Uninvoiced Goods & Services,Liability,liability,Credit,accounts_payable,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220201,2202,4,شيكات صادرة للموردين,Cheques Issued to Suppliers,Liability,liability,Credit,none,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220202,2202,4,شيكات صادرة لدائنين آخرين,Cheques Issued to Other Creditors,Liability,liability,Credit,none,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220301,2203,4,أجور ومرتبات مستحقة,Accrued Salaries & Wages,Liability,liability,Credit,none,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220302,2203,4,إيجارات مستحقة,Accrued Rent,Liability,liability,Credit,none,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220303,2203,4,مرافق وخدمات مستحقة,Accrued Utilities & Services,Liability,liability,Credit,none,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220304,2203,4,أتعاب مهنية واستشارية مستحقة,Accrued Professional & Consulting Fees,Liability,liability,Credit,none,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220401,2204,4,ضريبة القيمة المضافة المستحقة,VAT Payable,Liability,liability,Credit,tax_control,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220402,2204,4,ضرائب الخصم والتحصيل المستحقة,Withholding Taxes Payable,Liability,liability,Credit,tax_control,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220403,2204,4,ضريبة المرتبات والأجور المستقطعة,Payroll Taxes Withheld,Liability,liability,Credit,tax_control,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220404,2204,4,ضريبة الدخل المستحقة,Income Tax Payable,Liability,liability,Credit,tax_control,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220405,2204,4,التأمينات الاجتماعية المستحقة,Social Insurance Payable,Liability,liability,Credit,tax_control,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220406,2204,4,رسوم ومستحقات حكومية أخرى,Other Government Fees Payable,Liability,liability,Credit,tax_control,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220501,2205,4,تأمينات مستلمة من الغير,Security Deposits Received,Liability,liability,Credit,none,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220502,2205,4,التزامات تعاقدية – مبالغ مستلمة من العملاء,Contract Liabilities – Amounts Received from Customers,Liability,liability,Credit,none,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220503,2205,4,توزيعات أرباح مستحقة,Dividends Payable,Liability,liability,Credit,none,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220601,2206,4,قروض بنكية قصيرة الأجل,Short-Term Bank Loans,Liability,liability,Credit,none,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220602,2206,4,تسهيلات ائتمانية قصيرة الأجل,Short-Term Credit Facilities,Liability,liability,Credit,none,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220603,2206,4,سحب على المكشوف,Bank Overdrafts,Liability,liability,Credit,none,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220604,2206,4,أقساط قروض طويلة الأجل مستحقة خلال العام,Current Portion of Long-Term Loans,Liability,liability,Credit,none,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220605,2206,4,تكاليف تمويل مستحقة,Accrued Finance Costs,Liability,liability,Credit,none,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220701,2207,4,التزامات الإيجار – الجزء المتداول,Current Portion of Lease Liabilities,Liability,liability,Credit,none,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220801,2208,4,مخصص المطالبات والنزاعات القانونية,Legal Claims & Litigation Provision,Liability,liability,Credit,none,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220802,2208,4,مخصص الضمان والصيانة,Warranty & Maintenance Provision,Liability,liability,Credit,none,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+220803,2208,4,مخصص العقود المثقلة بالالتزامات,Onerous Contracts Provision,Liability,liability,Credit,none,Yes,No,No,Liabilities,APPROVED,2026-12-06,[Liabilities] — Liability
+310101,3101,4,رأس المال المصدر والمدفوع,Issued and Paid-up Capital,Equity,equity,Credit,none,Yes,No,No,Equity,APPROVED,2026-12-06,[Equity] — الطبيعة: دائن — يمثل رأس المال المصدر والمدفوع فعلياً
+310201,3102,4,علاوة إصدار الحصص والأسهم,Share Premium,Equity,equity,Credit,none,Yes,No,No,Equity,APPROVED,2026-12-06,[Equity] — الطبيعة: دائن
+310202,3102,4,مساهمات إضافية من الملاك ضمن حقوق الملكية,Additional Capital Contributions from Owners,Equity,equity,Credit,none,Yes,No,No,Equity,APPROVED,2026-12-06,[Equity] — الطبيعة: دائن — تقتصر على المساهمات غير المستردة المقدمة بصفة المالك؛ لا تستخدم للقروض أو الحسابات الجارية للمساهمين؛ يلزم مستند وقرار مؤيد وربط بسجل المساهمين
+310301,3103,4,الاحتياطي القانوني,Legal Reserve,Equity,equity,Credit,none,Yes,No,No,Equity,APPROVED,2026-12-06,[Equity] — الطبيعة: دائن
+310302,3103,4,الاحتياطي العام,General Reserve,Equity,equity,Credit,none,Yes,No,No,Equity,APPROVED,2026-12-06,[Equity] — الطبيعة: دائن
+310303,3103,4,احتياطيات أخرى مخصصة من الأرباح,Other Appropriated Reserves,Equity,equity,Credit,none,Yes,No,No,Equity,APPROVED,2026-12-06,[Equity] — الطبيعة: دائن — تكوينها واستخدامها وفق قرارات الملاك والمتطلبات القانونية؛ لا تشمل مكونات الدخل الشامل الآخر
+310401,3104,4,فروق ترجمة العملات الأجنبية المتراكمة,Accumulated Foreign Currency Translation Differences,Equity,equity,Credit,none,Yes,No,No,Equity,APPROVED,2026-12-06,[Equity] — الطبيعة: دائن عادةً؛ قد يكون مديناً — تخضع لإعادة التصنيف عند انطباق متطلبات المعيار
+310402,3104,4,فائض إعادة تقييم الأصول المتراكم,Accumulated Asset Revaluation Surplus,Equity,equity,Credit,none,Yes,No,No,Equity,APPROVED,2026-12-06,[Equity] — الطبيعة: دائن عادةً — لا يعاد تصنيفه إلى الأرباح أو الخسائر عند تحقق الفائض؛ يمكن تحويله مباشرة إلى الأرباح المرحلة وفق المعيار
+310403,3104,4,فروق القيمة العادلة المتراكمة للاستثمارات,Accumulated Fair Value Differences on Investments,Equity,equity,Credit,none,Yes,No,No,Equity,APPROVED,2026-12-06,[Equity] — الطبيعة: دائن عادةً؛ قد يكون مديناً — تتحدد المعالجة وفق تصنيف الأداة المالية ومتطلبات IFRS 9
+310404,3104,4,مكونات أخرى متراكمة للدخل الشامل الآخر,Other Accumulated OCI Components,Equity,equity,Credit,none,Yes,No,No,Equity,APPROVED,2026-12-06,[Equity] — الطبيعة: دائن عادةً؛ قد يكون مديناً
+310501,3105,4,أرباح سنوات سابقة مرحلة,Retained Earnings – Prior Years,Equity,equity,Credit,none,Yes,No,No,Equity,APPROVED,2026-12-06,[Equity] — الطبيعة: دائن
+310502,3105,4,خسائر سنوات سابقة مرحلة,Accumulated Losses – Prior Years,Contra Equity,equity,Debit,none,Yes,No,No,Equity,APPROVED,2026-12-06,[Equity] — الطبيعة: مدين
+310503,3105,4,تعديلات الأخطاء والتغييرات المحاسبية للفترات السابقة,Prior-period Error Corrections and Accounting Policy Changes,Equity,equity,Credit,none,Yes,No,No,Equity,APPROVED,2026-12-06,[Equity] — الطبيعة: مدين أو دائن — يربط بالفترة الأصلية وسبب التعديل والمستند؛ لا يستخدم لمعاملات الفترة الحالية؛ يطبق IAS 8 بأثر رجعي حيث يلزم مع الإفصاح
+310601,3106,4,صافي ربح الفترة,Net Profit for the Period,Equity,equity,Credit,none,No,No,No,Equity,APPROVED,2026-12-06,[Equity] — الطبيعة: دائن — ينشأ من إقفال الإيرادات والمصروفات؛ لا يسمح بالترحيل اليدوي المباشر
+310602,3106,4,صافي خسارة الفترة,Net Loss for the Period,Contra Equity,equity,Debit,none,No,No,No,Equity,APPROVED,2026-12-06,[Equity] — الطبيعة: مدين — ينشأ من إقفال الإيرادات والمصروفات؛ لا يسمح بالترحيل اليدوي المباشر
+310701,3107,4,حقوق غير المسيطرين في صافي أصول الشركات التابعة,Non-Controlling Interests in Net Assets of Subsidiaries,Equity,equity,Credit,none,Yes,No,No,Equity,APPROVED,2026-12-06,[Equity] — الطبيعة: دائن — يرتبط بالشركة التابعة ونسبة الملكية وتاريخ سريانها؛ يعكس حصة غير المسيطرين في صافي الأصول
+310702,3107,4,حصة غير المسيطرين في أرباح أو خسائر الفترة,Non-Controlling Interests in Profit or Loss for the Period,Equity,equity,Credit,none,Yes,No,No,Equity,APPROVED,2026-12-06,[Equity] — الطبيعة: مدين أو دائن — يستخدم لتخصيص حصة غير المسيطرين من نتيجة الفترة؛ يتابع الدخل الشامل الآخر من خلال 3113 دون حساب مستقل هنا

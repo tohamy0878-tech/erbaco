@@ -1,0 +1,136 @@
+﻿account_code,legacy_code,parent_account_code,level,account_name_ar,account_name_en,account_type,normal_balance,sub_ledger_type,posting_allowed,statement_section,description_ar
+1,1,,1,الأصول,Assets,Asset,Debit,none,No,Assets,المجموعة الرئيسية للأصول.
+11,11,1,2,الأصول غير المتداولة,Non-Current Assets,Asset,Debit,none,No,Non-Current Assets,الأصول التي لا تصنف ضمن الأصول المتداولة.
+12,12,1,2,الأصول المتداولة,Current Assets,Asset,Debit,none,No,Current Assets,الأصول التي يتوقع تحققها أو استخدامها ضمن دورة التشغيل أو خلال اثني عشر شهراً وفق قواعد التصنيف.
+1101,1101,11,3,الأصول الثابتة,"Property, Plant & Equipment",Asset,Debit,none,No,Non-Current Assets,الأصول الملموسة المستخدمة في النشاط.
+110101,110101,1101,4,الأراضي,Land,Asset,Debit,none,Yes,Non-Current Assets,الأراضي المملوكة للشركة والمستخدمة في النشاط.
+110102,110102,1101,4,المباني والمنشآت والمرافق,"Buildings, Structures & Facilities",Asset,Debit,none,Yes,Non-Current Assets,المباني الإدارية والتشغيلية والمخازن والأسوار والبوابات والطرق الداخلية والساحات وشبكات المرافق.
+110103,110103,1101,4,الآلات والمعدات,Machinery & Equipment,Asset,Debit,none,Yes,Non-Current Assets,الآلات الإنتاجية والتشغيلية والمعدات الفنية والعدد والأدوات المعترف بها كأصول ثابتة.
+110104,110104,1101,4,السيارات ووسائل النقل,Vehicles & Transportation,Asset,Debit,none,Yes,Non-Current Assets,السيارات والمركبات المملوكة للشركة.
+110105,110105,1101,4,الأثاث والتجهيزات,Furniture & Fixtures,Asset,Debit,none,Yes,Non-Current Assets,الأثاث والتجهيزات المكتبية والإدارية.
+110106,110106,1101,4,أجهزة الحاسب الآلي,Computer Equipment,Asset,Debit,none,Yes,Non-Current Assets,أجهزة الحاسب والطابعات ومعدات الشبكات.
+110107,110107,1101,4,المعدات والأجهزة المكتبية,Office Equipment,Asset,Debit,none,Yes,Non-Current Assets,الأجهزة والمعدات المكتبية الأخرى.
+110189,110108,1101,4,أصول ثابتة أخرى,Other Fixed Assets,Asset,Debit,none,Yes,Non-Current Assets,الأصول الملموسة الأخرى التي لا تندرج ضمن الحسابات السابقة.
+110190,110190,1101,4,مجمع الإهلاك,Accumulated Depreciation,Contra Asset,Credit,none,Yes,Non-Current Assets,مجمع الإهلاك المتراكم للأصول الثابتة القابلة للإهلاك.
+110191,110191,1101,4,مجمع خسائر اضمحلال الأصول الثابتة,Accumulated Impairment Losses – PPE,Contra Asset,Credit,none,Yes,Non-Current Assets,خسائر انخفاض قيمة الأصول الثابتة المتراكمة.
+1102,1102,11,3,الأصول غير الملموسة,Intangible Assets,Asset,Debit,none,No,Non-Current Assets,الأصول غير النقدية القابلة للتحديد وليس لها وجود مادي.
+110201,110201,1102,4,البرامج والتطبيقات,Software & Applications,Asset,Debit,none,Yes,Non-Current Assets,البرامج والأنظمة والتطبيقات المملوكة للشركة والمستوفية لشروط الاعتراف.
+110202,110202,1102,4,تراخيص استخدام البرامج,Software Licenses,Asset,Debit,none,Yes,Non-Current Assets,حقوق استخدام البرامج والتطبيقات.
+110203,110203,1102,4,براءات الاختراع,Patents,Asset,Debit,none,Yes,Non-Current Assets,حقوق الاختراعات المسجلة والمقتناة.
+110204,110204,1102,4,حقوق التأليف والنشر,Copyrights,Asset,Debit,none,Yes,Non-Current Assets,حقوق التأليف والنشر والتوزيع.
+110205,110205,1102,4,العلامات التجارية,Trademarks,Asset,Debit,none,Yes,Non-Current Assets,العلامات التجارية المقتناة والمستوفية لشروط الاعتراف.
+110206,110206,1102,4,حقوق الامتياز التجاري,Franchise Rights,Asset,Debit,none,Yes,Non-Current Assets,حقوق الامتياز التجاري المقتناة.
+110207,110208,1102,4,الشهرة,Goodwill,Asset,Debit,none,Yes,Non-Current Assets,الشهرة الناتجة عن تجميع الأعمال.
+110289,110207,1102,4,التراخيص والحقوق الأخرى,Other Licenses & Rights,Asset,Debit,none,Yes,Non-Current Assets,التراخيص والحقوق غير الملموسة الأخرى.
+110290,110290,1102,4,مجمع الإطفاء,Accumulated Amortization,Contra Asset,Credit,none,Yes,Non-Current Assets,مجمع إطفاء الأصول غير الملموسة القابلة للإطفاء.
+110291,110291,1102,4,مجمع خسائر اضمحلال الأصول غير الملموسة,Accumulated Impairment Losses – Intangibles,Contra Asset,Credit,none,Yes,Non-Current Assets,خسائر انخفاض قيمة الأصول غير الملموسة المتراكمة.
+1103,1103,11,3,العقارات الاستثمارية,Investment Property,Asset,Debit,none,No,Non-Current Assets,الأراضي والمباني المحتفظ بها لتحقيق إيرادات إيجارية أو زيادة في القيمة الرأسمالية.
+110301,110301,1103,4,الأراضي الاستثمارية,Investment Land,Asset,Debit,none,Yes,Non-Current Assets,الأراضي المحتفظ بها لأغراض استثمارية.
+110302,110302,1103,4,المباني الاستثمارية,Investment Buildings,Asset,Debit,none,Yes,Non-Current Assets,المباني المحتفظ بها لتحقيق إيرادات إيجارية أو زيادة رأسمالية.
+110303,110303,1103,4,العقارات الاستثمارية قيد التطوير,Investment Property Under Development,Asset,Debit,none,Yes,Non-Current Assets,العقارات الجاري تطويرها بغرض استخدامها مستقبلاً كعقارات استثمارية.
+110390,110390,1103,4,مجمع إهلاك العقارات الاستثمارية,Accumulated Depreciation – Investment Property,Contra Asset,Credit,none,Yes,Non-Current Assets,الإهلاك المتراكم عند تطبيق نموذج التكلفة.
+110391,110391,1103,4,مجمع خسائر اضمحلال العقارات الاستثمارية,Accumulated Impairment Losses – Investment Property,Contra Asset,Credit,none,Yes,Non-Current Assets,خسائر انخفاض القيمة المتراكمة.
+1104,1104,11,3,مشروعات تحت التنفيذ,Projects Under Execution,Asset,Debit,none,No,Non-Current Assets,التكاليف والدفعات المرتبطة بالمشروعات الرأسمالية التي لم تصبح الأصول الناتجة عنها جاهزة للاستخدام.
+110401,110401,1104,4,مشروعات تحت التنفيذ – أصول ملموسة,Projects Under Execution – Tangible Assets,Asset,Debit,none,No,Non-Current Assets,مجموعة تجميعية لمشروعات الأصول الملموسة.
+110401001,11040101,110401,5,مباني تحت الإنشاء,Buildings Under Construction,Asset,Debit,none,Yes,Non-Current Assets,تكاليف إنشاء المباني الإدارية والتشغيلية والمخازن.
+110401002,11040102,110401,5,منشآت وبنية تحتية تحت الإنشاء,Structures & Infrastructure Under Construction,Asset,Debit,none,Yes,Non-Current Assets,تكاليف إنشاء المرافق والبنية التحتية والمنشآت.
+110401003,11040103,110401,5,آلات ومعدات تحت التركيب,Machinery & Equipment Under Installation,Asset,Debit,none,Yes,Non-Current Assets,تكاليف شراء وتركيب وتجهيز الآلات والمعدات.
+110401004,11040104,110401,5,أثاث وتجهيزات تحت التجهيز,Furniture & Fixtures Under Preparation,Asset,Debit,none,Yes,Non-Current Assets,تكاليف الأثاث والتجهيزات التي لم تصبح جاهزة للاستخدام.
+110401005,11040105,110401,5,دفعات مقدمة لمشروعات الأصول الملموسة,Advances for Tangible Asset Projects,Asset,Debit,none,Yes,Non-Current Assets,الدفعات المقدمة للموردين والمقاولين عن المشروعات الرأسمالية الملموسة.
+110401899,11040106,110401,5,أصول ملموسة أخرى تحت التنفيذ,Other Tangible Assets Under Execution,Asset,Debit,none,Yes,Non-Current Assets,تكاليف المشروعات الأخرى الخاصة بالأصول الملموسة.
+110402,110402,1104,4,مشروعات تحت التنفيذ – أصول غير ملموسة,Projects Under Execution – Intangible Assets,Asset,Debit,none,No,Non-Current Assets,مجموعة تجميعية لمشروعات الأصول غير الملموسة.
+110402001,11040201,110402,5,تكاليف تطوير البرامج والتطبيقات والمنصات,Capitalized Development Costs,Asset,Debit,none,Yes,Non-Current Assets,تكاليف التطوير الرأسمالية للبرامج والتطبيقات والمنصات قيد التنفيذ، المستوفية لشروط الرسملة.
+110402002,11040202,110402,5,دفعات مقدمة لمشروعات الأصول غير الملموسة,Advances for Intangible Asset Projects,Asset,Debit,none,Yes,Non-Current Assets,الدفعات المقدمة للموردين ومقدمي الخدمات مقابل مشروعات تطوير الأصول غير الملموسة.
+1105,1105,11,3,أصول حق الاستخدام,Right-of-Use Assets,Asset,Debit,none,No,Non-Current Assets,الأصول المعترف بها من قبل المستأجر وفق متطلبات عقود الإيجار.
+110501,110501,1105,4,حق استخدام المباني والتحسينات المرتبطة بها,Right-of-Use Buildings & Related Improvements,Asset,Debit,none,Yes,Non-Current Assets,المباني المستأجرة والتحسينات المرتبطة بها وفق التصنيف المحاسبي المناسب.
+110502,110502,1105,4,حق استخدام الأراضي,Right-of-Use Land,Asset,Debit,none,Yes,Non-Current Assets,الأراضي المستأجرة.
+110503,110503,1105,4,حق استخدام السيارات,Right-of-Use Vehicles,Asset,Debit,none,Yes,Non-Current Assets,السيارات المستأجرة.
+110504,110504,1105,4,حق استخدام الآلات والمعدات,Right-of-Use Machinery & Equipment,Asset,Debit,none,Yes,Non-Current Assets,الآلات والمعدات المستأجرة.
+110505,110505,1105,4,حق استخدام الأثاث والتجهيزات,Right-of-Use Furniture & Fixtures,Asset,Debit,none,Yes,Non-Current Assets,الأثاث والتجهيزات المستأجرة.
+110589,110506,1105,4,حقوق استخدام أخرى,Other Right-of-Use Assets,Asset,Debit,none,Yes,Non-Current Assets,حقوق الاستخدام الأخرى الناتجة عن عقود الإيجار.
+110590,110590,1105,4,مجمع إهلاك أصول حق الاستخدام,Accumulated Depreciation – Right-of-Use Assets,Contra Asset,Credit,none,Yes,Non-Current Assets,الإهلاك المتراكم لأصول حق الاستخدام.
+110591,110591,1105,4,مجمع خسائر اضمحلال أصول حق الاستخدام,Accumulated Impairment Losses – Right-of-Use Assets,Contra Asset,Credit,none,Yes,Non-Current Assets,خسائر انخفاض القيمة المتراكمة.
+1106,1106,11,3,الاستثمارات طويلة الأجل,Long-Term Investments,Asset,Debit,none,No,Non-Current Assets,الاستثمارات طويلة الأجل في الشركات والأدوات المصنفة ضمن هذه المجموعة.
+110601,110601,1106,4,استثمارات في شركات تابعة,Investments in Subsidiaries,Asset,Debit,none,Yes,Non-Current Assets,الاستثمارات في الشركات التابعة.
+110602,110602,1106,4,استثمارات في شركات زميلة,Investments in Associates,Asset,Debit,none,Yes,Non-Current Assets,الاستثمارات في الشركات التي تمارس عليها الشركة تأثيراً هاماً.
+110603,110603,1106,4,استثمارات في مشروعات مشتركة,Investments in Joint Ventures,Asset,Debit,none,Yes,Non-Current Assets,الاستثمارات في المشروعات الخاضعة للسيطرة المشتركة.
+110689,110604,1106,4,استثمارات ملكية طويلة الأجل أخرى,Other Long-Term Equity Investments,Asset,Debit,none,Yes,Non-Current Assets,استثمارات حقوق الملكية الأخرى طويلة الأجل.
+1107,1107,11,3,الأصول الضريبية المؤجلة,Deferred Tax Assets,Asset,Debit,none,No,Non-Current Assets,الأصول الضريبية المؤجلة المعترف بها وفق معيار الضرائب على الدخل.
+110701,110701,1107,4,أصول ضريبية مؤجلة – فروق مؤقتة,Deferred Tax Assets – Temporary Differences,Asset,Debit,tax_control,Yes,Non-Current Assets,الفروق المؤقتة القابلة للخصم.
+110702,110702,1107,4,أصول ضريبية مؤجلة – خسائر ضريبية مرحلة,Deferred Tax Assets – Tax Loss Carryforwards,Asset,Debit,tax_control,Yes,Non-Current Assets,الخسائر الضريبية القابلة للترحيل وفق شروط الاعتراف.
+110703,110703,1107,4,أصول ضريبية مؤجلة – ائتمانات ضريبية,Deferred Tax Assets – Tax Credits,Asset,Debit,tax_control,Yes,Non-Current Assets,الائتمانات والحوافز الضريبية المؤهلة للاعتراف.
+110789,110704,1107,4,أصول ضريبية مؤجلة أخرى,Other Deferred Tax Assets,Asset,Debit,tax_control,Yes,Non-Current Assets,الأصول الضريبية المؤجلة الأخرى.
+1108,1108,11,3,الأصول المالية طويلة الأجل,Long-Term Financial Assets,Asset,Debit,none,No,Non-Current Assets,الأصول المالية ذات الأجل أو التصنيف غير المتداول.
+110801,110801,1108,4,قروض طويلة الأجل ممنوحة,Long-Term Loans Receivable,Asset,Debit,none,Yes,Non-Current Assets,القروض الممنوحة للغير والمستحقة بعد أكثر من 12 شهراً.
+110802,110802,1108,4,سندات وأدوات دين طويلة الأجل,Long-Term Bonds & Debt Instruments,Asset,Debit,none,Yes,Non-Current Assets,الاستثمارات في أدوات الدين طويلة الأجل.
+110803,110803,1108,4,ودائع بنكية طويلة الأجل,Long-Term Bank Deposits,Asset,Debit,none,Yes,Non-Current Assets,الودائع البنكية التي يتجاوز أجلها 12 شهراً.
+110804,110804,1108,4,تأمينات وضمانات نقدية لدى البنوك والمؤسسات المالية طويلة الأجل,Long-Term Cash Collateral with Banks & Financial Institutions,Asset,Debit,none,Yes,Non-Current Assets,المبالغ النقدية المجمدة لدى البنوك والمؤسسات المالية مقابل الضمانات والالتزامات المالية.
+110889,110805,1108,4,أصول مالية طويلة الأجل أخرى,Other Long-Term Financial Assets,Asset,Debit,none,Yes,Non-Current Assets,الأصول المالية طويلة الأجل الأخرى.
+110895,110890,1108,4,مخصص خسائر الائتمان المتوقعة – أصول مالية طويلة الأجل,Expected Credit Loss Allowance – Long-Term Financial Assets,Contra Asset,Credit,none,Yes,Non-Current Assets,مخصص خسائر الائتمان للأصول المالية الخاضعة لمتطلبات انخفاض القيمة.
+1189,1109,11,3,أصول أخرى غير متداولة,Other Non-Current Assets,Asset,Debit,none,No,Non-Current Assets,الأصول الأخرى التي تستوفي شروط التصنيف غير المتداول.
+118901,110901,1189,4,تأمينات وضمانات تعاقدية لدى الجهات والأطراف الأخرى طويلة الأجل,Long-Term Contractual Security Deposits with Third Parties,Asset,Debit,none,Yes,Non-Current Assets,التأمينات والضمانات المرتبطة بعقود الإيجار والمقاولات والتوريد والخدمات لدى أطراف غير مصرفية، والمستحقة بعد أكثر من 12 شهراً.
+118902,110902,1189,4,ودائع وضمانات طويلة الأجل,Long-Term Deposits & Guarantees,Asset,Debit,none,Yes,Non-Current Assets,الودائع والضمانات طويلة الأجل لدى الغير.
+118903,110903,1189,4,دفعات مقدمة طويلة الأجل,Long-Term Advances,Asset,Debit,none,Yes,Non-Current Assets,الدفعات المقدمة غير الرأسمالية المستحقة التسوية بعد أكثر من 12 شهراً.
+118904,110904,1189,4,مصروفات مقدمة طويلة الأجل,Long-Term Prepaid Expenses,Asset,Debit,none,Yes,Non-Current Assets,المصروفات المتعلقة بفترات تتجاوز 12 شهراً.
+118905,110905,1189,4,مدينون آخرون طويلو الأجل,Other Long-Term Receivables,Asset,Debit,none,Yes,Non-Current Assets,الأرصدة المدينة طويلة الأجل التي لا تندرج تحت الحسابات السابقة.
+118989,110906,1189,4,أصول أخرى غير متداولة متنوعة,Other Miscellaneous Non-Current Assets,Asset,Debit,none,Yes,Non-Current Assets,الأصول الأخرى المستوفية لشروط التصنيف غير المتداول.
+1201,1201,12,3,النقدية وما في حكمها,Cash and Cash Equivalents,Asset,Debit,none,No,Current Assets,النقدية وما يستوفي شروط التصنيف كمعادلات نقدية.
+120101,120101,1201,4,النقدية بالخزائن,Cash on Hand,Asset,Debit,none,No,Current Assets,النقدية الموجودة بخزائن الشركة.
+120101001,12010101,120101,5,خزينة القاهرة,Cairo Treasury,Asset,Debit,bank_cash,Yes,Current Assets,النقدية الموجودة بخزائن الشركة في القاهرة.
+120101002,12010102,120101,5,خزينة الإسكندرية,Alexandria Treasury,Asset,Debit,bank_cash,Yes,Current Assets,النقدية الموجودة بخزائن الشركة في الإسكندرية.
+120101899,12010103,120101,5,خزائن أخرى,Other Treasuries,Asset,Debit,bank_cash,Yes,Current Assets,النقدية الموجودة بخزائن المواقع والفروع الأخرى.
+120102,120102,1201,4,البنوك,Banks,Asset,Debit,none,No,Current Assets,الأرصدة لدى البنوك المصنفة ضمن النقدية وما في حكمها.
+120102001,12010201,120102,5,حسابات بنكية بالعملة المحلية,Local Currency Bank Accounts,Asset,Debit,bank_cash,Yes,Current Assets,الأرصدة البنكية بالجنيه المصري.
+120102002,12010202,120102,5,حسابات بنكية بالعملات الأجنبية,Foreign Currency Bank Accounts,Asset,Debit,bank_cash,Yes,Current Assets,الأرصدة البنكية بالعملات الأجنبية.
+120103,120103,1201,4,شيكات تحت التحصيل,Checks Under Collection,Asset,Debit,none,No,Current Assets,الشيكات المستلمة والقيد التحصيل، مع مراعاة شروط التصنيف والعرض.
+120103001,12010301,120103,5,شيكات تحت التحصيل بالخزينة,Checks Under Collection – Treasury,Asset,Debit,bank_cash,Yes,Current Assets,الشيكات المستلمة والموجودة بالخزينة ولم يتم إيداعها بالبنك.
+120103002,12010302,120103,5,شيكات تحت التحصيل بالبنك,Checks Under Collection – Bank,Asset,Debit,bank_cash,Yes,Current Assets,الشيكات المودعة بالبنك ولم يتم تحصيل قيمتها بعد.
+120104,120104,1201,4,ودائع معادلة للنقدية,Cash Equivalent Deposits,Asset,Debit,bank_cash,Yes,Current Assets,الودائع قصيرة الأجل عالية السيولة التي تستوفي شروط تصنيفها كمعادلات نقدية.
+1202,1202,12,3,الاستثمارات المالية قصيرة الأجل,Short-Term Financial Investments,Asset,Debit,none,No,Current Assets,الودائع الاستثمارية قصيرة الأجل غير المصنفة كمعادلات نقدية.
+120201,120201,1202,4,ودائع بنكية استثمارية قصيرة الأجل غير المصنفة كمعادلات نقدية,Short-Term Bank Investment Deposits – Non-Cash Equivalents,Asset,Debit,none,Yes,Current Assets,الودائع البنكية الاستثمارية التي لا تستوفي شروط معادلات النقدية وتستحق خلال 12 شهراً.
+1203,1203,12,3,العملاء وأوراق القبض,Customers & Bills Receivable,Asset,Debit,none,No,Current Assets,الأرصدة التجارية المستحقة من العملاء وأوراق القبض.
+120301,120301,1203,4,حساب العملاء,Customers,Asset,Debit,none,No,Current Assets,مجموعة حسابات العملاء ومخصصات خسائر الائتمان المتوقعة.
+120301001,12030101,120301,5,العملاء المحليون,Local Customers,Asset,Debit,accounts_receivable,Yes,Current Assets,المديونيات المستحقة من العملاء المحليين.
+120301002,12030103,120301,5,العملاء الدوليون,International Customers,Asset,Debit,accounts_receivable,Yes,Current Assets,المديونيات المستحقة من العملاء خارج الدولة.
+120301901,12030102,120301,5,مخصص خسائر الائتمان المتوقعة – عملاء محليون,Expected Credit Loss Allowance – Local Customers,Contra Asset,Credit,none,Yes,Current Assets,مخصص خسائر الائتمان المتوقعة للعملاء المحليين.
+120301902,12030104,120301,5,مخصص خسائر الائتمان المتوقعة – عملاء دوليون,Expected Credit Loss Allowance – International Customers,Contra Asset,Credit,none,Yes,Current Assets,مخصص خسائر الائتمان المتوقعة للعملاء الدوليين.
+120302,120302,1203,4,حساب أوراق القبض,Bills Receivable,Asset,Debit,none,No,Current Assets,الشيكات الضمانية وأوراق القبض الأخرى.
+120302001,12030201,120302,5,شيكات ضمان,Guarantee Cheques,Asset,Debit,accounts_receivable,Yes,Current Assets,الشيكات المستلمة كضمان لتنفيذ الالتزامات التعاقدية؛ ويحدد الاعتراف بها كأصل وفق الحقوق القانونية القائمة.
+120302899,12030202,120302,5,أوراق قبض أخرى,Other Bills Receivable,Asset,Debit,accounts_receivable,Yes,Current Assets,الكمبيالات والسندات الإذنية وأوراق القبض الأخرى.
+120389,120303,1203,4,عملاء ومدينون تجاريون آخرون,Other Customers & Trade Debtors,Asset,Debit,accounts_receivable,Yes,Current Assets,المديونيات التجارية التي لا تندرج ضمن حساب العملاء المحليين أو الدوليين.
+1204,1204,12,3,المخزون,Inventory,Asset,Debit,none,No,Current Assets,المخزون المصنف وفق طبيعته واستخدامه.
+120401,120401,1204,4,مخزون المواد الخام,Raw Materials,Asset,Debit,inventory,Yes,Current Assets,المواد الخام المستخدمة في الإنتاج.
+120402,120402,1204,4,مخزون مواد التعبئة والتغليف,Packing Materials,Asset,Debit,inventory,Yes,Current Assets,مواد التعبئة والتغليف.
+120403,120403,1204,4,مخزون الإنتاج تحت التشغيل,Work in Progress,Asset,Debit,work_in_progress,Yes,Current Assets,المنتجات التي لم يكتمل تصنيعها.
+120404,120404,1204,4,مخزون الإنتاج التام,Finished Goods,Asset,Debit,inventory,Yes,Current Assets,المنتجات المكتملة والجاهزة للبيع.
+120405,120405,1204,4,مخزون البضائع بغرض البيع,Merchandise Inventory,Asset,Debit,inventory,Yes,Current Assets,البضائع المشتراة بغرض إعادة البيع.
+120406,120406,1204,4,مخزون قطع الغيار,Spare Parts Inventory,Asset,Debit,inventory,Yes,Current Assets,قطع الغيار المصنفة كمخزون.
+120407,120407,1204,4,مخزون المستلزمات والمواد الاستهلاكية,Supplies & Consumables,Asset,Debit,inventory,Yes,Current Assets,المستلزمات والمستهلكات التشغيلية المصنفة كمخزون.
+120408,120408,1204,4,مخزون بالطريق,Goods in Transit,Asset,Debit,inventory,Yes,Current Assets,البضائع التي انتقلت السيطرة عليها ولم تصل إلى المخازن.
+120409,120409,1204,4,مخزون لدى الغير,Inventory Held by Third Parties,Asset,Debit,inventory,Yes,Current Assets,المخزون الموجود لدى أطراف خارجية لحساب الشركة.
+120489,120410,1204,4,مخزونات أخرى,Other Inventory,Asset,Debit,inventory,Yes,Current Assets,أنواع المخزون الأخرى.
+120495,120490,1204,4,مخصص هبوط وتقادم المخزون,Inventory Write-Down Allowance,Contra Asset,Credit,inventory,Yes,Current Assets,التخفيضات اللازمة للوصول إلى صافي القيمة القابلة للتحقق.
+1205,1205,12,3,المصروفات المقدمة,Prepayments,Asset,Debit,none,No,Current Assets,المبالغ المدفوعة مقدماً مقابل منافع أو خدمات مستقبلية.
+120501,120501,1205,4,إيجارات مدفوعة مقدماً,Prepaid Rent,Asset,Debit,none,Yes,Current Assets,الإيجارات المتعلقة بالفترات المستقبلية.
+120502,120502,1205,4,أقساط تأمين مدفوعة مقدماً,Prepaid Insurance,Asset,Debit,none,Yes,Current Assets,أقساط التأمين التي تخص فترات مستقبلية.
+120503,120503,1205,4,اشتراكات مدفوعة مقدماً,Prepaid Subscriptions,Asset,Debit,none,Yes,Current Assets,الاشتراكات والخدمات الدورية المدفوعة مقدماً.
+120504,120504,1205,4,صيانة مدفوعة مقدماً,Prepaid Maintenance,Asset,Debit,none,Yes,Current Assets,عقود الصيانة المدفوعة مقدماً.
+120505,120505,1205,4,دعاية وإعلان مدفوعة مقدماً,Prepaid Advertising,Asset,Debit,none,Yes,Current Assets,الحملات الإعلانية المدفوعة التي تخص فترات مستقبلية.
+120506,120506,1205,4,خدمات وعقود مدفوعة مقدماً,Prepaid Services & Contracts,Asset,Debit,none,Yes,Current Assets,الخدمات والتعاقدات المتعلقة بفترات مستقبلية.
+120589,120507,1205,4,مصروفات أخرى مدفوعة مقدماً,Other Prepayments,Asset,Debit,none,Yes,Current Assets,المصروفات المقدمة الأخرى.
+1206,1206,12,3,الأصول المدينة الأخرى,Other Receivables,Asset,Debit,none,No,Current Assets,الأرصدة المدينة المتداولة التي لا تندرج ضمن المجموعات الأخرى.
+120601,120601,1206,4,سلف الموظفين,Employee Advances,Asset,Debit,none,Yes,Current Assets,السلف والمبالغ قصيرة الأجل المقدمة للموظفين.
+120602,120602,1206,4,عهد الموظفين,Employee Imprests,Asset,Debit,none,No,Current Assets,مجموعة تجميعية للعهد المؤقتة والمستديمة.
+120602001,12060201,120602,5,عهد مؤقتة,Temporary Imprests,Asset,Debit,none,Yes,Current Assets,المبالغ المسلمة للموظفين لتنفيذ مهام أو مصروفات محددة وتتم تسويتها بعد انتهاء المهمة.
+120602002,12060202,120602,5,عهد مستديمة,Permanent Imprests,Asset,Debit,none,Yes,Current Assets,المبالغ المخصصة للمصروفات التشغيلية المتكررة مع التسوية والاستعاضة الدورية.
+120603,120603,1206,4,دفعات مقدمة للموردين,Advances to Suppliers,Asset,Debit,none,Yes,Current Assets,الدفعات المقدمة للموردين، وتدار تفاصيلها من خلال مديول الموردين، بما فيها التعاملات مع المقاولين.
+120604,120604,1206,4,أرصدة مدينة لدى الأطراف ذات العلاقة,Related Party Receivables,Asset,Debit,none,Yes,Current Assets,المديونيات غير التجارية المستحقة من الأطراف ذات العلاقة.
+120605,120605,1206,4,تأمينات وضمانات نقدية لدى البنوك والمؤسسات المالية قصيرة الأجل,Short-Term Cash Collateral with Banks & Financial Institutions,Asset,Debit,none,Yes,Current Assets,المبالغ النقدية المودعة أو المجمدة لدى البنوك مقابل ضمانات أو التزامات مالية قصيرة الأجل.
+120606,120606,1206,4,تأمينات وضمانات تعاقدية لدى الجهات والأطراف الأخرى قصيرة الأجل,Short-Term Contractual Security Deposits with Third Parties,Asset,Debit,none,Yes,Current Assets,التأمينات والضمانات المتعلقة بالعقود لدى الجهات والأطراف الأخرى والمستحقة الاسترداد خلال 12 شهراً.
+120607,120607,1206,4,حسابات ضريبية مدينة,Tax Receivables,Asset,Debit,none,No,Current Assets,مجموعة تجميعية للأرصدة الضريبية المدينة.
+120607001,12060701,120607,5,ضريبة قيمة مضافة قابلة للخصم والاسترداد,Recoverable VAT,Asset,Debit,tax_control,Yes,Current Assets,أرصدة ضريبة المدخلات القابلة للخصم أو الاسترداد.
+120607002,12060702,120607,5,ضرائب مخصومة من المنبع,Withholding Tax Receivable,Asset,Debit,tax_control,Yes,Current Assets,الضرائب المخصومة تحت حساب الضريبة المستحقة للشركة.
+120607003,12060703,120607,5,دفعات ضريبة دخل مقدمة,Income Tax Prepayments,Asset,Debit,tax_control,Yes,Current Assets,الضرائب المسددة مقدماً تحت حساب ضريبة الدخل.
+120607899,12060704,120607,5,ضرائب ورسوم أخرى مستردة,Other Tax Receivables,Asset,Debit,tax_control,Yes,Current Assets,الضرائب والرسوم الأخرى القابلة للاسترداد.
+120689,120608,1206,4,مدينون متنوعون,Sundry Debtors,Asset,Debit,none,Yes,Current Assets,الأرصدة المدينة الأخرى التي لا تندرج ضمن الحسابات السابقة.
+120695,120690,1206,4,مخصص خسائر الائتمان المتوقعة – أصول مدينة أخرى,Expected Credit Loss Allowance – Other Receivables,Contra Asset,Credit,none,Yes,Current Assets,مخصص خسائر الائتمان المتوقعة على الأصول المالية المدينة الخاضعة لمتطلبات انخفاض القيمة.
