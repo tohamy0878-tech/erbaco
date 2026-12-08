@@ -13,6 +13,7 @@ import {
   Building2,
   CalendarRange,
   Database,
+  Eye,
   FileSpreadsheet,
   HardDrive,
   Landmark,
@@ -33,7 +34,11 @@ import {
 import { BRAND } from "@/config/brand";
 import type { EnvValidationDiagnostic } from "@/config/env";
 import type { ErpAuthSessionContext } from "@/features/auth/services/auth-service";
-import type { ExecutiveDashboardData } from "@/features/dashboard/services/dashboard-service";
+import type {
+  DashboardRecentEntry,
+  ExecutiveDashboardData,
+} from "@/features/dashboard/services/dashboard-service";
+import { JournalEntryDetailDialog } from "@/features/general-ledger/components/journal-entry-detail-dialog";
 import { getRoleLabel } from "@/features/auth/roles";
 import { useLocale } from "@/lib/i18n/locale-context";
 import { getLocalizedName } from "@/lib/utils";
@@ -109,6 +114,8 @@ export function ExecutiveDashboard({
   const baseCurrency = activeCompany?.base_currency ?? "EGP";
 
   const { kpis, balanceSheet: bs, counts, recentEntries } = dashboardData;
+  const [selectedEntry, setSelectedEntry] =
+    React.useState<DashboardRecentEntry | null>(null);
 
   const chartData = React.useMemo(
     () =>
@@ -791,12 +798,12 @@ export function ExecutiveDashboard({
               </CardTitle>
               <CardDescription className="text-xs mt-0.5">
                 {isAr
-                  ? "آخر الحركات المحاسبية في الشركة النشطة مع حالة الاعتماد والترحيل"
-                  : "Latest accounting entries in the active legal entity"}
+                  ? "اضغط على أي قيد لعرض كافة تفاصيله وسطره المحاسبية أو طباعته بصيغة PDF"
+                  : "Click any journal entry row to inspect full debit/credit lines or print PDF"}
               </CardDescription>
             </div>
             <Button asChild variant="outline" size="sm">
-              <Link href="/accounting">
+              <Link href="/accounting?tab=register">
                 <span>{isAr ? "سجل اليومية الكامل" : "View Full Register"}</span>
                 <ArrowDirIcon className="h-3.5 w-3.5" />
               </Link>
@@ -822,15 +829,24 @@ export function ExecutiveDashboard({
                     <th className="px-5 py-3 text-end font-semibold">
                       {isAr ? `الإجمالي (${baseCurrency})` : `Amount (${baseCurrency})`}
                     </th>
+                    <th className="px-4 py-3 text-end font-semibold">
+                      {isAr ? "التفاصيل" : "Details"}
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {recentEntries.map((je) => (
                     <tr
                       key={je.id}
-                      className="hover:bg-slate-50/80 transition-colors"
+                      onClick={() => setSelectedEntry(je)}
+                      className="group cursor-pointer hover:bg-orange-50/50 transition-colors"
+                      title={
+                        isAr
+                          ? "اضغط لعرض تفاصيل القيد"
+                          : "Click to view full journal entry details"
+                      }
                     >
-                      <td className="px-5 py-3 font-mono font-bold text-orange-700">
+                      <td className="px-5 py-3 font-mono font-bold text-orange-700 group-hover:underline">
                         {je.entry_number}
                       </td>
                       <td className="px-4 py-3 font-mono text-slate-600">
@@ -858,6 +874,12 @@ export function ExecutiveDashboard({
                       <td className="px-5 py-3 text-end font-mono font-bold text-slate-900 tabular-nums">
                         {formatDisplayMoney(je.total_base_debit)}
                       </td>
+                      <td className="px-4 py-3 text-end">
+                        <span className="inline-flex items-center gap-1 rounded-lg border border-slate-200/80 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700 group-hover:border-orange-300 group-hover:bg-orange-50 group-hover:text-orange-700 transition-colors">
+                          <Eye className="h-3.5 w-3.5" />
+                          <span>{isAr ? "عرض" : "View"}</span>
+                        </span>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -866,6 +888,16 @@ export function ExecutiveDashboard({
           </CardContent>
         </Card>
       )}
+
+      <JournalEntryDetailDialog
+        entry={selectedEntry}
+        companyName={
+          activeCompany ? getLocalizedName(activeCompany, locale) : undefined
+        }
+        companyCode={activeCompany?.code}
+        showRegisterLink
+        onClose={() => setSelectedEntry(null)}
+      />
 
       {/* 5. ENTERPRISE MODULES QUICK-LAUNCH DOCK */}
       <section className="space-y-3.5">

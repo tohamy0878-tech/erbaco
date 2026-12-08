@@ -8,6 +8,7 @@ import {
   AlertTriangle,
   BookOpen,
   CheckCircle2,
+  Eye,
   FileSpreadsheet,
   FileText,
   GitBranch,
@@ -53,6 +54,11 @@ import {
   updateChartOfAccountAction,
 } from "@/features/general-ledger/actions";
 import type { AccountingWorkspaceSnapshot } from "@/features/general-ledger/services/accounting-engine-service";
+import {
+  getJournalStatusMeta,
+  JournalEntryDetailDialog,
+  type JournalEntryDetailModel,
+} from "@/features/general-ledger/components/journal-entry-detail-dialog";
 
 const MASTER_IFRS_COA_COUNT = 406;
 
@@ -91,6 +97,7 @@ interface AccountingWorkstationHubProps {
   authContext: ErpAuthSessionContext;
   snapshot: AccountingWorkspaceSnapshot;
   initialTab?: string;
+  initialEntryId?: string;
 }
 
 interface DraftLineState {
@@ -140,10 +147,14 @@ export function AccountingWorkstationHub({
   authContext,
   snapshot,
   initialTab = "coa",
+  initialEntryId,
 }: AccountingWorkstationHubProps) {
   const { locale } = useLocale();
   const router = useRouter();
   const [activeTab, setActiveTab] = React.useState(initialTab);
+  const [selectedEntryId, setSelectedEntryId] = React.useState<string | null>(
+    initialEntryId ?? null
+  );
   const [feedback, setFeedback] = React.useState<{
     type: "success" | "error";
     message: string;
@@ -2644,28 +2655,29 @@ export function AccountingWorkstationHub({
                 </div>
               ) : (
                 <div className="space-y-4">
-                  {paginatedJournals.map((je) => (
+                  {paginatedJournals.map((je) => {
+                    const statusMeta = getJournalStatusMeta(
+                      je.status,
+                      locale === "ar"
+                    );
+                    return (
                     <div
                       key={je.id}
-                      className="rounded-xl border bg-card p-4 space-y-3 text-xs"
+                      onClick={() => setSelectedEntryId(je.id)}
+                      className="group cursor-pointer rounded-2xl border border-slate-200/85 bg-card p-4 space-y-3 text-xs transition-all duration-150 hover:border-orange-300/90 hover:shadow-md"
+                      title={
+                        locale === "ar"
+                          ? "اضغط لعرض كامل تفاصيل القيد أو طباعته"
+                          : "Click to inspect full journal voucher details or print PDF"
+                      }
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-2.5">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono font-bold text-primary text-sm">
+                          <span className="font-mono font-bold text-primary text-sm group-hover:underline">
                             {je.entry_number}
                           </span>
-                          <Badge
-                            variant={
-                              je.status === "posted"
-                                ? "success"
-                                : je.status === "pending_approval"
-                                  ? "warning"
-                                  : je.status === "reversed"
-                                    ? "destructive"
-                                    : "secondary"
-                            }
-                          >
-                            {je.status.toUpperCase()}
+                          <Badge variant={statusMeta.variant}>
+                            {statusMeta.label}
                           </Badge>
                           <span className="font-mono text-muted-foreground">
                             {je.posting_date}
@@ -2677,11 +2689,27 @@ export function AccountingWorkstationHub({
                           )}
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-2">
+                        <div
+                          className="flex flex-wrap items-center gap-2"
+                          onClick={(e) => e.stopPropagation()}
+                        >
                           <span className="font-mono font-semibold">
                             {formatDisplayAmount(je.total_base_debit, 2)}{" "}
                             {je.base_currency}
                           </span>
+
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="outline"
+                            className="h-7 text-[11px] gap-1 border-orange-200/80 text-orange-700 hover:bg-orange-50"
+                            onClick={() => setSelectedEntryId(je.id)}
+                          >
+                            <Eye className="h-3 w-3" />
+                            <span>
+                              {locale === "ar" ? "التفاصيل" : "Details"}
+                            </span>
+                          </Button>
 
                           {je.status === "draft" && canCreateDraft && (
                             <Button
@@ -2825,7 +2853,8 @@ export function AccountingWorkstationHub({
                         </table>
                       </div>
                     </div>
-                  ))}
+                    );
+                  })}
 
                   {/* Pagination Bar */}
                   <div className="flex items-center justify-between pt-2 text-xs">
@@ -3142,12 +3171,33 @@ export function AccountingWorkstationHub({
                       </tr>
                     </thead>
                     <tbody className="divide-y">
-                      {activeStatementLines.map((item) => (
-                        <tr key={item.line_id} className="hover:bg-muted/20">
+                      {activeStatementLines.map((item) => {
+                        const linkedJe = snapshot.journalEntries.find(
+                          (j) => j.entry_number === item.entry_number
+                        );
+                        return (
+                        <tr
+                          key={item.line_id}
+                          onClick={() => {
+                            if (linkedJe) setSelectedEntryId(linkedJe.id);
+                          }}
+                          className={
+                            linkedJe
+                              ? "group cursor-pointer hover:bg-orange-50/45 transition-colors"
+                              : "hover:bg-muted/20"
+                          }
+                          title={
+                            linkedJe
+                              ? locale === "ar"
+                                ? "اضغط لعرض تفاصيل قيد اليومية الكامل"
+                                : "Click to view full journal entry details"
+                              : undefined
+                          }
+                        >
                           <td className="py-2 px-3 font-mono">
                             {item.posting_date}
                           </td>
-                          <td className="py-2 px-3 font-mono font-semibold text-primary">
+                          <td className="py-2 px-3 font-mono font-semibold text-primary group-hover:underline">
                             {item.entry_number}
                           </td>
                           <td className="py-2 px-3">{item.description}</td>
@@ -3164,7 +3214,8 @@ export function AccountingWorkstationHub({
                             </Badge>
                           </td>
                         </tr>
-                      ))}
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
@@ -3221,6 +3272,117 @@ export function AccountingWorkstationHub({
           </Card>
         </TabsContent>
       </Tabs>
+
+      {selectedEntryId &&
+        (() => {
+          const je = snapshot.journalEntries.find(
+            (e) => e.id === selectedEntryId
+          );
+          if (!je) return null;
+          const period = je.fiscal_period_id
+            ? snapshot.fiscalPeriods.find((p) => p.id === je.fiscal_period_id)
+            : null;
+          const branch = je.branch_id
+            ? snapshot.branches.find((b) => b.id === je.branch_id)
+            : null;
+          const detailModel: JournalEntryDetailModel = {
+            id: je.id,
+            entry_number: je.entry_number,
+            entry_date: je.entry_date,
+            posting_date: je.posting_date,
+            status: je.status,
+            source_module: je.source_module,
+            reference_number: je.reference_number,
+            description_ar: je.description_ar,
+            description_en: je.description_en,
+            transaction_currency: je.transaction_currency,
+            base_currency: je.base_currency,
+            exchange_rate: je.exchange_rate,
+            total_base_debit: je.total_base_debit,
+            total_base_credit: je.total_base_credit,
+            reversal_reason: je.reversal_reason,
+            fiscal_period_label: period
+              ? getLocalizedName(period, locale)
+              : null,
+            branch_label: branch ? getLocalizedName(branch, locale) : null,
+            posted_at: je.posted_at,
+            lines: je.lines.map((l) => {
+              const acc = accountMap.get(l.account_id);
+              const cc = l.cost_center_id
+                ? snapshot.costCenters.find((c) => c.id === l.cost_center_id)
+                : null;
+              const proj = l.project_id
+                ? snapshot.projects.find((p) => p.id === l.project_id)
+                : null;
+              return {
+                id: l.id,
+                line_number: l.line_number,
+                account_code: acc?.account_code ?? l.account_id,
+                account_name_ar: acc?.name_ar ?? l.account_id,
+                account_name_en: acc?.name_en ?? "",
+                description: l.description,
+                cost_center_label: cc
+                  ? `${cc.code} - ${getLocalizedName(cc, locale)}`
+                  : null,
+                project_label: proj
+                  ? `${proj.code} - ${getLocalizedName(proj, locale)}`
+                  : null,
+                transaction_currency: l.transaction_currency,
+                transaction_debit: l.transaction_debit,
+                transaction_credit: l.transaction_credit,
+                base_debit: l.base_debit,
+                base_credit: l.base_credit,
+              };
+            }),
+          };
+
+          return (
+            <JournalEntryDetailDialog
+              entry={detailModel}
+              companyName={
+                activeCompany
+                  ? getLocalizedName(activeCompany, locale)
+                  : undefined
+              }
+              companyCode={activeCompany?.code}
+              isSubmitting={isSubmitting}
+              canSubmit={canCreateDraft}
+              canPost={canPostGl}
+              canReverse={canReverseGl}
+              onSubmitForApproval={async (id) => {
+                if (!activeCompany) return;
+                setIsSubmitting(true);
+                try {
+                  const res = await submitJournalForApprovalAction(
+                    activeCompany.id,
+                    id
+                  );
+                  showResult(res);
+                } finally {
+                  setIsSubmitting(false);
+                }
+              }}
+              onApproveAndPost={async (id) => {
+                if (!activeCompany) return;
+                setIsSubmitting(true);
+                try {
+                  const res = await postJournalEntryAction(
+                    activeCompany.id,
+                    id
+                  );
+                  showResult(res);
+                } finally {
+                  setIsSubmitting(false);
+                }
+              }}
+              onRequestReverse={(id) => {
+                setActiveTab("register");
+                setReversingEntryId(id);
+              }}
+              onClose={() => setSelectedEntryId(null)}
+            />
+          );
+        })()}
     </div>
   );
 }

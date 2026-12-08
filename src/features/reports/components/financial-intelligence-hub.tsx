@@ -32,6 +32,10 @@ import {
 
 import { useLocale } from "@/lib/i18n/locale-context";
 import { formatBilingualAccountName } from "@/lib/utils";
+import {
+  JournalEntryDetailDialog,
+  type JournalEntryDetailModel,
+} from "@/features/general-ledger/components/journal-entry-detail-dialog";
 import { exportMultiSheetExcelXlsx } from "@/lib/export-import/excel-browser-export";
 import { exportBrandedPdfDocument } from "@/lib/export-import/pdf-report-engine";
 import {
@@ -109,6 +113,9 @@ export function FinancialIntelligenceHub({
   const [drillDownAccountId, setDrillDownAccountId] = useState<string | null>(
     null
   );
+  const [selectedJournalNumber, setSelectedJournalNumber] = useState<
+    string | null
+  >(null);
 
   // Forecasting Assumptions state
   const [assumedRevGrowthPct, setAssumedRevGrowthPct] =
@@ -1306,9 +1313,15 @@ export function FinancialIntelligenceHub({
                     {drillDownTransactions.map((tx) => (
                       <tr
                         key={tx.line_id}
-                        className="border-b border-slate-100 hover:bg-slate-50"
+                        onClick={() => setSelectedJournalNumber(tx.entry_number)}
+                        className="group cursor-pointer border-b border-slate-100 hover:bg-orange-50/50 transition-colors"
+                        title={
+                          isAr
+                            ? "اضغط لعرض كامل تفاصيل قيد اليومية"
+                            : "Click to inspect full journal voucher details"
+                        }
                       >
-                        <td className="px-3 py-2 font-mono font-semibold text-orange-700">
+                        <td className="px-3 py-2 font-mono font-semibold text-orange-700 group-hover:underline">
                           {tx.entry_number}
                         </td>
                         <td className="px-3 py-2 font-mono text-slate-600">
@@ -2761,6 +2774,85 @@ export function FinancialIntelligenceHub({
           </Card>
         </div>
       )}
+
+      {selectedJournalNumber &&
+        (() => {
+          const je = accountingSnapshot.journalEntries.find(
+            (e) => e.entry_number === selectedJournalNumber
+          );
+          if (!je) return null;
+          const accMap = new Map(
+            accountingSnapshot.accounts.map((a) => [a.id, a])
+          );
+          const period = je.fiscal_period_id
+            ? accountingSnapshot.fiscalPeriods.find(
+                (p) => p.id === je.fiscal_period_id
+              )
+            : null;
+          const branch = je.branch_id
+            ? accountingSnapshot.branches.find((b) => b.id === je.branch_id)
+            : null;
+          const detailModel: JournalEntryDetailModel = {
+            id: je.id,
+            entry_number: je.entry_number,
+            entry_date: je.entry_date,
+            posting_date: je.posting_date,
+            status: je.status,
+            source_module: je.source_module,
+            reference_number: je.reference_number,
+            description_ar: je.description_ar,
+            description_en: je.description_en,
+            transaction_currency: je.transaction_currency,
+            base_currency: je.base_currency,
+            exchange_rate: je.exchange_rate,
+            total_base_debit: je.total_base_debit,
+            total_base_credit: je.total_base_credit,
+            reversal_reason: je.reversal_reason,
+            fiscal_period_label: period
+              ? isAr
+                ? period.name_ar
+                : period.name_en
+              : null,
+            branch_label: branch
+              ? isAr
+                ? branch.name_ar
+                : branch.name_en
+              : null,
+            posted_at: je.posted_at,
+            lines: je.lines.map((l) => {
+              const acc = accMap.get(l.account_id);
+              return {
+                id: l.id,
+                line_number: l.line_number,
+                account_code: acc?.account_code ?? l.account_id,
+                account_name_ar: acc?.name_ar ?? l.account_id,
+                account_name_en: acc?.name_en ?? "",
+                description: l.description,
+                transaction_currency: l.transaction_currency,
+                transaction_debit: l.transaction_debit,
+                transaction_credit: l.transaction_credit,
+                base_debit: l.base_debit,
+                base_credit: l.base_credit,
+              };
+            }),
+          };
+
+          return (
+            <JournalEntryDetailDialog
+              entry={detailModel}
+              companyName={
+                activeCompany
+                  ? isAr
+                    ? activeCompany.name_ar
+                    : activeCompany.name_en
+                  : undefined
+              }
+              companyCode={activeCompany?.code}
+              showRegisterLink
+              onClose={() => setSelectedJournalNumber(null)}
+            />
+          );
+        })()}
     </div>
   );
 }

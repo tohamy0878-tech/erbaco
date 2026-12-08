@@ -12,6 +12,7 @@ import {
   type JournalEntryRecord,
   type JournalLineRecord,
 } from "@/lib/accounting/ledger-reports";
+import type { JournalEntryDetailModel } from "@/features/general-ledger/components/journal-entry-detail-dialog";
 import type { ChartOfAccountNode, FiscalPeriod } from "@/types/erp";
 
 export interface DashboardPeriodPoint {
@@ -22,15 +23,7 @@ export interface DashboardPeriodPoint {
   netProfit: number;
 }
 
-export interface DashboardRecentEntry {
-  id: string;
-  entry_number: string;
-  posting_date: string;
-  description_ar: string | null;
-  description_en: string;
-  status: string;
-  total_base_debit: string;
-}
+export type DashboardRecentEntry = JournalEntryDetailModel;
 
 export interface ExecutiveDashboardData {
   kpis: {
@@ -237,17 +230,49 @@ export async function getExecutiveDashboardData(
     MONEY_DECIMALS
   );
 
+  const accountById = new Map(accounts.map((a) => [a.id, a]));
+  const periodById = new Map(fiscalPeriods.map((fp) => [fp.id, fp]));
+
   const recentEntries: DashboardRecentEntry[] = journalEntries
-    .slice(0, 6)
-    .map((je) => ({
-      id: je.id,
-      entry_number: je.entry_number,
-      posting_date: je.posting_date,
-      description_ar: je.description_ar,
-      description_en: je.description_en,
-      status: je.status,
-      total_base_debit: je.total_base_debit,
-    }));
+    .slice(0, 8)
+    .map((je) => {
+      const fp = je.fiscal_period_id ? periodById.get(je.fiscal_period_id) : null;
+      return {
+        id: je.id,
+        entry_number: je.entry_number,
+        entry_date: je.entry_date,
+        posting_date: je.posting_date,
+        status: je.status,
+        source_module: je.source_module,
+        reference_number: je.reference_number,
+        description_ar: je.description_ar,
+        description_en: je.description_en,
+        transaction_currency: je.transaction_currency,
+        base_currency: je.base_currency,
+        exchange_rate: je.exchange_rate,
+        total_base_debit: je.total_base_debit,
+        total_base_credit: je.total_base_credit,
+        reversal_reason: je.reversal_reason,
+        fiscal_period_label: fp ? `${fp.name_ar} / ${fp.name_en}` : null,
+        posted_at: je.posted_at,
+        lines: je.lines.map((l) => {
+          const acc = accountById.get(l.account_id);
+          return {
+            id: l.id,
+            line_number: l.line_number,
+            account_code: acc?.account_code ?? l.account_id,
+            account_name_ar: acc?.name_ar ?? l.account_id,
+            account_name_en: acc?.name_en ?? "",
+            description: l.description,
+            transaction_currency: l.transaction_currency,
+            transaction_debit: l.transaction_debit,
+            transaction_credit: l.transaction_credit,
+            base_debit: l.base_debit,
+            base_credit: l.base_credit,
+          };
+        }),
+      };
+    });
 
   const postedEntriesCount = journalEntries.filter(
     (je) => je.status === "posted"
