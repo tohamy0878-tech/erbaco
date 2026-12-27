@@ -812,7 +812,7 @@ export const INTANGIBLE_ASSET_CATEGORY_DEFAULTS: Record<
     defaultMethod: "straight_line",
   },
   goodwill: {
-    code: "110207",
+    code: "110208",
     label_ar: "الشهرة (عمر غير محدد — اختبار اضمحلال سنوي IAS 36)",
     label_en: "Goodwill (Indefinite — Annual IAS 36 Impairment Test)",
     defaultLifeType: "indefinite",

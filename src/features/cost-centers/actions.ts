@@ -7,6 +7,10 @@ import {
   assertNoDuplicatePeriodAllocation,
   computeDriverBasedCostAllocation,
 } from "@/lib/accounting/cost-accounting";
+import {
+  IFMS_APPROVED_COST_CENTERS,
+  IFMS_APPROVED_COST_CENTER_CODES,
+} from "@/lib/accounting/ifms-cost-dimensions";
 import type { ActionResult } from "@/features/companies/actions";
 
 // -----------------------------------------------------------------------------
@@ -41,6 +45,24 @@ export async function createCostCenterAction(
       input.company_id,
       "cost_accounting.manage"
     );
+
+    // IFMS Governance Control: Prevent creating sub-cost-centers under the 10 approved independent centers (01–10)
+    if (input.parent_cost_center_id) {
+      const { data: parentRow } = await supabase
+        .from("cost_centers")
+        .select("code, name_ar, name_en")
+        .eq("company_id", input.company_id)
+        .eq("id", input.parent_cost_center_id)
+        .maybeSingle();
+
+      if (parentRow && IFMS_APPROVED_COST_CENTER_CODES.has(String(parentRow.code))) {
+        return {
+          success: false,
+          message_en: `IFMS Governance Violation: Cost Center ${parentRow.code} (${parentRow.name_en}) is an independent main cost center — no sub-cost-centers are permitted. Use Activities & Analytical Dimensions instead.`,
+          message_ar: `ضابط حوكمة IFMS: مركز التكلفة ${parentRow.code} (${parentRow.name_ar}) مركز رئيسي مستقل ولا توجد له مراكز فرعية معتمدة؛ استخدم بُعد النشاط والأبعاد التحليلية للتفصيل بدلاً من إنشاء مركز فرعي.`,
+        };
+      }
+    }
 
     const { data: created, error } = await supabase
       .from("cost_centers")
@@ -92,6 +114,180 @@ export async function createCostCenterAction(
 }
 
 // -----------------------------------------------------------------------------
+// 1B. ONE-CLICK SYNC IFMS APPROVED COST CENTERS TREE (01–10, INDEPENDENT)
+// -----------------------------------------------------------------------------
+export async function seedIfmsApprovedCostCentersAction(
+  companyId: string
+): Promise<
+  ActionResult<{
+    syncedCount: number;
+    cleanedLegacyCount: number;
+    preservedUsedCount: number;
+  }>
+> {
+  try {
+    const parsedId = z.string().uuid().safeParse(companyId);
+    if (!parsedId.success) {
+      return {
+        success: false,
+        message_en: "Invalid company identifier.",
+        message_ar: "معرّف الشركة غير صالح.",
+      };
+    }
+
+    const { supabase, user } = await requireCompanyPermission(
+      companyId,
+      "cost_accounting.manage"
+    );
+
+    // 1. Upsert all 10 approved independent IFMS Cost Centers (01–10, strictly root-level)
+    const upsertRows = IFMS_APPROVED_COST_CENTERS.map((cc) => ({
+      company_id: companyId,
+      code: cc.code,
+      name_ar: cc.name_ar,
+      name_en: cc.name_en,
+      parent_cost_center_id: null,
+      is_postable: true,
+      is_active: true,
+    }));
+
+    const { error: upsertErr } = await supabase
+      .from("cost_centers")
+      .upsert(upsertRows, { onConflict: "company_id,code" });
+
+    if (upsertErr) {
+      return {
+        success: false,
+        message_en: `Failed to sync IFMS cost centers: ${upsertErr.message}`,
+        message_ar: `تعذر مزامنة مراكز التكلفة المعتمدة: ${upsertErr.message}`,
+      };
+    }
+
+    // 2. Safely clean up unused legacy cost centers not in 01–10 (strictly preserve any referenced ones!)
+    const { data: allExisting } = await supabase
+      .from("cost_centers")
+      .select("id, code, parent_cost_center_id")
+      .eq("company_id", companyId);
+
+    const legacyRows = (allExisting ?? []).filter(
+      (r) => !IFMS_APPROVED_COST_CENTER_CODES.has(String(r.code))
+    );
+
+    let cleanedLegacyCount = 0;
+    let preservedUsedCount = 0;
+
+    if (legacyRows.length > 0) {
+      const [jelRes, projRes, ruleRes, budRes] = await Promise.all([
+        supabase
+          .from("journal_entry_lines")
+          .select("cost_center_id")
+          .eq("company_id", companyId)
+          .not("cost_center_id", "is", null),
+        supabase
+          .from("projects")
+          .select("default_cost_center_id")
+          .eq("company_id", companyId)
+          .not("default_cost_center_id", "is", null),
+        supabase
+          .from("allocation_rules")
+          .select("source_cost_center_id")
+          .eq("company_id", companyId),
+        supabase
+          .from("budget_lines")
+          .select("cost_center_id")
+          .eq("company_id", companyId)
+          .not("cost_center_id", "is", null),
+      ]);
+
+      const protectedIds = new Set<string>();
+      for (const r of jelRes.data ?? []) {
+        if (r.cost_center_id) protectedIds.add(String(r.cost_center_id));
+      }
+      for (const r of projRes.data ?? []) {
+        if (r.default_cost_center_id) protectedIds.add(String(r.default_cost_center_id));
+      }
+      for (const r of ruleRes.data ?? []) {
+        if (r.source_cost_center_id) protectedIds.add(String(r.source_cost_center_id));
+      }
+      for (const r of budRes.data ?? []) {
+        if (r.cost_center_id) protectedIds.add(String(r.cost_center_id));
+      }
+
+      // Delete children first to avoid parent_cost_center_id FK violation
+      const sortedLegacy = [...legacyRows].sort((a, b) =>
+        (b.parent_cost_center_id ? 1 : 0) - (a.parent_cost_center_id ? 1 : 0)
+      );
+
+      for (const leg of sortedLegacy) {
+        if (protectedIds.has(String(leg.id))) {
+          preservedUsedCount++;
+          continue;
+        }
+        const { error: delErr } = await supabase
+          .from("cost_centers")
+          .delete()
+          .eq("company_id", companyId)
+          .eq("id", leg.id);
+        if (!delErr) {
+          cleanedLegacyCount++;
+        } else {
+          preservedUsedCount++;
+        }
+      }
+    }
+
+    await supabase.from("audit_logs").insert({
+      company_id: companyId,
+      actor_user_id: user.id,
+      table_name: "cost_centers",
+      record_id: companyId,
+      action: "SYNC_IFMS_COST_CENTERS",
+      new_data: {
+        synced_codes: IFMS_APPROVED_COST_CENTERS.map((c) => c.code),
+        cleaned_legacy: cleanedLegacyCount,
+        preserved_used: preservedUsedCount,
+      },
+    });
+
+    revalidatePath("/", "layout");
+
+    const cleanAr =
+      cleanedLegacyCount > 0
+        ? ` وتم تنظيف (${cleanedLegacyCount}) مركزاً قديماً غير مستخدم.`
+        : "";
+    const keepAr =
+      preservedUsedCount > 0
+        ? ` (تم الإبقاء على ${preservedUsedCount} مركزاً قديماً لارتباطه بقيود أو مشاريع).`
+        : "";
+    const cleanEn =
+      cleanedLegacyCount > 0
+        ? ` Cleaned ${cleanedLegacyCount} unused legacy center(s).`
+        : "";
+    const keepEn =
+      preservedUsedCount > 0
+        ? ` (${preservedUsedCount} legacy center(s) preserved due to active links).`
+        : "";
+
+    return {
+      success: true,
+      message_en: `Synced all 10 IFMS Approved Independent Cost Centers (01–10) successfully.${cleanEn}${keepEn}`,
+      message_ar: `تم اعتماد ومزامنة شجرة مراكز التكلفة الـ 10 المعتمدة (01–10) بنجاح.${cleanAr}${keepAr}`,
+      data: {
+        syncedCount: IFMS_APPROVED_COST_CENTERS.length,
+        cleanedLegacyCount,
+        preservedUsedCount,
+      },
+    };
+  } catch (err) {
+    return {
+      success: false,
+      message_en: err instanceof Error ? err.message : "Sync failed",
+      message_ar: err instanceof Error ? err.message : "فشلت مزامنة مراكز التكلفة",
+    };
+  }
+}
+
+// -----------------------------------------------------------------------------
 // 2. CREATE PROJECT / JOB / EVENT / EDUCATIONAL PROGRAM / MANUFACTURING ORDER
 // -----------------------------------------------------------------------------
 const createProjectSchema = z.object({
@@ -134,6 +330,7 @@ export async function createProjectAction(
       "cost_accounting.manage"
     );
 
+    // IFMS Governance Control applies only in createCostCenterAction
     const { data: created, error } = await supabase
       .from("projects")
       .insert({

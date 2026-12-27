@@ -26,11 +26,13 @@ export interface FinalApprovedCoaSeed {
 }
 
 /**
- * OFFICIAL FINAL APPROVED CONSOLIDATED CHART OF ACCOUNTS
- * Source: docs/coa/final_approved_chart_of_accounts.csv
- * Release Date: 2026-12-07 | Total Accounts: 406
- * Every code, parent link, Arabic/English name, posting flag, and balance nature
- * is preserved 100% verbatim from the explicitly approved master release.
+ * OFFICIAL FINAL APPROVED CONSOLIDATED CHART OF ACCOUNTS (CORRECTED REV2)
+ * Source: 01_COA_Master_Current.xlsx (IFMS Antigravity Design Package v0.1)
+ *         synced to docs/coa/final_approved_chart_of_accounts.csv
+ * Release Date: 2026-12-23 (Rev2) | Total Accounts: 407
+ * Includes controlled addition 11019008 (counterpart to 550107) and cross-reference
+ * alignment 11019007 ↔ 550106. Every code, parent link, Arabic/English name,
+ * posting flag, and balance nature is preserved 100% verbatim.
  */
 export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
   {
@@ -834,7 +836,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "2105",
+    "account_code": "2108",
     "parent_account_code": "21",
     "name_ar": "المنح الحكومية المؤجلة",
     "name_en": "Deferred Government Grants",
@@ -1005,7 +1007,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "3101",
+    "account_code": "3110",
     "parent_account_code": "31",
     "name_ar": "رأس المال",
     "name_en": "Share Capital",
@@ -1024,7 +1026,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "3102",
+    "account_code": "3111",
     "parent_account_code": "31",
     "name_ar": "علاوة إصدار الحصص والمساهمات الرأسمالية",
     "name_en": "Premium on Ownership Interests & Capital Contributions",
@@ -1043,7 +1045,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "3103",
+    "account_code": "3112",
     "parent_account_code": "31",
     "name_ar": "الاحتياطيات",
     "name_en": "Reserves",
@@ -1062,7 +1064,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "3104",
+    "account_code": "3113",
     "parent_account_code": "31",
     "name_ar": "مكونات الدخل الشامل الآخر",
     "name_en": "Other Comprehensive Income Components",
@@ -1081,7 +1083,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "3105",
+    "account_code": "3114",
     "parent_account_code": "31",
     "name_ar": "الأرباح والخسائر المرحلة",
     "name_en": "Retained Earnings / Accumulated Losses",
@@ -1100,7 +1102,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "3106",
+    "account_code": "3115",
     "parent_account_code": "31",
     "name_ar": "أرباح أو خسائر الفترة",
     "name_en": "Profit or Loss for the Period",
@@ -1119,7 +1121,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "3107",
+    "account_code": "3116",
     "parent_account_code": "31",
     "name_ar": "حقوق غير المسيطرين",
     "name_en": "Non-Controlling Interests",
@@ -2206,7 +2208,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-07"
   },
   {
-    "account_code": "5705",
+    "account_code": "5706",
     "parent_account_code": "57",
     "name_ar": "مصروفات وعمولات ترتيب التمويل",
     "name_en": "Financing Arrangement Fees & Commissions",
@@ -2415,7 +2417,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "110109",
+    "account_code": "110190",
     "parent_account_code": "1101",
     "name_ar": "مجمع الإهلاك",
     "name_en": "Accumulated Depreciation",
@@ -2435,7 +2437,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "110110",
+    "account_code": "110191",
     "parent_account_code": "1101",
     "name_ar": "مجمع خسائر اضمحلال الأصول الثابتة",
     "name_en": "Accumulated Impairment Losses – PPE",
@@ -2569,7 +2571,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "110207",
+    "account_code": "110208",
     "parent_account_code": "1102",
     "name_ar": "الشهرة",
     "name_en": "Goodwill",
@@ -2588,7 +2590,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "110208",
+    "account_code": "110290",
     "parent_account_code": "1102",
     "name_ar": "مجمع الإطفاء",
     "name_en": "Accumulated Amortization",
@@ -2608,7 +2610,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "110209",
+    "account_code": "110291",
     "parent_account_code": "1102",
     "name_ar": "مجمع خسائر اضمحلال الأصول غير الملموسة",
     "name_en": "Accumulated Impairment Losses – Intangibles",
@@ -2761,7 +2763,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "110406",
+    "account_code": "110490",
     "parent_account_code": "1104",
     "name_ar": "مجمع إهلاك أصول حق الاستخدام",
     "name_en": "Accumulated Depreciation – Right-of-Use Assets",
@@ -2781,7 +2783,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "110407",
+    "account_code": "110491",
     "parent_account_code": "1104",
     "name_ar": "مجمع خسائر اضمحلال أصول حق الاستخدام",
     "name_en": "Accumulated Impairment Losses – Right-of-Use Assets",
@@ -3029,7 +3031,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "110705",
+    "account_code": "110790",
     "parent_account_code": "1107",
     "name_ar": "مجمع إهلاك العقارات الاستثمارية",
     "name_en": "Accumulated Depreciation – Investment Property",
@@ -3049,7 +3051,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "110706",
+    "account_code": "110791",
     "parent_account_code": "1107",
     "name_ar": "مجمع خسائر اضمحلال العقارات الاستثمارية",
     "name_en": "Accumulated Impairment Losses – Investment Property",
@@ -3069,7 +3071,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "110707",
+    "account_code": "110792",
     "parent_account_code": "1107",
     "name_ar": "مجمع إهلاك أصول حق استخدام العقارات الاستثمارية",
     "name_en": "Accumulated Depreciation – ROU Investment Properties",
@@ -3184,7 +3186,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "110806",
+    "account_code": "110890",
     "parent_account_code": "1108",
     "name_ar": "مخصص خسائر الائتمان المتوقعة للأصول المالية طويلة الأجل",
     "name_en": "Expected Credit Loss Allowance – Long-Term Financial Assets",
@@ -3489,7 +3491,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "120406",
+    "account_code": "120407",
     "parent_account_code": "1204",
     "name_ar": "مخزون المستلزمات والمواد الاستهلاكية",
     "name_en": "Supplies & Consumables",
@@ -3508,7 +3510,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "120407",
+    "account_code": "120408",
     "parent_account_code": "1204",
     "name_ar": "مخزون بالطريق",
     "name_en": "Goods in Transit",
@@ -3527,7 +3529,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "120408",
+    "account_code": "120409",
     "parent_account_code": "1204",
     "name_ar": "مخزون مملوك للشركة لدى الغير",
     "name_en": "Inventory Owned by the Entity Held by Third Parties",
@@ -3546,7 +3548,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "120409",
+    "account_code": "120490",
     "parent_account_code": "1204",
     "name_ar": "مخصص هبوط وتقادم المخزون",
     "name_en": "Inventory Write-Down Allowance",
@@ -3623,7 +3625,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "120504",
+    "account_code": "120505",
     "parent_account_code": "1205",
     "name_ar": "دعاية وإعلان مدفوعة مقدماً",
     "name_en": "Prepaid Advertising",
@@ -3642,7 +3644,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "120505",
+    "account_code": "120506",
     "parent_account_code": "1205",
     "name_ar": "خدمات وعقود مدفوعة مقدماً",
     "name_en": "Prepaid Services & Contracts",
@@ -3661,7 +3663,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "120506",
+    "account_code": "120507",
     "parent_account_code": "1205",
     "name_ar": "مصروفات أخرى مدفوعة مقدماً",
     "name_en": "Other Prepayments",
@@ -3908,8 +3910,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "210501",
-    "parent_account_code": "2105",
+    "account_code": "210804",
+    "parent_account_code": "2108",
     "name_ar": "منح حكومية مؤجلة",
     "name_en": "Deferred Government Grants",
     "account_class": "liability",
@@ -4440,8 +4442,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "310101",
-    "parent_account_code": "3101",
+    "account_code": "311001",
+    "parent_account_code": "3110",
     "name_ar": "رأس المال المصدر والمدفوع",
     "name_en": "Issued and Paid-up Capital",
     "account_class": "equity",
@@ -4459,8 +4461,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "310201",
-    "parent_account_code": "3102",
+    "account_code": "311101",
+    "parent_account_code": "3111",
     "name_ar": "علاوة إصدار الحصص والأسهم",
     "name_en": "Share Premium",
     "account_class": "equity",
@@ -4478,8 +4480,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "310202",
-    "parent_account_code": "3102",
+    "account_code": "311102",
+    "parent_account_code": "3111",
     "name_ar": "مساهمات إضافية من الملاك ضمن حقوق الملكية",
     "name_en": "Additional Capital Contributions from Owners",
     "account_class": "equity",
@@ -4497,8 +4499,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "310301",
-    "parent_account_code": "3103",
+    "account_code": "311201",
+    "parent_account_code": "3112",
     "name_ar": "الاحتياطي القانوني",
     "name_en": "Legal Reserve",
     "account_class": "equity",
@@ -4516,8 +4518,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "310302",
-    "parent_account_code": "3103",
+    "account_code": "311202",
+    "parent_account_code": "3112",
     "name_ar": "الاحتياطي العام",
     "name_en": "General Reserve",
     "account_class": "equity",
@@ -4535,8 +4537,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "310303",
-    "parent_account_code": "3103",
+    "account_code": "311203",
+    "parent_account_code": "3112",
     "name_ar": "احتياطيات أخرى مخصصة من الأرباح",
     "name_en": "Other Appropriated Reserves",
     "account_class": "equity",
@@ -4554,8 +4556,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "310401",
-    "parent_account_code": "3104",
+    "account_code": "311301",
+    "parent_account_code": "3113",
     "name_ar": "فروق ترجمة العملات الأجنبية المتراكمة",
     "name_en": "Accumulated Foreign Currency Translation Differences",
     "account_class": "equity",
@@ -4573,8 +4575,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "310402",
-    "parent_account_code": "3104",
+    "account_code": "311302",
+    "parent_account_code": "3113",
     "name_ar": "فائض إعادة تقييم الأصول المتراكم",
     "name_en": "Accumulated Asset Revaluation Surplus",
     "account_class": "equity",
@@ -4592,8 +4594,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "310403",
-    "parent_account_code": "3104",
+    "account_code": "311303",
+    "parent_account_code": "3113",
     "name_ar": "فروق القيمة العادلة المتراكمة للاستثمارات",
     "name_en": "Accumulated Fair Value Differences on Investments",
     "account_class": "equity",
@@ -4611,8 +4613,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "310404",
-    "parent_account_code": "3104",
+    "account_code": "311304",
+    "parent_account_code": "3113",
     "name_ar": "مكونات أخرى متراكمة للدخل الشامل الآخر",
     "name_en": "Other Accumulated OCI Components",
     "account_class": "equity",
@@ -4630,8 +4632,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "310501",
-    "parent_account_code": "3105",
+    "account_code": "311401",
+    "parent_account_code": "3114",
     "name_ar": "أرباح سنوات سابقة مرحلة",
     "name_en": "Retained Earnings – Prior Years",
     "account_class": "equity",
@@ -4649,8 +4651,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "310502",
-    "parent_account_code": "3105",
+    "account_code": "311402",
+    "parent_account_code": "3114",
     "name_ar": "خسائر سنوات سابقة مرحلة",
     "name_en": "Accumulated Losses – Prior Years",
     "account_class": "equity",
@@ -4669,8 +4671,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "310503",
-    "parent_account_code": "3105",
+    "account_code": "311403",
+    "parent_account_code": "3114",
     "name_ar": "تعديلات الأخطاء والتغييرات المحاسبية للفترات السابقة",
     "name_en": "Prior-period Error Corrections and Accounting Policy Changes",
     "account_class": "equity",
@@ -4688,8 +4690,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "310601",
-    "parent_account_code": "3106",
+    "account_code": "311501",
+    "parent_account_code": "3115",
     "name_ar": "صافي ربح الفترة",
     "name_en": "Net Profit for the Period",
     "account_class": "equity",
@@ -4707,8 +4709,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "310602",
-    "parent_account_code": "3106",
+    "account_code": "311502",
+    "parent_account_code": "3115",
     "name_ar": "صافي خسارة الفترة",
     "name_en": "Net Loss for the Period",
     "account_class": "equity",
@@ -4727,8 +4729,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "310701",
-    "parent_account_code": "3107",
+    "account_code": "311601",
+    "parent_account_code": "3116",
     "name_ar": "حقوق غير المسيطرين في صافي أصول الشركات التابعة",
     "name_en": "Non-Controlling Interests in Net Assets of Subsidiaries",
     "account_class": "equity",
@@ -4746,8 +4748,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "310702",
-    "parent_account_code": "3107",
+    "account_code": "311602",
+    "parent_account_code": "3116",
     "name_ar": "حصة غير المسيطرين في أرباح أو خسائر الفترة",
     "name_en": "Non-Controlling Interests in Profit or Loss for the Period",
     "account_class": "equity",
@@ -5507,7 +5509,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "requires_project": false,
     "statement_section": "Profit or Loss",
     "classification": "Depreciation & Amortization",
-    "source_note": "[Profit or Loss] — Depreciation & Amortization — خصص هذا الكود لإهلاك معدات المعامل والأجهزة العلمية. يقابل مجمع الإهلاك 11019007. يجب منع ازدواج الإهلاك بين المجموعة 51 والمجموعة 55؛ يثبت الإهلاك مرة واحدة في المجموعة 55، ويكون تحميل التكلفة على العقود ومراكز التكلفة تحليلياً دون قيد إهلاك ثانٍ.",
+    "source_note": "[Profit or Loss] — Depreciation & Amortization — خصص هذا الكود لإهلاك معدات المعامل والأجهزة العلمية. يقابل مجمع الإهلاك 11019008. يجب منع ازدواج الإهلاك بين المجموعة 51 والمجموعة 55؛ يثبت الإهلاك مرة واحدة في المجموعة 55، ويكون تحميل التكلفة على العقود ومراكز التكلفة تحليلياً دون قيد إهلاك ثانٍ.",
     "approval_status": "APPROVED",
     "decision_date": "2026-12-07"
   },
@@ -6272,8 +6274,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-07"
   },
   {
-    "account_code": "570501",
-    "parent_account_code": "5705",
+    "account_code": "570601",
+    "parent_account_code": "5706",
     "name_ar": "مصروفات ترتيب القروض",
     "name_en": "Loan Arrangement Fees",
     "account_class": "expense",
@@ -6291,8 +6293,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-07"
   },
   {
-    "account_code": "570502",
-    "parent_account_code": "5705",
+    "account_code": "570602",
+    "parent_account_code": "5706",
     "name_ar": "عمولات ورسوم التسهيلات الائتمانية",
     "name_en": "Credit Facilities Fees & Commissions",
     "account_class": "expense",
@@ -6310,8 +6312,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-07"
   },
   {
-    "account_code": "570503",
-    "parent_account_code": "5705",
+    "account_code": "570603",
+    "parent_account_code": "5706",
     "name_ar": "مصروفات تعديل وإعادة هيكلة التمويل",
     "name_en": "Financing Modification & Restructuring Fees",
     "account_class": "expense",
@@ -6481,8 +6483,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-07"
   },
   {
-    "account_code": "11010901",
-    "parent_account_code": "110109",
+    "account_code": "11019007",
+    "parent_account_code": "110190",
     "name_ar": "مجمع إهلاك الأجهزة الكهربائية والتكييفات",
     "name_en": "Accumulated Depreciation – Electrical Appliances & Air-Conditioning Equipment",
     "account_class": "asset",
@@ -6496,9 +6498,29 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "is_contra": true,
     "statement_section": "Non-Current Assets",
     "classification": "Non-Current Assets",
-    "source_note": "[Non-Current Assets] — مجمع الإهلاك المتراكم للأجهزة الكهربائية والتكييفات؛ مرتبط بالأصل 110108 ومصروف الإهلاك 550107.",
+    "source_note": "[Non-Current Assets] — مجمع الإهلاك المتراكم للأجهزة الكهربائية والتكييفات؛ مرتبط بالأصل 110108 ومصروف الإهلاك 550106.",
     "approval_status": "APPROVED",
     "decision_date": "2026-12-06"
+  },
+  {
+    "account_code": "11019008",
+    "parent_account_code": "110190",
+    "name_ar": "مجمع إهلاك معدات المعامل والأجهزة العلمية",
+    "name_en": "Accumulated Depreciation – Laboratory & Scientific Equipment",
+    "account_class": "asset",
+    "normal_balance": "credit",
+    "sub_ledger_type": "none",
+    "is_postable": true,
+    "is_active": true,
+    "level": 5,
+    "requires_cost_center": false,
+    "requires_project": false,
+    "is_contra": true,
+    "statement_section": "Non-Current Assets",
+    "classification": "Non-Current Assets",
+    "source_note": "[Non-Current Assets] — مجمع الإهلاك المتراكم لمعدات المعامل والأجهزة العلمية؛ الحساب المقابل لمصروف الإهلاك 550107. يستخدم فقط للأصول المصنفة ضمن هذه الفئة، ويمنع ازدواج الإهلاك. لا يستخدم قبل تفعيل الحساب على النظام وفق ضوابط الإعداد والاختبار.",
+    "approval_status": "APPROVED",
+    "decision_date": "2026-12-23"
   },
   {
     "account_code": "11030101",
@@ -6653,8 +6675,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "11040601",
-    "parent_account_code": "110406",
+    "account_code": "11049001",
+    "parent_account_code": "110490",
     "name_ar": "مجمع إهلاك أصول حق استخدام المباني",
     "name_en": "Accumulated Depreciation – ROU Buildings",
     "account_class": "asset",
@@ -6673,8 +6695,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "11040602",
-    "parent_account_code": "110406",
+    "account_code": "11049002",
+    "parent_account_code": "110490",
     "name_ar": "مجمع إهلاك أصول حق استخدام الأراضي",
     "name_en": "Accumulated Depreciation – ROU Land",
     "account_class": "asset",
@@ -6693,8 +6715,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "11040603",
-    "parent_account_code": "110406",
+    "account_code": "11049003",
+    "parent_account_code": "110490",
     "name_ar": "مجمع إهلاك أصول حق استخدام السيارات",
     "name_en": "Accumulated Depreciation – ROU Vehicles",
     "account_class": "asset",
@@ -6713,8 +6735,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "11040604",
-    "parent_account_code": "110406",
+    "account_code": "11049004",
+    "parent_account_code": "110490",
     "name_ar": "مجمع إهلاك أصول حق استخدام الآلات والمعدات",
     "name_en": "Accumulated Depreciation – ROU Machinery & Equipment",
     "account_class": "asset",
@@ -6733,8 +6755,8 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "11040605",
-    "parent_account_code": "110406",
+    "account_code": "11049005",
+    "parent_account_code": "110490",
     "name_ar": "مجمع إهلاك أصول حق استخدام الأثاث والتجهيزات",
     "name_en": "Accumulated Depreciation – ROU Furniture & Fixtures",
     "account_class": "asset",
@@ -7002,7 +7024,7 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
     "decision_date": "2026-12-06"
   },
   {
-    "account_code": "12030203",
+    "account_code": "12030290",
     "parent_account_code": "120302",
     "name_ar": "مخصص خسائر الائتمان المتوقعة لأوراق القبض",
     "name_en": "Expected Credit Loss Allowance – Bills Receivable",
@@ -7784,10 +7806,10 @@ export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = [
 ];
 
 export const FINAL_APPROVED_COA_STATS = {
-  total: 406,
-  byClass: {"asset":131,"liability":49,"equity":26,"revenue":47,"cogs":34,"expense":119},
-  byLevel: {"1":5,"2":19,"3":93,"4":221,"5":47,"6":21},
-  postable: 287,
+  total: 407,
+  byClass: {"asset":132,"liability":49,"equity":26,"revenue":47,"cogs":34,"expense":119},
+  byLevel: {"1":5,"2":19,"3":93,"4":221,"5":48,"6":21},
+  postable: 288,
   nonPostable: 119,
-  contra: 34,
+  contra: 35,
 } as const;

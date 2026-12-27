@@ -156,8 +156,8 @@ export function FixedAssetsHub({ authContext, snapshot }: FixedAssetsHubProps) {
 
   const defaultAccumDepAcc = React.useMemo(
     () =>
-      findAccByCode("11010901") ??
-      findAccByCode("110109") ??
+      findAccByCode("11019008") ??
+      findAccByCode("11019007") ??
       findAccByCode("110190") ??
       postableAccounts.find(
         (a) =>
@@ -176,7 +176,6 @@ export function FixedAssetsHub({ authContext, snapshot }: FixedAssetsHubProps) {
   );
   const defaultImpairmentContraAcc = React.useMemo(
     () =>
-      findAccByCode("110110") ??
       findAccByCode("110191") ??
       defaultAccumDepAcc,
     [findAccByCode, defaultAccumDepAcc]
@@ -985,7 +984,7 @@ export function FixedAssetsHub({ authContext, snapshot }: FixedAssetsHubProps) {
         <Card>
           <CardContent className="p-5 space-y-1">
             <p className="text-xs font-semibold text-muted-foreground">
-              {isAr ? "مجمع الإهلاك المتراكم (110109)" : "Accumulated Depreciation (110109)"}
+              {isAr ? "مجمع الإهلاك المتراكم (110190)" : "Accumulated Depreciation (110190)"}
             </p>
             <p className="font-mono text-2xl font-extrabold tabular-nums text-amber-700">
               ({formatDisplayAmount(
@@ -1007,7 +1006,7 @@ export function FixedAssetsHub({ authContext, snapshot }: FixedAssetsHubProps) {
         <Card>
           <CardContent className="p-5 space-y-1">
             <p className="text-xs font-semibold text-muted-foreground">
-              {isAr ? "مجمع خسائر الاضمحلال (110110)" : "Accumulated Impairment (110110)"}
+              {isAr ? "مجمع خسائر الاضمحلال (110191)" : "Accumulated Impairment (110191)"}
             </p>
             <p className="font-mono text-2xl font-extrabold tabular-nums text-rose-700">
               ({formatDisplayAmount(
@@ -1380,8 +1379,8 @@ export function FixedAssetsHub({ authContext, snapshot }: FixedAssetsHubProps) {
               </CardTitle>
               <CardDescription className="text-xs">
                 {isAr
-                  ? "يتم ربط الفئة تلقائياً بحسابها القياسي في شجرة الحسابات النهائية (110101–110108) ومجمع الإهلاك (110109) ومصروف الإهلاك (550101–550107)."
-                  : "Automatically maps each PPE category to Final Approved COA accounts (110101–110108), Accumulated Depreciation (110109), and Depreciation Expense (550101–550107)."}
+                  ? "يتم ربط الفئة تلقائياً بحسابها القياسي في شجرة الحسابات النهائية (110101–110108) ومجمع الإهلاك (110190) ومصروف الإهلاك (550101–550107)."
+                  : "Automatically maps each PPE category to Final Approved COA accounts (110101–110108), Accumulated Depreciation (110190), and Depreciation Expense (550101–550107)."}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -1664,7 +1663,7 @@ export function FixedAssetsHub({ authContext, snapshot }: FixedAssetsHubProps) {
                   </div>
                   <div className="space-y-1.5">
                     <Label className="text-xs font-semibold">
-                      {isAr ? "حساب مجمع الإهلاك (110109)" : "Accumulated Depreciation Account"}
+                      {isAr ? "حساب مجمع الإهلاك (110190)" : "Accumulated Depreciation Account"}
                     </Label>
                     <select
                       value={accumDepAccountId}
@@ -1706,7 +1705,7 @@ export function FixedAssetsHub({ authContext, snapshot }: FixedAssetsHubProps) {
                   </div>
                   <div className="space-y-1.5">
                     <Label className="text-xs font-semibold">
-                      {isAr ? "حساب مجمع الاضمحلال (110110)" : "Accumulated Impairment Account"}
+                      {isAr ? "حساب مجمع الاضمحلال (110191)" : "Accumulated Impairment Account"}
                     </Label>
                     <select
                       value={impairmentContraId}

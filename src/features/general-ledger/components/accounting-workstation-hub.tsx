@@ -59,8 +59,14 @@ import {
   JournalEntryDetailDialog,
   type JournalEntryDetailModel,
 } from "@/features/general-ledger/components/journal-entry-detail-dialog";
+import {
+  formatLineWithIfmsDimensions,
+  getIfmsActivitiesForCostCenter,
+  getIfmsActivityByCode,
+  validateIfmsActivityDimensions,
+} from "@/lib/accounting/ifms-cost-dimensions";
 
-const MASTER_IFRS_COA_COUNT = 406;
+const MASTER_IFRS_COA_COUNT = 407;
 
 const CoaImportPanel = dynamic(
   () =>
@@ -106,6 +112,16 @@ interface DraftLineState {
   description: string;
   cost_center_id: string;
   project_id: string;
+  activity_code: string;
+  school_code: string;
+  academic_year: string;
+  contract_code: string;
+  course_code: string;
+  course_type: string;
+  support_type: string;
+  inspection_type: string;
+  project_classification: string;
+  product_sku: string;
   transaction_debit: string;
   transaction_credit: string;
 }
@@ -248,6 +264,16 @@ export function AccountingWorkstationHub({
       description: "",
       cost_center_id: "",
       project_id: "",
+      activity_code: "",
+      school_code: "",
+      academic_year: "",
+      contract_code: "",
+      course_code: "",
+      course_type: "",
+      support_type: "",
+      inspection_type: "",
+      project_classification: "",
+      product_sku: "",
       transaction_debit: "0.0000",
       transaction_credit: "0.0000",
     },
@@ -257,6 +283,16 @@ export function AccountingWorkstationHub({
       description: "",
       cost_center_id: "",
       project_id: "",
+      activity_code: "",
+      school_code: "",
+      academic_year: "",
+      contract_code: "",
+      course_code: "",
+      course_type: "",
+      support_type: "",
+      inspection_type: "",
+      project_classification: "",
+      product_sku: "",
       transaction_debit: "0.0000",
       transaction_credit: "0.0000",
     },
@@ -818,6 +854,16 @@ export function AccountingWorkstationHub({
         description: "",
         cost_center_id: "",
         project_id: "",
+        activity_code: "",
+        school_code: "",
+        academic_year: "",
+        contract_code: "",
+        course_code: "",
+        course_type: "",
+        support_type: "",
+        inspection_type: "",
+        project_classification: "",
+        product_sku: "",
         transaction_debit: "0.0000",
         transaction_credit: "0.0000",
       },
@@ -843,6 +889,29 @@ export function AccountingWorkstationHub({
           updated.transaction_credit = "0.0000";
         } else if (field === "transaction_credit" && Number(value) > 0) {
           updated.transaction_debit = "0.0000";
+        } else if (field === "cost_center_id") {
+          // Reset IFMS activity & analytical dimensions when Cost Center changes
+          updated.activity_code = "";
+          updated.school_code = "";
+          updated.academic_year = "";
+          updated.contract_code = "";
+          updated.course_code = "";
+          updated.course_type = "";
+          updated.support_type = "";
+          updated.inspection_type = "";
+          updated.project_classification = "";
+          updated.product_sku = "";
+        } else if (field === "activity_code") {
+          // Reset dimension fields cleanly when switching Activity (prevents OD-01/02/05/07 leftovers)
+          updated.school_code = "";
+          updated.academic_year = "";
+          updated.contract_code = "";
+          updated.course_code = "";
+          updated.course_type = "";
+          updated.support_type = "";
+          updated.inspection_type = "";
+          updated.project_classification = "";
+          updated.product_sku = "";
         }
         return updated;
       })
@@ -888,6 +957,36 @@ export function AccountingWorkstationHub({
       return;
     }
 
+    // Validate IFMS Activity & Analytical Dimensions rules (F13 Rev7 / OD-01–OD-07)
+    for (let idx = 0; idx < lines.length; idx++) {
+      const l = lines[idx];
+      if (!l) continue;
+      const cc = snapshot.costCenters.find((c) => c.id === l.cost_center_id);
+      const check = validateIfmsActivityDimensions({
+        cost_center_code: cc?.code ?? null,
+        activity_code: l.activity_code || null,
+        school_code: l.school_code || null,
+        academic_year_code: l.academic_year || null,
+        contract_code: l.contract_code || null,
+        course_code: l.course_code || null,
+        course_type_code: l.course_type || null,
+        support_type_code: l.support_type || null,
+        inspection_type_code: l.inspection_type || null,
+        project_classification_code: l.project_classification || null,
+        product_sku: l.product_sku || null,
+      });
+      if (!check.valid) {
+        setFeedback({
+          type: "error",
+          message:
+            locale === "ar"
+              ? `سطر #${idx + 1}: ${check.errors_ar.join(" | ")}`
+              : `Line #${idx + 1}: ${check.errors_en.join(" | ")}`,
+        });
+        return;
+      }
+    }
+
     setFeedback(null);
     setIsSubmitting(true);
     try {
@@ -916,16 +1015,30 @@ export function AccountingWorkstationHub({
             title_ar: jeDocTitle.trim() || `مستند ${jeDocNumber.trim()}`,
           }
           : null,
-        lines: lines.map((l) => ({
-          account_id: l.account_id,
-          description: l.description || null,
-          cost_center_id: l.cost_center_id || null,
-          project_id: l.project_id || null,
-          transaction_currency: jeTxCurrency,
-          exchange_rate: jeExchangeRate,
-          transaction_debit: l.transaction_debit || "0.0000",
-          transaction_credit: l.transaction_credit || "0.0000",
-        })),
+        lines: lines.map((l) => {
+          const formattedDesc = formatLineWithIfmsDimensions(l.description, {
+            activityCode: l.activity_code,
+            schoolCode: l.school_code,
+            academicYear: l.academic_year,
+            contractCode: l.contract_code,
+            courseCode: l.course_code,
+            courseType: l.course_type,
+            supportType: l.support_type,
+            inspectionType: l.inspection_type,
+            projectClassification: l.project_classification,
+            productSku: l.product_sku,
+          });
+          return {
+            account_id: l.account_id,
+            description: formattedDesc || null,
+            cost_center_id: l.cost_center_id || null,
+            project_id: l.project_id || null,
+            transaction_currency: jeTxCurrency,
+            exchange_rate: jeExchangeRate,
+            transaction_debit: l.transaction_debit || "0.0000",
+            transaction_credit: l.transaction_credit || "0.0000",
+          };
+        }),
       });
 
       showResult(res);
@@ -939,6 +1052,16 @@ export function AccountingWorkstationHub({
           prev.map((l) => ({
             ...l,
             description: "",
+            activity_code: "",
+            school_code: "",
+            academic_year: "",
+            contract_code: "",
+            course_code: "",
+            course_type: "",
+            support_type: "",
+            inspection_type: "",
+            project_classification: "",
+            product_sku: "",
             transaction_debit: "0.0000",
             transaction_credit: "0.0000",
           }))
@@ -2274,7 +2397,7 @@ export function AccountingWorkstationHub({
                                   className="h-8 text-xs"
                                 />
                               </td>
-                              <td className="py-2 px-2.5">
+                              <td className="py-2 px-2.5 align-top space-y-1.5 min-w-[200px]">
                                 <select
                                   value={line.cost_center_id}
                                   onChange={(e) =>
@@ -2286,13 +2409,217 @@ export function AccountingWorkstationHub({
                                   }
                                   className="h-8 w-full rounded-md border border-input bg-background px-2 text-xs"
                                 >
-                                  <option value="">—</option>
+                                  <option value="">
+                                    {locale === "ar"
+                                      ? "— مركز التكلفة —"
+                                      : "— Cost Center —"}
+                                  </option>
                                   {snapshot.costCenters.map((cc) => (
                                     <option key={cc.id} value={cc.id}>
-                                      {cc.code} - {getLocalizedName(cc, locale)}
+                                      {cc.code} — {cc.name_ar} | {cc.name_en}
                                     </option>
                                   ))}
                                 </select>
+                                {(() => {
+                                  const selectedCc = snapshot.costCenters.find(
+                                    (c) => c.id === line.cost_center_id
+                                  );
+                                  const ccActivities = selectedCc
+                                    ? getIfmsActivitiesForCostCenter(selectedCc.code)
+                                    : [];
+                                  if (!selectedCc || ccActivities.length === 0) {
+                                    return null;
+                                  }
+                                  const selectedAct = getIfmsActivityByCode(
+                                    line.activity_code
+                                  );
+                                  const allowsDim = (dim: string) =>
+                                    selectedAct?.dimensions.some(
+                                      (d) =>
+                                        d.dimension === dim &&
+                                        d.requirement !== "not_applicable"
+                                    ) ?? false;
+
+                                  return (
+                                    <div className="space-y-1">
+                                      <select
+                                        value={line.activity_code}
+                                        onChange={(e) =>
+                                          updateJournalLine(
+                                            line.key,
+                                            "activity_code",
+                                            e.target.value
+                                          )
+                                        }
+                                        className="h-7 w-full rounded-md border border-orange-200 bg-orange-50/40 px-1.5 text-[11px]"
+                                      >
+                                        <option value="">
+                                          {locale === "ar"
+                                            ? "— النشاط (Activity) —"
+                                            : "— Activity —"}
+                                        </option>
+                                        {ccActivities.map((act) => (
+                                          <option key={act.code} value={act.code}>
+                                            {act.code} —{" "}
+                                            {locale === "ar"
+                                              ? act.name_ar
+                                              : act.name_en}
+                                          </option>
+                                        ))}
+                                      </select>
+
+                                      {selectedAct && (
+                                        <div className="grid grid-cols-2 gap-1">
+                                          {allowsDim("contract") && (
+                                            <Input
+                                              dir="ltr"
+                                              value={line.contract_code}
+                                              onChange={(e) =>
+                                                updateJournalLine(
+                                                  line.key,
+                                                  "contract_code",
+                                                  e.target.value
+                                                )
+                                              }
+                                              placeholder="CTR-000001"
+                                              className="h-6 px-1.5 text-[10px] font-mono"
+                                            />
+                                          )}
+                                          {allowsDim("school") && (
+                                            <Input
+                                              dir="ltr"
+                                              value={line.school_code}
+                                              onChange={(e) =>
+                                                updateJournalLine(
+                                                  line.key,
+                                                  "school_code",
+                                                  e.target.value
+                                                )
+                                              }
+                                              placeholder="SCH-000001"
+                                              className="h-6 px-1.5 text-[10px] font-mono"
+                                            />
+                                          )}
+                                          {allowsDim("academic_year") && (
+                                            <Input
+                                              dir="ltr"
+                                              value={line.academic_year}
+                                              onChange={(e) =>
+                                                updateJournalLine(
+                                                  line.key,
+                                                  "academic_year",
+                                                  e.target.value
+                                                )
+                                              }
+                                              placeholder="AY2026-2027"
+                                              className="h-6 px-1.5 text-[10px] font-mono"
+                                            />
+                                          )}
+                                          {allowsDim("course_type") && (
+                                            <select
+                                              value={line.course_type}
+                                              onChange={(e) =>
+                                                updateJournalLine(
+                                                  line.key,
+                                                  "course_type",
+                                                  e.target.value
+                                                )
+                                              }
+                                              className="h-6 rounded border border-input bg-background px-1 text-[10px] font-mono"
+                                            >
+                                              <option value="">CT01/CT02</option>
+                                              <option value="CT01">CT01 TOT</option>
+                                              <option value="CT02">CT02 Students</option>
+                                            </select>
+                                          )}
+                                          {allowsDim("course") && (
+                                            <Input
+                                              dir="ltr"
+                                              value={line.course_code}
+                                              onChange={(e) =>
+                                                updateJournalLine(
+                                                  line.key,
+                                                  "course_code",
+                                                  e.target.value
+                                                )
+                                              }
+                                              placeholder="CRS-000001"
+                                              className="h-6 px-1.5 text-[10px] font-mono"
+                                            />
+                                          )}
+                                          {allowsDim("product_sku") && (
+                                            <Input
+                                              dir="ltr"
+                                              value={line.product_sku}
+                                              onChange={(e) =>
+                                                updateJournalLine(
+                                                  line.key,
+                                                  "product_sku",
+                                                  e.target.value
+                                                )
+                                              }
+                                              placeholder="SKU-000001"
+                                              className="h-6 px-1.5 text-[10px] font-mono"
+                                            />
+                                          )}
+                                          {allowsDim("project_classification") && (
+                                            <select
+                                              value={line.project_classification}
+                                              onChange={(e) =>
+                                                updateJournalLine(
+                                                  line.key,
+                                                  "project_classification",
+                                                  e.target.value
+                                                )
+                                              }
+                                              className="h-6 rounded border border-input bg-background px-1 text-[10px] font-mono"
+                                            >
+                                              <option value="">RD01/RD02</option>
+                                              <option value="RD01">RD01 Research</option>
+                                              <option value="RD02">RD02 Dev</option>
+                                            </select>
+                                          )}
+                                          {allowsDim("support_type") && (
+                                            <select
+                                              value={line.support_type}
+                                              onChange={(e) =>
+                                                updateJournalLine(
+                                                  line.key,
+                                                  "support_type",
+                                                  e.target.value
+                                                )
+                                              }
+                                              className="h-6 rounded border border-input bg-background px-1 text-[10px] font-mono"
+                                            >
+                                              <option value="">ST01–ST03</option>
+                                              <option value="ST01">ST01 Internal</option>
+                                              <option value="ST02">ST02 Contract</option>
+                                              <option value="ST03">ST03 General</option>
+                                            </select>
+                                          )}
+                                          {allowsDim("inspection_type") && (
+                                            <select
+                                              value={line.inspection_type}
+                                              onChange={(e) =>
+                                                updateJournalLine(
+                                                  line.key,
+                                                  "inspection_type",
+                                                  e.target.value
+                                                )
+                                              }
+                                              className="h-6 rounded border border-input bg-background px-1 text-[10px] font-mono"
+                                            >
+                                              <option value="">IN01–IN03</option>
+                                              <option value="IN01">IN01 Incoming</option>
+                                              <option value="IN02">IN02 Pre-Dispatch</option>
+                                              <option value="IN03">IN03 Rental Return</option>
+                                            </select>
+                                          )}
+                                        </div>
+                                      )}
+                                    </div>
+                                  );
+                                })()}
                               </td>
                               <td className="py-2 px-2.5">
                                 <Input

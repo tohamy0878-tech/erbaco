@@ -153,7 +153,7 @@ function mapSubLedgerType(code: string, isPostable: boolean): SubLedgerControlTy
   if (code === "120403" || code.startsWith("110301") || code.startsWith("110302")) {
     return "work_in_progress";
   }
-  if (code.startsWith("1204") && code !== "120409") {
+  if (code.startsWith("1204") && code !== "120490") {
     return "inventory";
   }
   return "none";
@@ -302,11 +302,13 @@ export interface FinalApprovedCoaSeed {
 }
 
 /**
- * OFFICIAL FINAL APPROVED CONSOLIDATED CHART OF ACCOUNTS
- * Source: docs/coa/final_approved_chart_of_accounts.csv
- * Release Date: 2026-12-07 | Total Accounts: ${records.length}
- * Every code, parent link, Arabic/English name, posting flag, and balance nature
- * is preserved 100% verbatim from the explicitly approved master release.
+ * OFFICIAL FINAL APPROVED CONSOLIDATED CHART OF ACCOUNTS (CORRECTED REV2)
+ * Source: 01_COA_Master_Current.xlsx (IFMS Antigravity Design Package v0.1)
+ *         synced to docs/coa/final_approved_chart_of_accounts.csv
+ * Release Date: 2026-12-23 (Rev2) | Total Accounts: ${records.length}
+ * Includes controlled addition 11019008 (counterpart to 550107) and cross-reference
+ * alignment 11019007 ↔ 550106. Every code, parent link, Arabic/English name,
+ * posting flag, and balance nature is preserved 100% verbatim.
  */
 export const FINAL_APPROVED_COA: FinalApprovedCoaSeed[] = ${JSON.stringify(
   records,

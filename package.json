@@ -19,6 +19,7 @@
     "test:cost": "tsx scripts/test-phase6-cost-accounting.ts",
     "test:intelligence": "tsx scripts/test-phase7-financial-intelligence.ts",
     "test:assets": "tsx scripts/test-assets-modules.ts",
+    "test:ifms": "tsx scripts/test-ifms-coa-and-dimensions.ts",
     "test:readiness": "tsx scripts/test-phase8-production-readiness.ts",
     "test:all": "npm run typecheck && npm run test:accounting && npm run test:commercial && npm run test:cost && npm run test:intelligence && npm run test:assets && npm run test:readiness"
   },

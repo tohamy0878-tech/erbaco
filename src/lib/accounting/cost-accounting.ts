@@ -86,8 +86,8 @@ export function classifyExpenseAccount(account: {
 } {
   const nameLower = `${account.name_en} ${account.name_ar ?? ""}`.toLowerCase();
 
-  // COGS (5xxx) is Direct by default
-  if (account.account_class === "cogs" || account.account_code.startsWith("5")) {
+  // COGS (51*) is Direct by default; Operating Expenses (52*–58*) are classified below
+  if (account.account_class === "cogs" || account.account_code.startsWith("51")) {
     if (
       nameLower.includes("labor") ||
       nameLower.includes("wage") ||

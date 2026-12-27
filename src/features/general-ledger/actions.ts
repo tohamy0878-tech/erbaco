@@ -203,7 +203,7 @@ export async function toggleChartOfAccountStatusAction(
 }
 
 // -----------------------------------------------------------------------------
-// 3. SEED OFFICIAL FINAL APPROVED CONSOLIDATED CHART OF ACCOUNTS (406 ACCOUNTS)
+// 3. SEED OFFICIAL FINAL APPROVED CONSOLIDATED CHART OF ACCOUNTS (407 ACCOUNTS — REV2)
 // -----------------------------------------------------------------------------
 export async function seedStandardChartOfAccountsAction(
   companyId: string
@@ -1359,7 +1359,7 @@ export async function replaceRevenuesAndExpensesChartOfAccountsAction(
 }
 
 // -----------------------------------------------------------------------------
-// 11. ONE-CLICK SYNC FULL FINAL APPROVED CONSOLIDATED COA (406 ACCOUNTS, CLASSES 1–5, 6 LEVELS)
+// 11. ONE-CLICK SYNC FULL FINAL APPROVED CONSOLIDATED COA (407 ACCOUNTS — REV2, CLASSES 1–5, 6 LEVELS)
 // -----------------------------------------------------------------------------
 export async function seedFullMasterIfrsChartOfAccountsAction(
   companyId: string
@@ -1372,7 +1372,7 @@ export async function seedFullMasterIfrsChartOfAccountsAction(
 > {
   const masterCodeSet = new Set(FULL_MASTER_IFRS_COA.map((a) => a.account_code));
 
-  // 1. Batch-upsert all 406 final approved accounts (Classes 1–5, Levels 1–6)
+  // 1. Batch-upsert all 407 final approved accounts (Corrected Rev2, Classes 1–5, Levels 1–6)
   const result = await bulkImportChartOfAccountsAction({
     company_id: companyId,
     rows: FULL_MASTER_IFRS_COA.map((a) => ({
@@ -1393,7 +1393,7 @@ export async function seedFullMasterIfrsChartOfAccountsAction(
     return result;
   }
 
-  // 2. Safely delete ALL unused previous/superseded accounts across ALL classes not in the 406 approved release
+  // 2. Safely delete ALL unused previous/superseded accounts across ALL classes not in the 407 approved release
   const { deletedCount: cleanedLegacyCount, preservedUsedCount } =
     await deleteUnusedAccountsNotInCodeSet(companyId, masterCodeSet);
 

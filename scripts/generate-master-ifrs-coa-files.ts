@@ -16,7 +16,7 @@ import type { JournalEntryRecord } from "../src/lib/accounting/ledger-reports";
 const outDir = path.resolve(process.cwd(), "docs", "coa");
 fs.mkdirSync(outDir, { recursive: true });
 
-// 1. Validate Entire Final Approved Consolidated COA (406 Accounts — Classes 1 through 5, Levels 1–6)
+// 1. Validate Entire Final Approved Consolidated COA (407 Accounts — Corrected Rev2, Classes 1–5, Levels 1–6)
 const seenCodes = new Set<string>();
 for (const acc of FULL_MASTER_IFRS_COA) {
   assert.ok(
@@ -52,9 +52,9 @@ const countsByClass = {
     .length,
 };
 
-assert.equal(FULL_MASTER_IFRS_COA.length, 406);
+assert.equal(FULL_MASTER_IFRS_COA.length, 407);
 assert.deepEqual(countsByClass, {
-  asset: 131,
+  asset: 132,
   liability: 49,
   equity: 26,
   revenue: 47,
@@ -115,10 +115,10 @@ const addSheet = (
   return ws;
 };
 
-const wsAll = addSheet(wb, "الشجرة النهائية (406)", FULL_MASTER_IFRS_COA);
+const wsAll = addSheet(wb, "الشجرة النهائية (407)", FULL_MASTER_IFRS_COA);
 addSheet(
   wb,
-  "1-الأصول (131)",
+  "1-الأصول (132)",
   FULL_MASTER_IFRS_COA.filter((a) => a.account_class === "asset")
 );
 addSheet(
@@ -162,7 +162,7 @@ fs.writeFileSync(csvPath, "\uFEFF" + XLSX.utils.sheet_to_csv(wsAll), "utf8");
 // Section Workbooks
 const wbAssets = XLSX.utils.book_new();
 wbAssets.Workbook = { Views: [{ RTL: true }] };
-const wsAssets = addSheet(wbAssets, "الأصول المعتمدة (131)", MASTER_IFRS_ASSETS_COA);
+const wsAssets = addSheet(wbAssets, "الأصول المعتمدة (132)", MASTER_IFRS_ASSETS_COA);
 XLSX.writeFile(wbAssets, path.join(outDir, "assets_coa_recoded.xlsx"));
 fs.writeFileSync(
   path.join(outDir, "assets_coa_recoded.csv"),
@@ -209,10 +209,10 @@ assert.equal(parsed.length, FULL_MASTER_IFRS_COA.length);
 
 // 4. Full IFRS End-to-End Financial Statements Verification using Official Final Approved Postable Codes!
 // Opening: Cairo Treasury (12010101) DR 400,000 + Machinery & Equipment (110103) DR 600,000
-//        = Non-Current Lease Liabilities (210201) CR 250,000 + Local Suppliers (220101) CR 150,000 + Issued & Paid-up Capital (310101) CR 600,000
+//        = Non-Current Lease Liabilities (210201) CR 250,000 + Local Suppliers (220101) CR 150,000 + Issued & Paid-up Capital (311001) CR 600,000
 // Period Activity:
 //   TOT Revenue (410101) CR 300,000; TOT Returns Contra Revenue (430101) DR 20,000 => Net Revenue = 280,000
-//   TOT Lecturers Cost (5101010101 COGS) DR 100,000; Admin Salaries (5401) DR 50,000; Dep Expense (550102) DR 30,000 / Accum Dep (11010901 Contra Asset) CR 30,000
+//   TOT Lecturers Cost (5101010101 COGS) DR 100,000; Admin Salaries (5401) DR 50,000; Lab Equipment Dep Expense (550107) DR 30,000 / Accum Dep (11019008 Contra Asset) CR 30,000
 //   Cash received from sales: DR 280,000; Cash paid for COGS & Salaries: CR 150,000 => Closing Cash = 530,000
 const COMP_ID = "11111111-1111-4111-8111-111111111111";
 const testAccounts: ChartOfAccountNode[] = FULL_MASTER_IFRS_COA.map((a) => ({
@@ -301,7 +301,7 @@ const entries: JournalEntryRecord[] = [
       mkLine("je-open", 2, "110103", "600000.0000", "0.0000"),
       mkLine("je-open", 3, "210201", "0.0000", "250000.0000"),
       mkLine("je-open", 4, "220101", "0.0000", "150000.0000"),
-      mkLine("je-open", 5, "310101", "0.0000", "600000.0000"),
+      mkLine("je-open", 5, "311001", "0.0000", "600000.0000"),
     ],
   },
   {
@@ -342,8 +342,8 @@ const entries: JournalEntryRecord[] = [
       mkLine("je-ops", 4, "5101010101", "100000.0000", "0.0000"),
       mkLine("je-ops", 5, "5401", "50000.0000", "0.0000"),
       mkLine("je-ops", 6, "12010101", "0.0000", "150000.0000"),
-      mkLine("je-ops", 7, "550102", "30000.0000", "0.0000"),
-      mkLine("je-ops", 8, "11010901", "0.0000", "30000.0000"),
+      mkLine("je-ops", 7, "550107", "30000.0000", "0.0000"),
+      mkLine("je-ops", 8, "11019008", "0.0000", "30000.0000"),
     ],
   },
 ];

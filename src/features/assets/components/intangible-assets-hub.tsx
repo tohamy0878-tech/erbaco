@@ -163,7 +163,6 @@ export function IntangibleAssetsHub({
 
   const defaultAccumAmortAcc = React.useMemo(
     () =>
-      findAccByCode("110208") ??
       findAccByCode("110290") ??
       postableAccounts.find(
         (a) => a.account_class === "asset" && a.normal_balance === "credit"
@@ -181,7 +180,6 @@ export function IntangibleAssetsHub({
   );
   const defaultImpairmentContraAcc = React.useMemo(
     () =>
-      findAccByCode("110209") ??
       findAccByCode("110291") ??
       defaultAccumAmortAcc,
     [findAccByCode, defaultAccumAmortAcc]
@@ -1370,8 +1368,8 @@ export function IntangibleAssetsHub({
               </CardTitle>
               <CardDescription className="text-xs">
                 {isAr
-                  ? "تُربط كل فئة آلياً بحسابها القياسي (110201–110289)، ومجمع الإطفاء (110290)، ومصروف الإطفاء (630102). عند اختيار «الشهرة 110207» يُمنع الإطفاء تلقائياً طبقاً لمعيار IFRS 3 / IAS 38."
-                  : "Auto-maps categories to Unified IFRS COA (110201–110289), Accum. Amortization (110290), and Expense (630102). Goodwill automatically enforces indefinite life & zero amortization."}
+                  ? "تُربط كل فئة آلياً بحسابها القياسي (110201–110208)، ومجمع الإطفاء (110290)، ومصروف الإطفاء (550201–550207). عند اختيار «الشهرة 110208» يُمنع الإطفاء تلقائياً طبقاً لمعيار IFRS 3 / IAS 38."
+                  : "Auto-maps categories to Approved COA Rev2 (110201–110208), Accum. Amortization (110290), and Expense (550201–550207). Goodwill (110208) automatically enforces indefinite life & zero amortization."}
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -1608,7 +1606,7 @@ export function IntangibleAssetsHub({
                   </div>
                   <div className="space-y-1.5">
                     <Label className="text-xs font-semibold">
-                      {isAr ? "مركز التكلفة / مجمع الاضمحلال (110209)" : "Cost Center / Impairment"}
+                      {isAr ? "مركز التكلفة / مجمع الاضمحلال (110291)" : "Cost Center / Impairment (110291)"}
                     </Label>
                     <div className="grid grid-cols-2 gap-1">
                       <select
@@ -1747,8 +1745,8 @@ export function IntangibleAssetsHub({
               </CardTitle>
               <CardDescription className="text-xs">
                 {isAr
-                  ? "يقوم النظام تلقائياً بإطفاء الأصول محددة العمر فقط (مدين 550201–550207 / دائن 110208) وتخطي الشهرة والأصول غير محددة العمر امتثالاً لمعيار IAS 38."
-                  : "Amortizes finite-life intangibles only (DR 550201–550207 / CR 110208) and strictly skips Goodwill & indefinite-life assets."}
+                  ? "يقوم النظام تلقائياً بإطفاء الأصول محددة العمر فقط (مدين 550201–550207 / دائن 110290) وتخطي الشهرة والأصول غير محددة العمر امتثالاً لمعيار IAS 38."
+                  : "Amortizes finite-life intangibles only (DR 550201–550207 / CR 110290) and strictly skips Goodwill & indefinite-life assets."}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -1897,8 +1895,8 @@ export function IntangibleAssetsHub({
                 </div>
                 <CardDescription className="text-xs">
                   {isAr
-                    ? "إذا كانت القيمة الاستردادية ≥ الدفترية، يوثّق النظام اجتياز الاختبار دون قيد. وإذا كانت أقل، يرحّل قيد خسارة الاضمحلال (مدين 560204 / دائن 110209) تلقائياً."
-                    : "Logs a compliant IAS 36 pass if Recoverable >= Carrying; otherwise posts exact Impairment Loss (DR 560204 / CR 110209)."}
+                    ? "إذا كانت القيمة الاستردادية ≥ الدفترية، يوثّق النظام اجتياز الاختبار دون قيد. وإذا كانت أقل، يرحّل قيد خسارة الاضمحلال (مدين 560204 / دائن 110291) تلقائياً."
+                    : "Logs a compliant IAS 36 pass if Recoverable >= Carrying; otherwise posts exact Impairment Loss (DR 560204 / CR 110291)."}
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -1956,7 +1954,7 @@ export function IntangibleAssetsHub({
                       </select>
                     </div>
                     <div className="space-y-1">
-                      <Label className="text-xs">{isAr ? "حساب مجمع الاضمحلال (110209)" : "Accum. Impairment GL"}</Label>
+                      <Label className="text-xs">{isAr ? "حساب مجمع الاضمحلال (110291)" : "Accum. Impairment GL (110291)"}</Label>
                       <select
                         value={impContraAccId}
                         onChange={(e) => setImpContraAccId(e.target.value)}
@@ -2254,13 +2252,13 @@ export function IntangibleAssetsHub({
                       <td className="py-2 px-3 text-end">{formatDisplayAmount(rec.grossCostVariance, 2)}</td>
                     </tr>
                     <tr>
-                      <td className="py-2 px-3 font-sans font-medium">{isAr ? "مجمع الإطفاء (110208)" : "Accumulated Amortization"}</td>
+                      <td className="py-2 px-3 font-sans font-medium">{isAr ? "مجمع الإطفاء (110290)" : "Accumulated Amortization (110290)"}</td>
                       <td className="py-2 px-3 text-end">{formatDisplayAmount(rec.subLedgerAccumulatedCharge, 2)}</td>
                       <td className="py-2 px-3 text-end">{formatDisplayAmount(rec.glAccumulatedCharge, 2)}</td>
                       <td className="py-2 px-3 text-end">{formatDisplayAmount(rec.accumulatedChargeVariance, 2)}</td>
                     </tr>
                     <tr>
-                      <td className="py-2 px-3 font-sans font-medium">{isAr ? "مجمع الاضمحلال (110209)" : "Accumulated Impairment"}</td>
+                      <td className="py-2 px-3 font-sans font-medium">{isAr ? "مجمع الاضمحلال (110291)" : "Accumulated Impairment (110291)"}</td>
                       <td className="py-2 px-3 text-end">{formatDisplayAmount(rec.subLedgerAccumulatedImpairment, 2)}</td>
                       <td className="py-2 px-3 text-end">{formatDisplayAmount(rec.glAccumulatedImpairment, 2)}</td>
                       <td className="py-2 px-3 text-end">{formatDisplayAmount(rec.impairmentVariance, 2)}</td>

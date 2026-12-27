@@ -30,13 +30,14 @@ export interface MasterIfrsAccountSeed {
 }
 
 /**
- * OFFICIAL FINAL APPROVED CONSOLIDATED CHART OF ACCOUNTS (406 ACCOUNTS — CLASSES 1–5, LEVELS 1–6)
- * Source of truth: docs/coa/final_approved_chart_of_accounts.csv (Release: 2026-12-07)
- * - Class 1 (131 accounts): Assets (11 Non-Current + 12 Current, Levels 1–5)
- * - Class 2 (49 accounts):  Liabilities (21 Non-Current + 22 Current, Levels 1–4)
- * - Class 3 (26 accounts):  Equity (31 Share Capital, Reserves, OCI, Retained Earnings, NCI)
+ * OFFICIAL FINAL APPROVED CONSOLIDATED CHART OF ACCOUNTS (407 ACCOUNTS — CORRECTED REV2, CLASSES 1–5, LEVELS 1–6)
+ * Source of truth: 01_COA_Master_Current.xlsx (IFMS Antigravity Design Package v0.1, Corrected Rev2)
+ *                  synced to docs/coa/final_approved_chart_of_accounts.csv
+ * - Class 1 (132 accounts): Assets (11 Non-Current + 12 Current, Levels 1–5, incl. 11019008 ↔ 550107 & 11019007 ↔ 550106)
+ * - Class 2 (49 accounts):  Liabilities (21 Non-Current incl. 2108 + 22 Current, Levels 1–4)
+ * - Class 3 (26 accounts):  Equity (3110–3116 Share Capital, Reserves, OCI, Retained Earnings, NCI)
  * - Class 4 (47 accounts):  Revenues & Gains (41–46 including 43/44 Contra Revenue & 4501 Rental Income)
- * - Class 5 (153 accounts): Cost of Revenue 51* (34 accounts, up to Level 6) + Expenses 5, 52*–58* (119 accounts)
+ * - Class 5 (153 accounts): Cost of Revenue 51* (34 accounts, up to Level 6) + Expenses 5, 52*–58* (119 accounts, incl. 5706)
  */
 export const FULL_MASTER_IFRS_COA: MasterIfrsAccountSeed[] =
   FINAL_APPROVED_COA.map((a) => ({

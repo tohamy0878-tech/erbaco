@@ -271,16 +271,16 @@ export function CoaImportPanel({
     });
 
     exportMultiSheetExcelXlsx({
-      filename: "final_approved_master_ifrs_coa_406.xlsx",
+      filename: "final_approved_master_ifrs_coa_407_rev2.xlsx",
       rtl: isAr,
       sheets: [
         {
-          sheetName: isAr ? "الشجرة النهائية (406)" : "Final Master COA (406)",
+          sheetName: isAr ? "الشجرة النهائية (407)" : "Final Master COA (407)",
           columns: cols,
           rows: FULL_MASTER_IFRS_COA.map(mapRow),
         },
         {
-          sheetName: isAr ? "1-الأصول (131)" : "1-Assets (131)",
+          sheetName: isAr ? "1-الأصول (132)" : "1-Assets (132)",
           columns: cols,
           rows: FULL_MASTER_IFRS_COA.filter((a) => a.account_class === "asset").map(mapRow),
         },
@@ -548,19 +548,19 @@ export function CoaImportPanel({
       </CardHeader>
 
       <CardContent className="pt-4 space-y-4">
-        {/* Ready-to-Import Full Unified IFRS Master COA Banner (Final Approved Release — 406 Accounts) */}
+        {/* Ready-to-Import Full Unified IFRS Master COA Banner (Final Approved Release Rev2 — 407 Accounts) */}
         <div className="flex flex-col gap-3 rounded-xl border border-emerald-200/90 bg-emerald-50/70 p-4">
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
             <div className="space-y-0.5">
               <p className="text-xs font-bold text-emerald-950">
                 {isAr
-                  ? `شجرة الحسابات النهائية المعتمدة الموحدة (${FULL_MASTER_IFRS_COA.length} حساباً — الأقسام 1 إلى 5 عبر 6 مستويات)`
-                  : `Official Final Approved Consolidated COA (${FULL_MASTER_IFRS_COA.length} Accounts — Classes 1–5, 6 Levels)`}
+                  ? `شجرة الحسابات النهائية المعتمدة الموحدة Rev2 (${FULL_MASTER_IFRS_COA.length} حساباً — الأقسام 1 إلى 5 عبر 6 مستويات)`
+                  : `Official Final Approved Consolidated COA Rev2 (${FULL_MASTER_IFRS_COA.length} Accounts — Classes 1–5, 6 Levels)`}
               </p>
               <p className="text-[11px] text-emerald-800/90">
                 {isAr
-                  ? "الإصدار النهائي المعتمد: الأصول (131) + الالتزامات (49) + حقوق الملكية (26) + الإيرادات والمكاسب (47) + تكلفة الإيرادات (34) + المصروفات (119). يحذف الحسابات القديمة غير المستخدمة تلقائياً مع حماية أي حساب مرتبط بقيود."
-                  : "Final Approved Release: Assets (131) + Liabilities (49) + Equity (26) + Revenues & Gains (47) + Cost of Revenue (34) + Expenses (119). Safely removes unused legacy accounts while preserving posted accounts."}
+                  ? "الإصدار المصحّح Rev2: الأصول (132) + الالتزامات (49) + حقوق الملكية (26) + الإيرادات والمكاسب (47) + تكلفة الإيرادات (34) + المصروفات (119). يشمل 11019008 ↔ 550107 و11019007 ↔ 550106 وإعادة ترميز 3110–3116 و110190/110290، مع حذف الأكواد القديمة غير المستخدمة تلقائياً."
+                  : "Corrected Release Rev2: Assets (132) + Liabilities (49) + Equity (26) + Revenues & Gains (47) + Cost of Revenue (34) + Expenses (119). Includes 11019008 ↔ 550107, 11019007 ↔ 550106, and recoded 3110–3116 / 110190 / 110290 while preserving posted accounts."}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2 shrink-0">

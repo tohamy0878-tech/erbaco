@@ -18,6 +18,10 @@ import {
 import { useLocale } from "@/lib/i18n/locale-context";
 import { formatDisplayAmount } from "@/lib/accounting/decimal";
 import { exportBrandedPdfDocument } from "@/lib/export-import/pdf-report-engine";
+import {
+  getIfmsActivityByCode,
+  parseLineIfmsDimensions,
+} from "@/lib/accounting/ifms-cost-dimensions";
 import { formatBilingualAccountName } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -445,6 +449,24 @@ export function JournalEntryDetailDialog({
                   {entry.lines.map((line) => {
                     const isDebitLine = Number(line.base_debit) > 0;
                     const isCreditLine = Number(line.base_credit) > 0;
+                    const dims = parseLineIfmsDimensions(line.description);
+                    const actSpec = dims.activityCode
+                      ? getIfmsActivityByCode(dims.activityCode)
+                      : undefined;
+                    const hasAnyDimBadge = Boolean(
+                      line.cost_center_label ||
+                        line.project_label ||
+                        dims.activityCode ||
+                        dims.schoolCode ||
+                        dims.academicYear ||
+                        dims.contractCode ||
+                        dims.courseCode ||
+                        dims.courseType ||
+                        dims.supportType ||
+                        dims.inspectionType ||
+                        dims.projectClassification ||
+                        dims.productSku
+                    );
                     return (
                       <tr
                         key={line.id}
@@ -470,17 +492,70 @@ export function JournalEntryDetailDialog({
                           )}
                         </td>
                         <td className="py-2.5 px-3 text-slate-600 max-w-xs">
-                          <div>{line.description || "—"}</div>
-                          {(line.cost_center_label || line.project_label) && (
+                          <div>{dims.cleanDescription || "—"}</div>
+                          {hasAnyDimBadge && (
                             <div className="mt-1 flex flex-wrap gap-1">
                               {line.cost_center_label && (
                                 <span className="inline-flex rounded bg-purple-50 px-1.5 py-0.5 text-[10px] font-medium text-purple-700 ring-1 ring-purple-200/70">
                                   {line.cost_center_label}
                                 </span>
                               )}
+                              {dims.activityCode && (
+                                <span className="inline-flex rounded bg-orange-50 px-1.5 py-0.5 text-[10px] font-semibold text-orange-800 ring-1 ring-orange-200/80">
+                                  {dims.activityCode}
+                                  {actSpec
+                                    ? ` — ${isAr ? actSpec.name_ar : actSpec.name_en}`
+                                    : ""}
+                                </span>
+                              )}
                               {line.project_label && (
                                 <span className="inline-flex rounded bg-teal-50 px-1.5 py-0.5 text-[10px] font-medium text-teal-700 ring-1 ring-teal-200/70">
                                   {line.project_label}
+                                </span>
+                              )}
+                              {dims.contractCode && (
+                                <span className="inline-flex rounded bg-sky-50 px-1.5 py-0.5 text-[10px] font-mono text-sky-800 ring-1 ring-sky-200/70">
+                                  {dims.contractCode}
+                                </span>
+                              )}
+                              {dims.schoolCode && (
+                                <span className="inline-flex rounded bg-indigo-50 px-1.5 py-0.5 text-[10px] font-mono text-indigo-800 ring-1 ring-indigo-200/70">
+                                  {dims.schoolCode}
+                                </span>
+                              )}
+                              {dims.academicYear && (
+                                <span className="inline-flex rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-mono text-emerald-800 ring-1 ring-emerald-200/70">
+                                  {dims.academicYear}
+                                </span>
+                              )}
+                              {dims.courseType && (
+                                <span className="inline-flex rounded bg-amber-50 px-1.5 py-0.5 text-[10px] font-mono text-amber-800 ring-1 ring-amber-200/70">
+                                  {dims.courseType}
+                                </span>
+                              )}
+                              {dims.courseCode && (
+                                <span className="inline-flex rounded bg-amber-50 px-1.5 py-0.5 text-[10px] font-mono text-amber-800 ring-1 ring-amber-200/70">
+                                  {dims.courseCode}
+                                </span>
+                              )}
+                              {dims.supportType && (
+                                <span className="inline-flex rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-mono text-blue-800 ring-1 ring-blue-200/70">
+                                  {dims.supportType}
+                                </span>
+                              )}
+                              {dims.inspectionType && (
+                                <span className="inline-flex rounded bg-rose-50 px-1.5 py-0.5 text-[10px] font-mono text-rose-800 ring-1 ring-rose-200/70">
+                                  {dims.inspectionType}
+                                </span>
+                              )}
+                              {dims.projectClassification && (
+                                <span className="inline-flex rounded bg-violet-50 px-1.5 py-0.5 text-[10px] font-mono text-violet-800 ring-1 ring-violet-200/70">
+                                  {dims.projectClassification}
+                                </span>
+                              )}
+                              {dims.productSku && (
+                                <span className="inline-flex rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-mono text-slate-800 ring-1 ring-slate-200">
+                                  {dims.productSku}
                                 </span>
                               )}
                             </div>

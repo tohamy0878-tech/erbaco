@@ -7,16 +7,20 @@ import {
   AlertTriangle,
   Calculator,
   CheckCircle2,
+  Download,
   FileSpreadsheet,
   FolderKanban,
   GitBranch,
   Layers,
+  Loader2,
   Lock,
   PieChart,
   Play,
   Plus,
   Printer,
   Scale,
+  ShieldCheck,
+  Sparkles,
   TrendingUp,
 } from "lucide-react";
 import { useLocale } from "@/lib/i18n/locale-context";
@@ -33,7 +37,18 @@ import {
   createCostCenterAction,
   createProjectAction,
   executeAndPostCostAllocationAction,
+  seedIfmsApprovedCostCentersAction,
 } from "@/features/cost-centers/actions";
+import {
+  IFMS_APPROVED_ACTIVITIES,
+  IFMS_APPROVED_COST_CENTERS,
+  IFMS_APPROVED_COST_CENTER_CODES,
+  getIfmsCostCenterByCode,
+} from "@/lib/accounting/ifms-cost-dimensions";
+import {
+  IfmsDimensionsPanel,
+  exportIfmsDimensionsWorkbook,
+} from "@/features/cost-centers/components/ifms-dimensions-panel";
 import type { CostAccountingWorkspaceSnapshot } from "@/features/cost-centers/services/cost-accounting-service";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -67,6 +82,17 @@ export function CostAccountingHub({
     message: string;
   } | null>(null);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
+  const [isSyncingIfms, setIsSyncingIfms] = React.useState(false);
+
+  const syncedIfmsCenterCodes = React.useMemo(
+    () =>
+      new Set(
+        snapshot.costCenters
+          .map((c) => c.code.trim())
+          .filter((code) => IFMS_APPROVED_COST_CENTER_CODES.has(code))
+      ),
+    [snapshot.costCenters]
+  );
 
   const activeCompany = authContext.activeCompany;
   const activeMembership = authContext.activeMembership;
@@ -501,8 +527,16 @@ export function CostAccountingHub({
             <Layers className="h-3.5 w-3.5" />
             <span>
               {locale === "ar"
-                ? `مراكز التكلفة والأقسام (${snapshot.costCenters.length})`
-                : `Cost Centers & Departments (${snapshot.costCenters.length})`}
+                ? `شجرة مراكز التكلفة (${snapshot.costCenters.length})`
+                : `Cost Centers Tree (${snapshot.costCenters.length})`}
+            </span>
+          </TabsTrigger>
+          <TabsTrigger value="ifms-dimensions" className="gap-1.5 text-xs">
+            <Sparkles className="h-3.5 w-3.5 text-orange-600" />
+            <span>
+              {locale === "ar"
+                ? `الأنشطة والأبعاد التحليلية (${IFMS_APPROVED_ACTIVITIES.length} • F13)`
+                : `Activities & Analytical Dimensions (${IFMS_APPROVED_ACTIVITIES.length} • F13)`}
             </span>
           </TabsTrigger>
           <TabsTrigger
@@ -538,6 +572,129 @@ export function CostAccountingHub({
             TAB 1: COST CENTERS & DEPARTMENTAL COST ANALYSIS
         =================================================================== */}
         <TabsContent value="centers-depts" className="space-y-6">
+          {/* IFMS Approved Cost Centers Tree (01–10) One-Click Sync Banner */}
+          <div className="flex flex-col gap-3 rounded-2xl border border-emerald-200/90 bg-gradient-to-l from-emerald-50/80 via-white to-orange-50/40 p-4 shadow-sm">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <ShieldCheck className="h-4 w-4 text-emerald-700" />
+                  <span className="text-xs font-bold text-emerald-950">
+                    {locale === "ar"
+                      ? `شجرة مراكز التكلفة المعتمدة IFMS (10 مراكز رئيسية مستقلة 01–10 — لا توجد مراكز فرعية)`
+                      : `IFMS Approved Cost Centers Tree (10 Independent Main Centers 01–10 — No Sub-Centers)`}
+                  </span>
+                  <Badge
+                    variant={syncedIfmsCenterCodes.size === 10 ? "success" : "secondary"}
+                    className="text-[10px] font-mono"
+                  >
+                    {syncedIfmsCenterCodes.size} / 10{" "}
+                    {locale === "ar" ? "متزامن" : "Synced"}
+                  </Badge>
+                </div>
+                <p className="text-[11px] text-emerald-900/80 leading-relaxed">
+                  {locale === "ar"
+                    ? "01 التشغيل (101–106) • 02 الإدارة التكنولوجية (201–204) • 03 تطوير البرمجيات (301–303) • 04 تطوير المناهج (401–404 • F13) • 05 المبيعات والتسويق • 06 المالية • 07 الموارد البشرية • 08 الشؤون الإدارية • 09 تكنولوجيا المعلومات الداخلية • 10 الإدارة التنفيذية."
+                    : "01 Operations (101–106) • 02 Technology Mgmt (201–204) • 03 Software Dev (301–303) • 04 Curriculum Dev (401–404 • F13) • 05 Sales & Marketing • 06 Finance • 07 HR • 08 Admin Affairs • 09 Internal IT • 10 Executive Mgmt."}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => exportIfmsDimensionsWorkbook(locale)}
+                  className="h-8 text-xs gap-1.5 border-emerald-300 bg-white text-emerald-800 hover:bg-emerald-50"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  <span>
+                    {locale === "ar"
+                      ? "تحميل الدليل (.xlsx)"
+                      : "Download Reference .xlsx"}
+                  </span>
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  disabled={!canManageCost || isSyncingIfms}
+                  onClick={async () => {
+                    setIsSyncingIfms(true);
+                    try {
+                      const res = await seedIfmsApprovedCostCentersAction(
+                        activeCompany.id
+                      );
+                      showResult(res);
+                    } finally {
+                      setIsSyncingIfms(false);
+                    }
+                  }}
+                  className="h-8 text-xs gap-1.5 bg-emerald-600 text-white hover:bg-emerald-700"
+                >
+                  {isSyncingIfms ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                  )}
+                  <span>
+                    {locale === "ar"
+                      ? "اعتماد ومزامنة المراكز الـ 10 (01–10)"
+                      : "Sync Approved 10 Cost Centers (01–10)"}
+                  </span>
+                </Button>
+              </div>
+            </div>
+
+            {/* Compact 10-Center Visual Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 pt-2 border-t border-emerald-200/70">
+              {IFMS_APPROVED_COST_CENTERS.map((cc) => {
+                const isSynced = syncedIfmsCenterCodes.has(cc.code);
+                return (
+                  <div
+                    key={cc.code}
+                    className={`rounded-lg border px-2.5 py-2 text-[11px] transition-colors ${
+                      isSynced
+                        ? "border-emerald-200 bg-white"
+                        : "border-dashed border-amber-300 bg-amber-50/40"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="font-mono font-bold text-slate-900">
+                        {cc.code}
+                      </span>
+                      <span
+                        className={`text-[9.5px] font-semibold px-1.5 py-0.5 rounded ${
+                          isSynced
+                            ? "bg-emerald-100 text-emerald-800"
+                            : "bg-amber-100 text-amber-800"
+                        }`}
+                      >
+                        {isSynced
+                          ? locale === "ar"
+                            ? "مفعّل"
+                            : "Active"
+                          : locale === "ar"
+                            ? "بانتظار المزامنة"
+                            : "Pending Sync"}
+                      </span>
+                    </div>
+                    <p className="font-bold text-slate-900 mt-1 truncate">
+                      {cc.name_ar}
+                    </p>
+                    <p className="text-[10px] text-slate-500 truncate" dir="ltr">
+                      {cc.name_en}
+                    </p>
+                    <p className="text-[9.5px] text-slate-500 mt-1 font-mono">
+                      {cc.activity_codes.length > 0
+                        ? `${locale === "ar" ? "الأنشطة" : "Acts"}: ${cc.activity_codes.join(", ")}`
+                        : locale === "ar"
+                          ? "على مستوى المركز"
+                          : "Center-level only"}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
             {/* Create Cost Center */}
             <Card className="xl:col-span-1">
@@ -718,34 +875,54 @@ export function CostAccountingHub({
                         </tr>
                       </thead>
                       <tbody className="divide-y font-mono tabular-nums">
-                        {snapshot.costCenterPerformance.map((row) => (
-                          <tr key={row.cost_center_id}>
-                            <td className="py-2 px-2 font-semibold text-primary">
-                              {row.code}
-                            </td>
-                            <td className="py-2 px-2 font-sans font-medium">
-                              {locale === "ar" ? row.name_ar : row.name_en}
-                            </td>
-                            <td className="py-2 px-2 text-end">
-                              {formatDisplayAmount(
-                                row.direct_material_base,
-                                2
-                              )}
-                            </td>
-                            <td className="py-2 px-2 text-end">
-                              {formatDisplayAmount(row.direct_labor_base, 2)}
-                            </td>
-                            <td className="py-2 px-2 text-end">
-                              {formatDisplayAmount(
-                                row.indirect_overhead_base,
-                                2
-                              )}
-                            </td>
-                            <td className="py-2 px-2 text-end font-bold text-primary">
-                              {formatDisplayAmount(row.total_net_cost_base, 2)}
-                            </td>
-                          </tr>
-                        ))}
+                        {snapshot.costCenterPerformance.map((row) => {
+                          const ifmsSpec = getIfmsCostCenterByCode(row.code);
+                          return (
+                            <tr key={row.cost_center_id}>
+                              <td className="py-2 px-2 font-semibold text-primary">
+                                {row.code}
+                              </td>
+                              <td className="py-2 px-2 font-sans">
+                                <span className="font-semibold text-slate-900 block">
+                                  {row.name_ar}
+                                </span>
+                                <span
+                                  className="text-[10.5px] text-slate-500 block"
+                                  dir="ltr"
+                                >
+                                  {row.name_en}
+                                </span>
+                                {ifmsSpec && (
+                                  <span className="inline-block mt-0.5 text-[10px] font-mono text-orange-700">
+                                    {ifmsSpec.activity_codes.length > 0
+                                      ? `${locale === "ar" ? "الأنشطة:" : "Activities:"} ${ifmsSpec.activity_codes.join(" • ")}`
+                                      : locale === "ar"
+                                        ? "مركز مستقل بلا أنشطة فرعية"
+                                        : "Independent center — no sub-activities"}
+                                  </span>
+                                )}
+                              </td>
+                              <td className="py-2 px-2 text-end">
+                                {formatDisplayAmount(
+                                  row.direct_material_base,
+                                  2
+                                )}
+                              </td>
+                              <td className="py-2 px-2 text-end">
+                                {formatDisplayAmount(row.direct_labor_base, 2)}
+                              </td>
+                              <td className="py-2 px-2 text-end">
+                                {formatDisplayAmount(
+                                  row.indirect_overhead_base,
+                                  2
+                                )}
+                              </td>
+                              <td className="py-2 px-2 text-end font-bold text-primary">
+                                {formatDisplayAmount(row.total_net_cost_base, 2)}
+                              </td>
+                            </tr>
+                          );
+                        })}
                       </tbody>
                     </table>
                   </div>
@@ -801,6 +978,13 @@ export function CostAccountingHub({
               )}
             </CardContent>
           </Card>
+        </TabsContent>
+
+        {/* ===================================================================
+            TAB 1B: IFMS APPROVED ACTIVITIES & ANALYTICAL DIMENSIONS (F13)
+        =================================================================== */}
+        <TabsContent value="ifms-dimensions" className="space-y-6">
+          <IfmsDimensionsPanel />
         </TabsContent>
 
         {/* ===================================================================
