@@ -11,6 +11,7 @@ import {
   IFMS_APPROVED_COST_CENTERS,
   IFMS_APPROVED_COST_CENTER_CODES,
 } from "@/lib/accounting/ifms-cost-dimensions";
+import { IFMS_BUDGET_MODULE_SETTINGS } from "@/lib/accounting/ifms-readiness-governance";
 import type { ActionResult } from "@/features/companies/actions";
 
 // -----------------------------------------------------------------------------
@@ -747,6 +748,18 @@ export async function createBudgetWithLineAction(
   rawInput: z.infer<typeof createBudgetSchema>
 ): Promise<ActionResult> {
   try {
+    // IFMS Governance Control (2026-12-27 Owner Directive — G-34, G-35, G-36):
+    // Budget Module and Budgetary Control are DISABLED until company budget policy is approved.
+    if (!IFMS_BUDGET_MODULE_SETTINGS.BUDGET_MODULE_ENABLED) {
+      return {
+        success: false,
+        message_en:
+          "Budget Module Disabled (BUDGET_MODULE_ENABLED=FALSE, G-34..G-36): Operational budget creation and budgetary control are currently disabled per Owner directive. Existing records remain read-only for audit, and PR/PO/GL operations continue unaffected.",
+        message_ar:
+          "موديول الموازنة معطّل حالياً بقرار المالك (BUDGET_MODULE_ENABLED=FALSE — بوابات G-34 إلى G-36): لا يُسمح بإنشاء أو اعتماد موازنات تشغيلية جديدة لحين اعتماد سياسة الموازنات وتفويض التفعيل. السجلات التاريخية محفوظة للقراءة والتدقيق فقط دون تأثر المشتريات أو القيود.",
+      };
+    }
+
     const parsed = createBudgetSchema.safeParse(rawInput);
     if (!parsed.success) {
       return {

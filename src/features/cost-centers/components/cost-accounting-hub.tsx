@@ -49,6 +49,10 @@ import {
   IfmsDimensionsPanel,
   exportIfmsDimensionsWorkbook,
 } from "@/features/cost-centers/components/ifms-dimensions-panel";
+import {
+  IFMS_BUDGET_ACTIVATION_CONDITIONS,
+  IFMS_BUDGET_MODULE_SETTINGS,
+} from "@/lib/accounting/ifms-readiness-governance";
 import type { CostAccountingWorkspaceSnapshot } from "@/features/cost-centers/services/cost-accounting-service";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -562,9 +566,17 @@ export function CostAccountingHub({
             <PieChart className="h-3.5 w-3.5" />
             <span>
               {locale === "ar"
-                ? "الموازنات التقديرية والانحرافات"
-                : "Budgets & Variance Analysis"}
+                ? "الموازنات التقديرية"
+                : "Budgets & Variance"}
             </span>
+            {!IFMS_BUDGET_MODULE_SETTINGS.BUDGET_MODULE_ENABLED && (
+              <Badge
+                variant="secondary"
+                className="text-[9px] px-1.5 py-0 bg-amber-100 text-amber-900"
+              >
+                {locale === "ar" ? "معطّل (OFF)" : "OFF"}
+              </Badge>
+            )}
           </TabsTrigger>
         </TabsList>
 
@@ -1834,97 +1846,162 @@ export function CostAccountingHub({
         </TabsContent>
 
         {/* ===================================================================
-            TAB 4: BUDGETS & BUDGET VARIANCE ANALYSIS
+            TAB 4: BUDGETS & BUDGET VARIANCE ANALYSIS (DISABLED PER OWNER DIRECTIVE)
         =================================================================== */}
         <TabsContent value="budgets-variance" className="space-y-6">
+          {!IFMS_BUDGET_MODULE_SETTINGS.BUDGET_MODULE_ENABLED && (
+            <Alert variant="warning">
+              <Lock className="h-4 w-4" />
+              <AlertTitle className="text-xs font-bold">
+                {locale === "ar"
+                  ? "موديول الموازنة والرقابة الموازنية معطّلان حالياً بقرار مالك المشروع (BUDGET_MODULE_ENABLED = FALSE • BUDGET_CONTROL_ENABLED = FALSE)"
+                  : "Budget Module & Budgetary Control Disabled per Owner Directive (BUDGET_MODULE_ENABLED = FALSE • BUDGET_CONTROL_ENABLED = FALSE)"}
+              </AlertTitle>
+              <AlertDescription className="text-xs mt-1 space-y-1.5">
+                <p>
+                  {locale === "ar"
+                    ? IFMS_BUDGET_MODULE_SETTINGS.policy_note_ar
+                    : IFMS_BUDGET_MODULE_SETTINGS.policy_note_en}
+                </p>
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <Badge variant="outline" className="font-mono text-[10px]">
+                    BUDGET_PLANNING_MODE: {IFMS_BUDGET_MODULE_SETTINGS.BUDGET_PLANNING_MODE}
+                  </Badge>
+                  <Badge variant="outline" className="font-mono text-[10px]">
+                    BUDGET_CONTROL_MODE: {IFMS_BUDGET_MODULE_SETTINGS.BUDGET_CONTROL_MODE}
+                  </Badge>
+                  <Link
+                    href="/settings?tab=ifms-governance"
+                    className="text-[11px] font-bold text-orange-700 underline underline-offset-2"
+                  >
+                    {locale === "ar"
+                      ? "عرض شروط التفعيل وسجل بوابات G-34 إلى G-36 ←"
+                      : "View Activation Preconditions & Gates G-34..G-36 →"}
+                  </Link>
+                </div>
+              </AlertDescription>
+            </Alert>
+          )}
+
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
             <Card className="xl:col-span-1">
               <CardHeader>
-                <CardTitle className="text-base">
-                  {locale === "ar"
-                    ? "إضافة موازنة تقديرية وبند حساب"
-                    : "Add Budget & Account Baseline"}
+                <CardTitle className="text-base flex items-center gap-2">
+                  {!IFMS_BUDGET_MODULE_SETTINGS.BUDGET_MODULE_ENABLED && (
+                    <Lock className="h-4 w-4 text-amber-600" />
+                  )}
+                  <span>
+                    {!IFMS_BUDGET_MODULE_SETTINGS.BUDGET_MODULE_ENABLED
+                      ? locale === "ar"
+                        ? "إدخال واعتماد الموازنات (مغلق حالياً)"
+                        : "Budget Entry & Approval (Disabled)"
+                      : locale === "ar"
+                        ? "إضافة موازنة تقديرية وبند حساب"
+                        : "Add Budget & Account Baseline"}
+                  </span>
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <form
-                  onSubmit={async (e) => {
-                    e.preventDefault();
-                    if (!openPeriod) return;
-                    setIsSubmitting(true);
-                    try {
-                      const res = await createBudgetWithLineAction({
-                        company_id: activeCompany.id,
-                        fiscal_year_id: openPeriod.fiscal_year_id,
-                        fiscal_period_id: openPeriod.id,
-                        code: budgetCode,
-                        name_ar: budgetNameAr,
-                        name_en: budgetNameEn,
-                        base_currency: activeCompany.base_currency,
-                        account_id: budgetAccId,
-                        cost_center_id: budgetCcId || null,
-                        budgeted_debit_base: budgetAmount,
-                      });
-                      showResult(res);
-                    } finally {
-                      setIsSubmitting(false);
-                    }
-                  }}
-                  className="space-y-3"
-                >
-                  <div>
-                    <Label className="text-xs">
-                      {locale === "ar" ? "كود الموازنة" : "Budget Code"}
-                    </Label>
-                    <Input
-                      required
-                      dir="ltr"
-                      value={budgetCode}
-                      onChange={(e) => setBudgetCode(e.target.value)}
-                    />
-                  </div>
-                  <div>
-                    <Label className="text-xs">
-                      {locale === "ar" ? "الحساب" : "Expense Account"}
-                    </Label>
-                    <select
-                      value={budgetAccId}
-                      onChange={(e) => setBudgetAccId(e.target.value)}
-                      className="flex h-9 w-full rounded-md border border-input bg-background px-2 text-xs"
-                    >
-                      {expenseAccounts.map((a) => (
-                        <option key={a.id} value={a.id}>
-                          {formatBilingualAccountOption(a, locale)}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <Label className="text-xs">
+                {!IFMS_BUDGET_MODULE_SETTINGS.BUDGET_MODULE_ENABLED ? (
+                  <div className="space-y-3 text-xs text-slate-600">
+                    <p className="leading-relaxed">
                       {locale === "ar"
-                        ? "المبلغ المعتمد في الموازنة"
-                        : "Budgeted Amount"}
-                    </Label>
-                    <Input
-                      dir="ltr"
-                      value={budgetAmount}
-                      onChange={(e) => setBudgetAmount(e.target.value)}
-                      className="font-mono"
-                    />
+                        ? "لا يُسمح بإعداد أو إدخال أو اعتماد موازنات تشغيلية جديدة حالياً (G-34 إلى G-36). تبقى المشتريات (PR/PO) والعقود والقيود المحاسبية تعمل بصورة طبيعية كاملة دون أي حجز أو منع موازني."
+                        : "Operational budget creation and approval are locked (G-34..G-36). PR/PO/Contracts and GL postings continue operating normally without budget checks or reservations."}
+                    </p>
+                    <div className="rounded-xl border border-amber-200/80 bg-amber-50/50 p-3 space-y-1.5">
+                      <p className="text-[11px] font-bold text-amber-950">
+                        {locale === "ar"
+                          ? "شروط التفعيل المستقبلية (6 ضوابط):"
+                          : "Future Activation Preconditions (6 Controls):"}
+                      </p>
+                      <ol className="list-decimal ps-4 space-y-1 text-[11px] text-amber-900">
+                        {IFMS_BUDGET_ACTIVATION_CONDITIONS.map((c) => (
+                          <li key={c.step}>{locale === "ar" ? c.ar : c.en}</li>
+                        ))}
+                      </ol>
+                    </div>
                   </div>
-                  <Button
-                    type="submit"
-                    className="w-full"
-                    disabled={!canManageCost || isSubmitting || !openPeriod}
+                ) : (
+                  <form
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      if (!openPeriod) return;
+                      setIsSubmitting(true);
+                      try {
+                        const res = await createBudgetWithLineAction({
+                          company_id: activeCompany.id,
+                          fiscal_year_id: openPeriod.fiscal_year_id,
+                          fiscal_period_id: openPeriod.id,
+                          code: budgetCode,
+                          name_ar: budgetNameAr,
+                          name_en: budgetNameEn,
+                          base_currency: activeCompany.base_currency,
+                          account_id: budgetAccId,
+                          cost_center_id: budgetCcId || null,
+                          budgeted_debit_base: budgetAmount,
+                        });
+                        showResult(res);
+                      } finally {
+                        setIsSubmitting(false);
+                      }
+                    }}
+                    className="space-y-3"
                   >
-                    <Plus className="h-4 w-4" />
-                    <span>
-                      {locale === "ar"
-                        ? "اعتماد وحفظ بند الموازنة"
-                        : "Save Budget Line"}
-                    </span>
-                  </Button>
-                </form>
+                    <div>
+                      <Label className="text-xs">
+                        {locale === "ar" ? "كود الموازنة" : "Budget Code"}
+                      </Label>
+                      <Input
+                        required
+                        dir="ltr"
+                        value={budgetCode}
+                        onChange={(e) => setBudgetCode(e.target.value)}
+                      />
+                    </div>
+                    <div>
+                      <Label className="text-xs">
+                        {locale === "ar" ? "الحساب" : "Expense Account"}
+                      </Label>
+                      <select
+                        value={budgetAccId}
+                        onChange={(e) => setBudgetAccId(e.target.value)}
+                        className="flex h-9 w-full rounded-md border border-input bg-background px-2 text-xs"
+                      >
+                        {expenseAccounts.map((a) => (
+                          <option key={a.id} value={a.id}>
+                            {formatBilingualAccountOption(a, locale)}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <Label className="text-xs">
+                        {locale === "ar"
+                          ? "المبلغ المعتمد في الموازنة"
+                          : "Budgeted Amount"}
+                      </Label>
+                      <Input
+                        dir="ltr"
+                        value={budgetAmount}
+                        onChange={(e) => setBudgetAmount(e.target.value)}
+                        className="font-mono"
+                      />
+                    </div>
+                    <Button
+                      type="submit"
+                      className="w-full"
+                      disabled={!canManageCost || isSubmitting || !openPeriod}
+                    >
+                      <Plus className="h-4 w-4" />
+                      <span>
+                        {locale === "ar"
+                          ? "اعتماد وحفظ بند الموازنة"
+                          : "Save Budget Line"}
+                      </span>
+                    </Button>
+                  </form>
+                )}
               </CardContent>
             </Card>
 
@@ -1932,8 +2009,8 @@ export function CostAccountingHub({
               <CardHeader>
                 <CardTitle className="text-base">
                   {locale === "ar"
-                    ? "لوحة تحليل انحرافات الموازنة التقديرية مقابل الأداء الفعلي (Budget Variance)"
-                    : "Budget vs. Actual Variance Analysis Dashboard"}
+                    ? "السجل التاريخي لانحرافات الموازنة (للقراءة والتدقيق فقط)"
+                    : "Historical Budget vs. Actual Audit Register (Read-Only)"}
                 </CardTitle>
               </CardHeader>
               <CardContent>

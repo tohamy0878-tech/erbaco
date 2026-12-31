@@ -22,6 +22,7 @@ import {
   MASTER_IFRS_CLASSES_4_TO_5,
   MASTER_IFRS_LIABILITIES_EQUITY_COA,
 } from "@/lib/accounting/master-ifrs-coa";
+import { validateJournalLinesIfmsDimensions } from "@/lib/accounting/ifms-cost-dimensions";
 import type { ActionResult } from "@/features/companies/actions";
 import type { AccountClass } from "@/types/erp";
 
@@ -302,6 +303,51 @@ export async function createJournalEntryAction(
         success: false,
         message_en: `Posting date (${input.posting_date}) must fall within period (${periodRow.start_date} to ${periodRow.end_date}).`,
         message_ar: `تاريخ الترحيل (${input.posting_date}) يجب أن يقع ضمن نطاق الفترة المحاسبية (${periodRow.start_date} إلى ${periodRow.end_date}).`,
+      };
+    }
+
+    // 2B. Server-side IFMS Activity, Account-Class Guard, Cost Center & F13 (OD-01..OD-07) Verification
+    const uniqueAccountIds = Array.from(new Set(input.lines.map((l) => l.account_id)));
+    const uniqueCostCenterIds = Array.from(
+      new Set(input.lines.map((l) => l.cost_center_id).filter((id): id is string => Boolean(id)))
+    );
+
+    const [accountsLookup, costCentersLookup] = await Promise.all([
+      supabase
+        .from("chart_of_accounts")
+        .select("id, account_code")
+        .eq("company_id", input.company_id)
+        .in("id", uniqueAccountIds),
+      uniqueCostCenterIds.length > 0
+        ? supabase
+            .from("cost_centers")
+            .select("id, code")
+            .eq("company_id", input.company_id)
+            .in("id", uniqueCostCenterIds)
+        : Promise.resolve({ data: [] as { id: string; code: string }[], error: null }),
+    ]);
+
+    const accountCodeById = new Map<string, string>(
+      (accountsLookup.data ?? []).map((a) => [a.id, a.account_code])
+    );
+    const costCenterCodeById = new Map<string, string>(
+      (costCentersLookup.data ?? []).map((c) => [c.id, c.code])
+    );
+
+    const ifmsServerCheck = validateJournalLinesIfmsDimensions(
+      input.lines.map((l, idx) => ({
+        lineNumber: idx + 1,
+        accountCode: accountCodeById.get(l.account_id) ?? null,
+        costCenterCode: l.cost_center_id ? (costCenterCodeById.get(l.cost_center_id) ?? null) : null,
+        description: l.description ?? null,
+      }))
+    );
+
+    if (!ifmsServerCheck.valid) {
+      return {
+        success: false,
+        message_en: `Line #${ifmsServerCheck.failedLineNumber}: ${ifmsServerCheck.errors_en.join(" | ")}`,
+        message_ar: `سطر #${ifmsServerCheck.failedLineNumber}: ${ifmsServerCheck.errors_ar.join(" | ")}`,
       };
     }
 
@@ -621,6 +667,45 @@ export async function postJournalEntryAction(
       "gl.post"
     );
 
+    // Fetch entry & active member count to enforce IFMS SOD-04 (Maker ≠ Approver/Poster)
+    const [{ data: entryRow, error: entryFetchErr }, { count: activeMemberCount }] =
+      await Promise.all([
+        supabase
+          .from("journal_entries")
+          .select("id, entry_number, created_by, status")
+          .eq("company_id", companyId)
+          .eq("id", journalEntryId)
+          .maybeSingle(),
+        supabase
+          .from("company_memberships")
+          .select("id", { count: "exact", head: true })
+          .eq("company_id", companyId)
+          .eq("is_active", true),
+      ]);
+
+    if (entryFetchErr || !entryRow) {
+      return {
+        success: false,
+        message_en: "Journal entry not found in active company.",
+        message_ar: "قيد اليومية غير موجود في الشركة النشطة.",
+      };
+    }
+
+    const isSelfApproval = Boolean(
+      entryRow.created_by && entryRow.created_by === user.id
+    );
+    const hasMultipleMembers = (activeMemberCount ?? 0) > 1;
+
+    if (isSelfApproval && hasMultipleMembers) {
+      return {
+        success: false,
+        message_en:
+          "Segregation of Duties Violation (SOD-04): The preparer of a manual journal entry cannot approve and post their own entry. An independent approver is required.",
+        message_ar:
+          "مخالفة ضابط فصل المهام (SOD-04): لا يجوز لمُعدّ قيد اليومية اعتماد وترحيل قيده بنفسه؛ يلزم اعتماد القيد وترحيله من مراجع/معتمد مالي مستقل.",
+      };
+    }
+
     const { error } = await supabase
       .from("journal_entries")
       .update({
@@ -640,6 +725,20 @@ export async function postJournalEntryAction(
         message_ar: `رفض الترحيل من قاعدة البيانات: ${error.message}`,
       };
     }
+
+    await supabase.from("audit_logs").insert({
+      company_id: companyId,
+      actor_user_id: user.id,
+      table_name: "journal_entries",
+      record_id: journalEntryId,
+      action: "POST",
+      new_data: {
+        entry_number: entryRow.entry_number,
+        status: "posted",
+        sod_04_enforced: !isSelfApproval,
+        sod_solo_workspace_exception: isSelfApproval && !hasMultipleMembers,
+      },
+    });
 
     revalidatePath("/", "layout");
     return {

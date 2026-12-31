@@ -1,0 +1,339 @@
+{
+  "package": "IFMS Antigravity Design Package v0.1 (READINESS_UPDATED — Conditionally Approved Manifest v0.2)",
+  "manifest_version": "0.2-CONDITIONAL-DESIGN-APPROVED",
+  "status": "CONDITIONALLY APPROVED FOR DESIGN / PROTOTYPE ONLY (NON-POSTING) – NOT BASELINE FROZEN",
+  "date": "2026-12-28",
+  "reconciliation_reference": "IFMS_ANTIGRAVITY_FINAL_DECISION_HANDOFF_v1.0.md (GAP-01)",
+  "conditional_design_approval": {
+    "approval_id": "IFMS-CDA-2026-12-28-v1.0",
+    "approval_date": "2026-12-28",
+    "approval_mode": "PROTOTYPE — NON-POSTING",
+    "approval_scope": "CONDITIONAL DESIGN APPROVAL ONLY — NO LIVE POSTING, NO LIVE DB MIGRATION, NO EXTERNAL INTEGRATION",
+    "gap_01_status": "APPROVED_CONDITIONALLY_NON_DESTRUCTIVE",
+    "coa_cr_status": "APPROVED_CONDITIONALLY_DESIGN_ADDENDUM_ONLY",
+    "inv_011_status": "CONDITIONALLY_APPROVED_SIMULATION_ONLY_OPTION_B",
+    "inv_013_status": "CONDITIONALLY_APPROVED_SIMULATION_ONLY_OPTION_B",
+    "fa_001_cfo_closure_ref": "CFO-FA-001-2026-12-29",
+    "fa_001_cfo_closure_status": "CFO_APPROVED_PROTOTYPE_NON_POSTING",
+    "cfo_sit_uat_final_approval_order": {
+      "order_ref": "CFO-SIT-UAT-ORDER-2026-12-29",
+      "tax_rule_ref": "TAX-001",
+      "approval_date": "2026-12-29",
+      "mode": "ISOLATED SIT/UAT — NON-POSTING (GL Posted = FALSE)",
+      "checklist_html_file": "public/ifms-checklist-approval.html",
+      "vat_220401_12060701": "REVIEW_MODE_WITH_EXEMPT_CONTRACTS (pending final legal auditor sign-off)",
+      "wht_220402_12060702": "MANUAL_FOR_REVIEW_ONLY (auto unreviewed supplier withholding strictly prohibited)",
+      "active_banks_and_treasuries": [
+        "12010201",
+        "12010202",
+        "12010101",
+        "12010102"
+      ],
+      "fx_and_bank_002_12010202": "CBE_REFERENCE_PLUS_MANUAL_OVERRIDE; BANK-002 charges MANUAL_FOR_REVIEW",
+      "lab_equipment_useful_life_110103_11019008_550107": "60_MONTHS_5_YEARS_STANDARD",
+      "capex_threshold_and_vehicles_110104": "DEFERRED_FOR_PHYSICAL_INVENTORY (110104 & additional assets posting closed)",
+      "tax_001_rules": {
+        "rule_id": "TAX-001",
+        "vat_220401_12060701": {
+          "line_separation": "MANDATORY — Never mix taxable (14%) and exempt/excluded items on a single invoice line; assign an independent tax code per line (lab equipment supply/lease vs. educational or maintenance service).",
+          "input_vat_12060701_conditions": [
+            "Compliant tax/e-invoice bearing entity legal name and tax registration ID",
+            "Proof of payment or settlement",
+            "Purchase linked to a taxable activity"
+          ],
+          "fixed_asset_vat_isolation": "Isolate lab equipment (110103) purchase VAT from daily operating purchase VAT in purchase reports to streamline refund inspection."
+        },
+        "wht_220402_12060702": {
+          "approved_workflow": "MANUAL_FOR_REVIEW before posting (Phase 1 automatic supplier deduction strictly prohibited).",
+          "mixed_contracts_rule": "Split taxable base per component (supply vs. installation/operations) per contract or invoice; if inseparable, escalate to Legal Review prior to any posting (ESCALATED_TAX001_LEGAL_REVIEW_REQUIRED)."
+        },
+        "monthly_pre_close_reconciliation": {
+          "vat_reconciliation": "Mandatory reconciliation between (220401 / 12060701) ledger balances and VAT return prior to month close.",
+          "wht_reconciliation": "Mandatory reconciliation between (220402 / 12060702) ledger balances and submitted/received WHT forms & certificates; document any timing variance as a standalone reconciliation item."
+        }
+      }
+    },
+    "ext_boundary_status": "STAGING_AND_QUARANTINE_ONLY_OD_INV_03",
+    "live_coa_modified": false,
+    "proposed_0009_sql_executed": false,
+    "live_gl_posting_executed": false,
+    "external_connection_active": false,
+    "simulation_only_rules_option_b": {
+      "FA-001": "CFO-approved prototype closure (CFO-FA-001-2026-12-29): Ready-for-use lab & scientific equipment for Direct Use or School/Lab Lease maps to existing postable 110103 with depreciation linked to 11019008 / 550107 and mandatory Contract/School/Academic Year analytical dimensions per activity (e.g. 101 & 104); resale stays strictly outside Fixed Assets on 120405 (or 120404) and hits COGS only upon delivery (POD); GL Posted = FALSE.",
+      "PAY-009": "Non-posting simulation ONLY: Direct labor clearing to 120403 (SOD-08, zero double expense); automatic month-close block (BLOCKED_PERIOD_CLOSE_UNDISTRIBUTED_LABOR) whenever LABOR_UNDISTRIBUTED_PENDING > 0 unless explicit documented CFO escalation (deferral reason + expected settlement date).",
+      "INV-011": "Non-posting simulation ONLY: Direct Labor Hours locked as the SOLE allocation basis to DR 120403 (WIP) / CR OH_CLEARING_PENDING (HOLD for final settlement), monthly or at production order close; Direct Materials % disabled; any over/under-absorbed variance routed to CFO review prior to month close; zero live GL posting.",
+      "INV-013": "Non-posting simulation ONLY: DR postable 51* detail account per contract/activity (510202 blocked) / CR 120404 (or matching postable 1204*), triggered strictly upon POD / approved delivery note — never on proforma invoice or advance payment."
+    },
+    "gated_hold_rules": [
+      "INV-011 (Live Posting & Final OH Driver/Clearing Policy — Simulation Only Approved)",
+      "INV-013 (Live Posting & Final COGS Policy — Simulation Only Approved)",
+      "EXT-01..EXT-07 (OD-INV-03 Quarantine & Staging Only — No External Journals)"
+    ],
+    "preconditions_before_baseline_freeze_doc06_sit_uat": [
+      "Approve live INV-011 Manufacturing Overhead driver policy, final clearing account & CFO variance settlement policy (G-11)",
+      "Approve live INV-013 COGS mapping & recognition policy (G-13)",
+      "Close remaining open HOLD gates before Baseline Freeze, DOC-06, or SIT/UAT"
+    ],
+    "field_pilot_non_statutory_mode": {
+      "mode": "PILOT / NON-STATUTORY",
+      "active": true,
+      "effective_date": "2026-12-29",
+      "statutory_filing_prohibited": true,
+      "official_approval_prohibited": true,
+      "disclaimer_ar": "المخرجات والتقارير الحالية مخصّصة للاختبار التجريبي الميداني فقط، وليست اعتماداً رسمياً أو إقراراً ضريبياً.",
+      "ui_banners_active": [
+        "src/features/companies/components/ifms-readiness-governance-panel.tsx",
+        "public/ifms-checklist-approval.html",
+        "src/features/ifms-prototype/components/ifms-prototype-hub.tsx"
+      ]
+    }
+  },
+  "governance": {
+    "WS-01": "OPEN – NOT FROZEN",
+    "Baseline Freeze": "NOT APPROVED (INV-011 & INV-013 SIMULATION ONLY; LIVE POLICIES PENDING)",
+    "DOC-06": "NOT AUTHORIZED / NOT STARTED (INV-011 & INV-013 SIMULATION ONLY; LIVE POLICIES PENDING)",
+    "DOC-05": "CLOSED – DOCUMENTARY GOVERNANCE REVIEW (R4 SCOPE) only",
+    "SIT_UAT": "NOT EXECUTED (INV-011 & INV-013 SIMULATION ONLY; LIVE POLICIES PENDING)"
+  },
+  "budget_module_status": {
+    "BUDGET_MODULE_ENABLED": false,
+    "BUDGET_PLANNING_MODE": "DISABLED",
+    "BUDGET_CONTROL_ENABLED": false,
+    "BUDGET_CONTROL_MODE": "DISABLED",
+    "policy": "Not yet approved by the company; design retained for future activation."
+  },
+  "handoff_decision": "CONDITIONAL DESIGN HANDOFF – NOT PRODUCTION AUTHORIZATION",
+  "module_readiness_domains": 16,
+  "current_register": "Project Register v115 / Update 123",
+  "current_matrix": "Matrix v6.8.16",
+  "current_d05": "D-05 Rev20",
+  "antigravity_instructions": "v1.2",
+  "version_roles_clarification": {
+    "v0.1": "Authoritative base reference package (IFMS_Antigravity_Design_Package_v0_1_2026-12-26_READINESS_UPDATED.zip — 27 files, 407-account COA, CC 01–10, F13 Rev7/Rev7.1, 53 HOLD gates)",
+    "v0.2": "Reconciled SHA-256 integrity manifest for GAP-01 (records independently verified hashes of the 2 updated XLSX files while preserving v0.1 predecessor hashes without silent overwrite)",
+    "v1.0": "Controlled COA Change Request Addendum (COA-CR-2026-12-28-v1.0) & Conditional Design Approval (IFMS-CDA-2026-12-28-v1.0: 7 additive accounts, PAY-009/INV-010/012 design rules, and INV-011/INV-013 Simulation Only)"
+  },
+  "hold_gates_53_classification": {
+    "total_gates": 53,
+    "closed_by_simulation": {
+      "count": 4,
+      "gate_ids": [
+        "G-09",
+        "G-11",
+        "G-13",
+        "G-26"
+      ],
+      "note": "Covered by non-posting simulation under IFMS-CDA-2026-12-28-v1.0; live GL posting remains halted."
+    },
+    "pending_policy_decision": {
+      "count": 43,
+      "gate_ids": [
+        "G-01",
+        "G-02",
+        "G-03",
+        "G-04",
+        "G-05",
+        "G-08",
+        "G-10",
+        "G-12",
+        "G-15",
+        "G-16",
+        "G-17",
+        "G-18",
+        "G-19",
+        "G-20",
+        "G-21",
+        "G-22",
+        "G-23",
+        "G-24",
+        "G-25",
+        "G-27",
+        "G-28",
+        "G-29",
+        "G-30",
+        "G-31",
+        "G-32",
+        "G-33",
+        "G-37",
+        "G-38",
+        "G-39",
+        "G-40",
+        "G-41",
+        "G-42",
+        "G-43",
+        "G-44",
+        "G-45",
+        "G-46",
+        "G-47",
+        "G-48",
+        "G-49",
+        "G-50",
+        "G-51",
+        "G-52",
+        "G-53"
+      ],
+      "note": "Awaiting accounting/tax policy decisions or approved entity master data prior to live posting."
+    },
+    "out_of_current_scope": {
+      "count": 6,
+      "gate_ids": [
+        "G-06",
+        "G-07",
+        "G-14",
+        "G-34",
+        "G-35",
+        "G-36"
+      ],
+      "note": "Explicitly outside current prototype scope: Baseline Freeze (G-06), DOC-06 & SIT/UAT (G-07), live external inventory integration (G-14), and disabled Budget module (G-34..G-36)."
+    }
+  },
+  "independent_sha256_verification": {
+    "verification_id": "SHA256-IND-VER-2026-12-28-01",
+    "verified_at_utc": "2026-12-28T11:39:04Z",
+    "source_archive": "IFMS_Antigravity_Design_Package_v0_1_2026-12-26_READINESS_UPDATED.zip",
+    "algorithm_and_tool": ".NET System.Security.Cryptography.SHA256 direct ZIP entry stream verification",
+    "evidence_report": "docs/architecture/IFMS_ISOLATED_SIMULATION_SAMPLE_REPORT_v1_0.md",
+    "verified_files": [
+      {
+        "file": "IFMS_Antigravity_Pending_Decisions_and_HOLD_Register_v0_1.xlsx",
+        "size_bytes": 22245,
+        "zip_entry_last_write_utc": "2026-12-27T09:54:52Z",
+        "predecessor_v0_1_sha256": "9be6e086a532d21fb0b2f4b773dfb699acb78bcf8e592488f9455b2b67a3fd6d",
+        "independently_verified_sha256": "0512c8b16fe4e7ace7fa1568bf370c668a1590e64ce972815561812a74e77de0",
+        "matches_v0_2": true
+      },
+      {
+        "file": "IFMS_FA_CIP_Intangibles_Accounting_Design_Rev0_3.xlsx",
+        "size_bytes": 28369,
+        "zip_entry_last_write_utc": "2026-12-27T09:54:52Z",
+        "predecessor_v0_1_sha256": "6dcc0ec9aa80b2a1fcb37f24f1d1f07b7bfc3b1fd5c6811475b19dfbc9586d51",
+        "independently_verified_sha256": "3124648dc6ef9937ff975c80ea596582f73cb0e6acc0fc8769c8a159e6fd08b3",
+        "matches_v0_2": true
+      }
+    ]
+  },
+  "coa_change_request_addendum": {
+    "addendum_id": "COA-CR-2026-12-28-v1.0",
+    "source_decision": "IFMS_ANTIGRAVITY_FINAL_DECISION_HANDOFF_v1.0.md (§1.2)",
+    "base_coa_file": "01_COA_Master_Current.xlsx (407 accounts preserved unchanged)",
+    "base_coa_sha256": "34ebf6bbe8f9ee8b44392de9bfdd7548b517d4c27357cb60f5d144a188864f73",
+    "approved_additive_accounts": [
+      "5207",
+      "5313",
+      "110109",
+      "11019002",
+      "11019004",
+      "11019005",
+      "11019006"
+    ],
+    "existing_account_scope_controls": {
+      "5403": "Restricted to G&A only (Cost Centers 06–10)",
+      "220405": "Mandatory analytical subledger split (Employee portion vs. Employer portion)"
+    },
+    "non_postable_protected_codes": [
+      "110101",
+      "110102",
+      "110104",
+      "110301",
+      "120602",
+      "311501",
+      "311502",
+      "510202"
+    ],
+    "live_coa_mutation_executed": false
+  },
+  "superseded_predecessor_audit_trail": {
+    "predecessor_manifest": "SHA256_Manifest_Antigravity_Design_Package_v0_1.json (2026-12-27)",
+    "reconciliation_note": "Historical v0.1 hashes are preserved below and NOT silently overwritten. All 25 other package files remain bit-for-bit identical.",
+    "reconciled_files": [
+      {
+        "file": "IFMS_Antigravity_Pending_Decisions_and_HOLD_Register_v0_1.xlsx",
+        "predecessor_v0_1_manifest_sha256": "9be6e086a532d21fb0b2f4b773dfb699acb78bcf8e592488f9455b2b67a3fd6d",
+        "verified_actual_sha256": "0512c8b16fe4e7ace7fa1568bf370c668a1590e64ce972815561812a74e77de0",
+        "status": "CONDITIONALLY_APPROVED_IN_V0_2_PREDECESSOR_PRESERVED"
+      },
+      {
+        "file": "IFMS_FA_CIP_Intangibles_Accounting_Design_Rev0_3.xlsx",
+        "predecessor_v0_1_manifest_sha256": "6dcc0ec9aa80b2a1fcb37f24f1d1f07b7bfc3b1fd5c6811475b19dfbc9586d51",
+        "verified_actual_sha256": "3124648dc6ef9937ff975c80ea596582f73cb0e6acc0fc8769c8a159e6fd08b3",
+        "status": "CONDITIONALLY_APPROVED_IN_V0_2_PREDECESSOR_PRESERVED"
+      }
+    ]
+  },
+  "file_count": 27,
+  "files": {
+    "00_IFMS_Unified_Current_Source_and_Open_Gates_Register_v0_2.xlsx": "e5f93d7662b87bfd8ff5380e5c623fa976b6079b68ab6568d5a8898c759f7cfe",
+    "00_README_AR_Antigravity_Design_Package_v0_1.docx": "75bec148c306b2c6fa7345f400e9bf574d1a6d903de036d2abee18e82fd534ec",
+    "01_COA_Master_Current.xlsx": "34ebf6bbe8f9ee8b44392de9bfdd7548b517d4c27357cb60f5d144a188864f73",
+    "02_Cost_Centers_Activities_Analytical_Dimensions_Approved_Reference.pdf": "79422c33e0879e6db373adf33fa5205144b3919b12f9b6e5afe5593522d03bd7",
+    "03_Analytical_Dimension_Rules_F13_Rev7.docx": "9cdc622a6a327b3a193839786946b5956ae2b549d57a7d35f2cdfd78f2c6a93e",
+    "04_Activity_Dimension_Matrix_F13_Rev7_1.xlsx": "658bdf61fa47640f50d6075f9669eced137859f56d95f3ac20f04d73eafdb4a4",
+    "05_Project_Reference_Register_v115_Update123.xlsx": "9a7f8e3139c5edf09bc5f8b928503dc9a2fae486b098339f56a1a0620c6d3ae9",
+    "06_Master_Design_Completion_Matrix_v6_8_16.xlsx": "ad65cfd453de0ea8e154b47e3eafb50304edafe415fecbcc1dd5fbf3d3086794",
+    "07_D05_Evidence_Register_Rev20.xlsx": "fa9a6c2c5c12ade69b98e576606dff3265da52331a1432bb2180fe00be020026",
+    "08_DOC05_Master_Specification_R4.docx": "c6b791f73196a33db57ef4596149f47e23b638e1587f23354d06a37536a792bf",
+    "09_Accounting_Guide_Controlled_Addendum_v1_2.docx": "3bd3786d7b689c74899de6d954dd51a2e0a97d5f730d9c6fa7a8054b549fd783",
+    "10_Accounting_Guide_Reconciliation_Review_v11.xlsx": "de26898cec8ac884fb4eeb4814cfa9f6adfd2d0657e1255d65e877bba4b866e2",
+    "11_EX39_Action_and_PreImplementation_Test_Register_Rev3.xlsx": "1ec2ced8fa73b4611c80f199fffaedd55864a24a361cce1d475aee1324134af1",
+    "12_EX39_Owner_Approval_and_Disposition_Record.docx": "5fa819031c3c0f08fe4015b26f938287f1e24f2070f3117030b54d4e3d6b72d8",
+    "13_EX39_Phase3_Disposition_Report.docx": "9a9b48332aae6e2531149e0d0fb9313c534e58ef30674339ae69557c8bc6d969",
+    "14_WS01_Full_Source_Crosswalk_Report_HASH_CORRECTED.docx": "ea881e5e9d68d15d43171796485c55d6e99f33441f1c1a9b7d979bbbac133cb1",
+    "15_Project_Master_Synchronization_Report.docx": "61752c8920c1d1893c0d216e153ab9495c1ca58973184ada7b5ec7fb7d96ef17",
+    "ANTIGRAVITY_MASTER_INSTRUCTIONS_v1.2_2026-12-26.md": "fb20b8f9cf88fc689c7e7104db27fe7a344e87f3ccc7c602cfde7c0b1bb38a27",
+    "IFMS_Antigravity_Pending_Decisions_and_HOLD_Register_v0_1.xlsx": "0512c8b16fe4e7ace7fa1568bf370c668a1590e64ce972815561812a74e77de0",
+    "IFMS_External_Inventory_Internal_Production_Costing_Design_Note_Rev0_7_AR_EN.docx": "1a7da499b7184d9aa9cf02cd15f402c65a298377c6513521aa87fc690ce5004d",
+    "IFMS_External_Inventory_Internal_Production_Costing_Design_Rev0_7.xlsx": "2ae83c1c2192892136e9c5fdc7a969b772b128bdce27cd4e2dd855dcb85dcf0a",
+    "IFMS_FA_CIP_Intangibles_Accounting_Design_Note_Rev0_3_AR_EN.docx": "3a952c497d03a4601ec45aa64d3c5d2feba4fb7bd3c1dfcc56cf1182a5d14444",
+    "IFMS_FA_CIP_Intangibles_Accounting_Design_Rev0_3.xlsx": "3124648dc6ef9937ff975c80ea596582f73cb0e6acc0fc8769c8a159e6fd08b3",
+    "IFMS_Payroll_Accounting_and_Cost_Allocation_Design_Note_Rev0_2_AR_EN.docx": "3df6c421bb1a8d8f78c033c17a1387833aaf90405c2c1d8017a1338f121edce9",
+    "IFMS_Payroll_Accounting_and_Cost_Allocation_Design_Rev0_2.xlsx": "cac68d32be7055e4f37e3ed06bf6574ae539d0c995ec8086a331f175b09c299d",
+    "IFMS_Unified_Accounting_Framework_Design_Note_Rev0_1_AR_2026-12-23.docx": "d8ad26372735f02a544939facbc071173179da54adc0ed6045e0ae1a56274ea4",
+    "IFMS_Unified_Accounting_Posting_Matrix_and_Module_Controls_Rev0_1.xlsx": "8833a14d22a7cdf6c92a3dd793b8ece3cc2125e35a3aaf46a58617116f555e0b"
+  },
+  "post_export_sit_uat_tc07_verification": {
+    "verification_id": "SHA256-SIT-UAT-TC07-2026-12-29",
+    "order_ref": "CFO-SIT-UAT-ORDER-2026-12-29",
+    "tax_rule_ref": "TAX-001",
+    "field_pilot_mode": "PILOT / NON-STATUTORY",
+    "verified_date": "2026-12-29",
+    "base_package_27_files_verified_exact_match": true,
+    "base_package_v0_2_transcription_fix_note": "Corrected missing leading zero in 07_D05_Evidence_Register_Rev20.xlsx hash (63->64 hex chars: ...be020026) to match authoritative v0.1 manifest and ZIP stream 27/27 byte-for-byte.",
+    "base_coa_01_master_sha256_unchanged": "34ebf6bbe8f9ee8b44392de9bfdd7548b517d4c27357cb60f5d144a188864f73",
+    "predecessor_v0_1_audit_trail_preserved": true,
+    "invariants": {
+      "gl_posting_executed": false,
+      "base_coa_407_modified": false,
+      "budget_module_enabled": false,
+      "budget_control_enabled": false,
+      "budget_planning_mode": "DISABLED"
+    },
+    "tc01_to_tc07_summary": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "overall_status": "PASS (ISOLATED SIT/UAT — NON-POSTING)"
+    },
+    "exported_artifacts": {
+      "docs/coa/final_approved_chart_of_accounts.csv": {
+        "sha256": "6dd81803bb684a43838e2207c0edc9fd4f1e28ccfc4cc81a262ff1efc234f13e",
+        "size_bytes": 175378
+      },
+      "public/ifms-checklist-approval.html": {
+        "sha256": "537393f2fefcf86aa0895bb668b99290a06b1a1e83e18ae20b721264cd4edcf9",
+        "size_bytes": 42253
+      },
+      "docs/architecture/IFMS_COA_CHANGE_REQUEST_ADDENDUM_v1_0.md": {
+        "sha256": "c34ac6d0297e70f6999fb69a0295b139ccb10516bb061f2dbb2693122bfb7065",
+        "size_bytes": 15252
+      },
+      "docs/architecture/IFMS_ISOLATED_SIT_UAT_FULL_MONTH_REPORT_v1_0.md": {
+        "sha256": "0c93f94ccec798481db3180f6563d96566412c1aed4f2b1245ef6213eb08c2c0",
+        "size_bytes": 6244
+      },
+      "docs/architecture/IFMS_ISOLATED_SIT_UAT_TC01_TC07_EVIDENCE_2026-12-29.json": {
+        "sha256": "c933d8b7726400a3543580ec251c05a704f2bd8353f2e9a764ab3b4fef0f3c12",
+        "size_bytes": 8987
+      }
+    }
+  }
+}

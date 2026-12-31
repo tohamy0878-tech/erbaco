@@ -957,12 +957,14 @@ export function AccountingWorkstationHub({
       return;
     }
 
-    // Validate IFMS Activity & Analytical Dimensions rules (F13 Rev7 / OD-01–OD-07)
+    // Validate IFMS Activity & Analytical Dimensions rules (F13 Rev7 / OD-01–OD-07 + Account-Class Guard)
     for (let idx = 0; idx < lines.length; idx++) {
       const l = lines[idx];
       if (!l) continue;
+      const acc = snapshot.accounts.find((a) => a.id === l.account_id);
       const cc = snapshot.costCenters.find((c) => c.id === l.cost_center_id);
       const check = validateIfmsActivityDimensions({
+        account_code: acc?.account_code ?? null,
         cost_center_code: cc?.code ?? null,
         activity_code: l.activity_code || null,
         school_code: l.school_code || null,

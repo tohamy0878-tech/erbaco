@@ -11,6 +11,7 @@ import {
   ChevronLeft,
   ChevronRight,
   FileSpreadsheet,
+  FlaskConical,
   GitBranch,
   HardDrive,
   Landmark,
@@ -141,6 +142,13 @@ export const ERP_NAV_SECTIONS: ErpNavSection[] = [
     title_ar: "إدارة المؤسسة والحوكمة",
     title_en: "Organization & Governance",
     items: [
+      {
+        id: "ifms-prototype",
+        href: "/ifms-prototype",
+        label_ar: "نماذج وهيكلة IFMS (Prototype)",
+        label_en: "IFMS Prototype & Gaps",
+        icon: FlaskConical,
+      },
       {
         id: "settings",
         href: "/settings",

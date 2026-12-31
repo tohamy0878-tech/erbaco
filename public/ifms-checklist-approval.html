@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أمر الاعتماد الموحّد للمدير المالي — IFMS SIT/UAT + قاعدة TAX-001</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #ea580c;
+      --accent-soft: #fff7ed;
+      --ok: #047857;
+      --ok-soft: #ecfdf5;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --danger: #be123c;
+      --danger-soft: #fff1f2;
+      --indigo: #3730a3;
+      --indigo-soft: #eef2ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 24px 16px 48px;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #334155 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 22px 24px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.1);
+      color: #fef3c7;
+    }
+    .badge.locked {
+      background: rgba(225, 29, 72, 0.22);
+      border-color: rgba(251, 113, 133, 0.5);
+      color: #ffe4e6;
+    }
+    .badge.ok {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #d1fae5;
+    }
+    .badge.tax {
+      background: rgba(99, 102, 241, 0.25);
+      border-color: rgba(165, 180, 252, 0.55);
+      color: #e0e7ff;
+    }
+    .guardrails {
+      background: var(--danger-soft);
+      border: 1px solid #fecdd3;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 12.5px;
+      color: #881337;
+    }
+    .guardrails strong { color: var(--danger); }
+    .pilot-banner {
+      background: linear-gradient(135deg, #fffbeb 0%, #fff7ed 55%, #fff1f2 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.14);
+      display: grid;
+      gap: 6px;
+    }
+    .pilot-banner-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #78350f;
+    }
+    .pilot-pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #d97706;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .pilot-banner p {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: #881337;
+    }
+    .pilot-banner small {
+      font-size: 11.5px;
+      color: #475569;
+    }
+    .section-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .section-banner.tax {
+      background: var(--indigo-soft);
+      border-color: #c7d2fe;
+    }
+    .section-banner h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .section-banner.tax h2 { color: var(--indigo); }
+    .section-banner span {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button {
+      cursor: pointer;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #fff;
+      color: var(--ink);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    button:hover { background: #f1f5f9; }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    button.primary:hover { background: #c2410c; }
+    button.indigo {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #fff;
+    }
+    button.indigo:hover { background: #312e81; }
+    button.secondary {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #fff;
+    }
+    button.secondary:hover { background: #1e293b; }
+    .save-status {
+      font-size: 12px;
+      color: var(--ok);
+      font-weight: 700;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 540px) {
+      .grid, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card.tax-card {
+      border-color: #c7d2fe;
+      background: linear-gradient(180deg, #ffffff 0%, #fafbff 100%);
+    }
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .codes {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #fed7aa;
+      border-radius: 8px;
+      padding: 2px 8px;
+      white-space: nowrap;
+      direction: ltr;
+    }
+    .codes.tax-code {
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      border-color: #c7d2fe;
+    }
+    .accounts-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+    label.field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    select, input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+      color: var(--ink);
+      background: #fff;
+    }
+    textarea { min-height: 62px; resize: vertical; }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12px;
+      color: #334155;
+      background: var(--ok-soft);
+      border: 1px solid #a7f3d0;
+      padding: 7px 10px;
+      border-radius: 10px;
+    }
+    .check-row input[type="checkbox"] {
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+    .check-row.warn {
+      background: var(--warn-soft);
+      border-color: #fde68a;
+      color: #78350f;
+    }
+    .check-row.indigo {
+      background: var(--indigo-soft);
+      border-color: #c7d2fe;
+      color: #1e1b4b;
+    }
+    .meta-footer {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: grid;
+      gap: 12px;
+    }
+    .meta-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    @media print {
+      body { padding: 0; background: #fff; }
+      .toolbar-actions { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>أمر الاعتماد الموحّد للمدير المالي — مرحلة الاختبار التشغيلي الأوسع (IFMS SIT/UAT) + قاعدة الترحيل الضريبي (TAX-001)</h1>
+      <p>
+        مرجع الاعتماد: <strong>CFO-SIT-UAT-ORDER-2026-12-29</strong> •
+        قاعدة الضرائب: <strong>TAX-001</strong> •
+        سجل الاعتماد التصميمي: <strong>IFMS-CDA-2026-12-28-v1.0</strong> •
+        إغلاق الأصول: <strong>CFO-FA-001-2026-12-29</strong> •
+        محفوظ تلقائياً في <code>localStorage</code> مع إمكانية التعديل وإضافة الملاحظات وتصدير التقرير.
+      </p>
+      <div class="badges">
+        <span class="badge" style="background:rgba(245,158,11,0.28);border-color:rgba(251,191,36,0.65);color:#fef3c7;">PILOT / NON-STATUTORY</span>
+        <span class="badge locked">GL Posted = FALSE</span>
+        <span class="badge locked">407 COA UNCHANGED (ZERO ADDED/MODIFIED)</span>
+        <span class="badge locked">BUDGET_MODULE_ENABLED = FALSE</span>
+        <span class="badge locked">BUDGET_CONTROL_ENABLED = FALSE</span>
+        <span class="badge tax">TAX-001 ENFORCED (NON-POSTING)</span>
+        <span class="badge ok">ISOLATED SIT/UAT — CFO APPROVED</span>
+      </div>
+    </header>
+
+    <section class="pilot-banner" role="alert" aria-live="polite">
+      <div class="pilot-banner-head">
+        <span>⚠ تنبيه وضع التشغيل التجريبي الميداني</span>
+        <span class="pilot-pill">PILOT / NON-STATUTORY</span>
+      </div>
+      <p>
+        المخرجات والتقارير الحالية مخصّصة للاختبار التجريبي الميداني فقط، وليست اعتماداً رسمياً أو إقراراً ضريبياً ولا قوائم مالية قانونية.
+      </p>
+      <small>
+        القيود الإلزامية سارية بلا تغيير: <code>GL Posted = FALSE</code> • شجرة الـ 407 حسابات دون تعديل • الموازنة معطّلة بالكامل • استمرار إغلاق <code>110104</code> • الحفاظ التام على قواعد <code>TAX-001</code> و<code>BANK-002</code> و<code>WHT</code>.
+      </small>
+    </section>
+
+    <section class="guardrails">
+      <strong>القيود الثابتة الإلزامية (غير قابلة للتجاوز):</strong>
+      صفر ترحيل حي على الدفاتر (<code>GL Posted = FALSE</code>) • عدم تعديل أو إضافة أي حساب إلى شجرة الـ <strong>407</strong> حسابات المعتمدة (<code>01_COA_Master_Current.xlsx</code>) • تعطيل الموازنة بالكامل (<code>BUDGET_MODULE_ENABLED=FALSE</code> / <code>BUDGET_CONTROL_ENABLED=FALSE</code> / <code>BUDGET_PLANNING_MODE=DISABLED</code>) • إغلاق الترحيل على <code>110104</code> وباقي الحسابات المحمية بقواعد <code>W-01..W-06</code>.
+    </section>
+
+    <section class="toolbar">
+      <div class="save-status" id="saveStatus">جاري تحميل القيم المعتمدة من المدير المالي...</div>
+      <div class="toolbar-actions">
+        <button type="button" class="primary" id="btnSave">حفظ في localStorage</button>
+        <button type="button" class="indigo" id="btnExportReport">تصدير التقرير (.md)</button>
+        <button type="button" id="btnExport">تصدير البيانات (.json)</button>
+        <button type="button" class="secondary" id="btnPrint">طباعة / حفظ PDF</button>
+        <button type="button" id="btnReset">استعادة القرارات المبدئية</button>
+      </div>
+    </section>
+
+    <div class="section-banner">
+      <h2>أولاً: قرارات قائمة التحقق المالية المعتمدة (البنود الستة)</h2>
+      <span>CFO-SIT-UAT-ORDER-2026-12-29 • القيم المبدئية محفوظة في localStorage</span>
+    </div>
+
+    <main class="grid" id="checklistGrid">
+      <!-- 1. VAT -->
+      <article class="card">
+        <div class="card-head">
+          <h3 class="card-title">1. ضريبة القيمة المضافة (VAT)</h3>
+          <span class="codes">220401 / 12060701</span>
+        </div>
+        <p class="accounts-desc">
+          <code>220401</code> ضريبة القيمة المضافة المستحقة • <code>12060701</code> ضريبة قيمة مضافة قابلة للخصم والاسترداد
+        </p>
+        <div>
+          <label class="field-label" for="vatDecision">القرار المعتمد في بيئة SIT/UAT</label>
+          <select id="vatDecision">
+            <option value="REVIEW_MODE_WITH_EXEMPT_CONTRACTS">مراجعة — مع استثناء العقود المعفاة لحين اعتماد المحاسب القانوني (المعتمد)</option>
+            <option value="STANDARD_14_PENDING_AUDITOR">تطبيق 14% تجريبياً بعد موافقة المحاسب القانوني</option>
+            <option value="HOLD_UNTIL_AUDITOR">تعليق كامل لحين خطاب المحاسب القانوني</option>
+          </select>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="vatExemptExcluded" checked />
+          <span>استثناء العقود المعفاة إن وُجدت لحين استكمال الاعتماد النهائي مع المحاسب القانوني</span>
+        </label>
+        <div>
+          <label class="field-label" for="vatNotes">ملاحظات المدير المالي / المحاسب القانوني</label>
+          <textarea id="vatNotes"></textarea>
+        </div>
+      </article>
+
+      <!-- 2. WHT -->
+      <article class="card">
+        <div class="card-head">
+          <h3 class="card-title">2. الخصم والتحصيل (WHT)</h3>
+          <span class="codes">220402 / 12060702</span>
+        </div>
+        <p class="accounts-desc">
+          <code>220402</code> ضرائب الخصم والتحصيل المستحقة • <code>12060702</code> ضرائب مخصومة من المنبع
+        </p>
+        <div>
+          <label class="field-label" for="whtDecision">القرار المعتمد في بيئة SIT/UAT</label>
+          <select id="whtDecision">
+            <option value="MANUAL_FOR_REVIEW_NO_AUTO_DEDUCTION">يدوي للمراجعة — منع أي استقطاع آلي غير مراجع على الموردين (المعتمد)</option>
+            <option value="HOLD_WHT">تعليق كامل لحين المراجعة الضريبية</option>
+          </select>
+        </div>
+        <label class="check-row warn">
+          <input type="checkbox" id="whtBlockAuto" checked />
+          <span>منع أي استقطاع آلي غير مراجع على الموردين (BLOCKED_AUTO_WHT_PROHIBITED)</span>
+        </label>
+        <div>
+          <label class="field-label" for="whtNotes">ملاحظات المراجعة</label>
+          <textarea id="whtNotes"></textarea>
+        </div>
+      </article>
+
+      <!-- 3. Active Banks & Treasuries -->
+      <article class="card">
+        <div class="card-head">
+          <h3 class="card-title">3. الحسابات البنكية الفعالة والخزائن</h3>
+          <span class="codes">12010201 / 12010202</span>
+        </div>
+        <p class="accounts-desc">
+          <code>12010201</code> بنوك محلية • <code>12010202</code> بنوك أجنبية • <code>12010101</code> خزينة القاهرة • <code>12010102</code> خزينة الإسكندرية
+        </p>
+        <div>
+          <label class="field-label" for="banksDecision">نطاق الحسابات البنكية والخزائن للاختبار</label>
+          <select id="banksDecision">
+            <option value="LOCAL_AND_FOREIGN_WITH_CAIRO_ALEX_TREASURIES">اعتماد الحسابات المحلية والأجنبية معاً + خزينتي القاهرة والإسكندرية (المعتمد)</option>
+            <option value="LOCAL_ONLY">الحسابات المحلية فقط</option>
+          </select>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="banksIncludeTreasuries" checked />
+          <span>تفعيل خزينة القاهرة (12010101) وخزينة الإسكندرية (12010102) ضمن نطاق الاختبار</span>
+        </label>
+        <div>
+          <label class="field-label" for="banksNotes">ملاحظات الخزينة والبنوك</label>
+          <textarea id="banksNotes"></textarea>
+        </div>
+      </article>
+
+      <!-- 4. FX & BANK-002 -->
+      <article class="card">
+        <div class="card-head">
+          <h3 class="card-title">4. سعر الصرف (FX) وعمولات البنك (BANK-002)</h3>
+          <span class="codes">12010202 / BANK-002</span>
+        </div>
+        <p class="accounts-desc">
+          <code>12010202</code> حسابات بنكية بالعملات الأجنبية • عمولات ومصاريف البنك <code>BANK-002</code>
+        </p>
+        <div>
+          <label class="field-label" for="fxDecision">مرجع سعر الصرف ووضع عمولات البنك</label>
+          <select id="fxDecision">
+            <option value="CBE_REF_PLUS_MANUAL_AND_BANK002_MANUAL">مرجع البنك المركزي + إتاحة الإدخال اليدوي | عمولات BANK-002 يدوية للمراجعة (المعتمد)</option>
+            <option value="CBE_STRICT_ONLY">مرجع البنك المركزي فقط بدون تعديل يدوي</option>
+          </select>
+        </div>
+        <label class="check-row warn">
+          <input type="checkbox" id="bank002ManualOnly" checked />
+          <span>إبقاء عمولات البنك (BANK-002) يدوية للمراجعة ومنع القيد الآلي</span>
+        </label>
+        <div>
+          <label class="field-label" for="fxNotes">ملاحظات سعر الصرف والعمولات</label>
+          <textarea id="fxNotes"></textarea>
+        </div>
+      </article>
+
+      <!-- 5. Lab Equipment Useful Life -->
+      <article class="card">
+        <div class="card-head">
+          <h3 class="card-title">5. العمر الإنتاجي لمعدات المعامل (FA-001)</h3>
+          <span class="codes">110103 / 11019008 / 550107</span>
+        </div>
+        <p class="accounts-desc">
+          <code>110103</code> الآلات والمعدات • <code>11019008</code> مجمع إهلاك معدات المعامل • <code>550107</code> إهلاك معدات المعامل
+        </p>
+        <div>
+          <label class="field-label" for="labLifeMonths">العمر الإنتاجي القياسي للاختبار (بالأشهر)</label>
+          <input type="number" id="labLifeMonths" min="12" max="240" step="12" value="60" />
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="labLifeLockedStandard" checked />
+          <span>تثبيت (60 شهراً / 5 سنوات) كإطار قياسي للاختبار دون تعديل دليل الـ 407 حسابات</span>
+        </label>
+        <div>
+          <label class="field-label" for="labLifeNotes">ملاحظات الإهلاك والأصول</label>
+          <textarea id="labLifeNotes"></textarea>
+        </div>
+      </article>
+
+      <!-- 6. CapEx Threshold & Vehicles 110104 -->
+      <article class="card">
+        <div class="card-head">
+          <h3 class="card-title">6. الحد الأدنى للرسملة والسيارات</h3>
+          <span class="codes">110104 (CLOSED / HOLD)</span>
+        </div>
+        <p class="accounts-desc">
+          <code>110104</code> السيارات ووسائل النقل (غير قابل للترحيل W-02/W-06) + الأصول الإضافية بقائمة الجرد
+        </p>
+        <div>
+          <label class="field-label" for="vehiclesDecision">حالة الحد الأدنى للرسملة والسيارات</label>
+          <select id="vehiclesDecision">
+            <option value="DEFERRED_FOR_INVENTORY_POSTING_CLOSED">مؤجل للحصر — إغلاق الترحيل على 110104 والأصول الإضافية حتى اكتمال الجرد الفعلي (المعتمد)</option>
+            <option value="INVENTORY_IN_PROGRESS">الجرد الفعلي جارٍ — الترحيل ما زال مغلقاً</option>
+          </select>
+        </div>
+        <label class="check-row warn">
+          <input type="checkbox" id="vehiclesPostingClosed" checked />
+          <span>إغلاق الترحيل على 110104 والأصول الإضافية حتى اكتمال الجرد الفعلي</span>
+        </label>
+        <div>
+          <label class="field-label" for="vehiclesNotes">ملاحظات الجرد والرسملة</label>
+          <textarea id="vehiclesNotes"></textarea>
+        </div>
+      </article>
+    </main>
+
+    <!-- PART II: TAX-001 -->
+    <div class="section-banner tax">
+      <h2>ثانياً: قاعدة الترحيل الضريبي المختصرة (TAX-001)</h2>
+      <span>محاكاة ورقابة قبل الترحيل فقط • GL Posted = FALSE</span>
+    </div>
+
+    <section class="grid-3" id="tax001Grid">
+      <!-- TAX-001-VAT -->
+      <article class="card tax-card">
+        <div class="card-head">
+          <h3 class="card-title">1. ضريبة القيمة المضافة (TAX-001)</h3>
+          <span class="codes tax-code">220401 / 12060701 / 110103</span>
+        </div>
+        <label class="check-row indigo">
+          <input type="checkbox" id="tax001VatLineSeparation" checked />
+          <span><strong>الفصل الإلزامي للبنود:</strong> لا يُدمج البند الخاضع (14%) مع المعفى/المستثنى في سطر فاتورة واحد؛ كود ضريبي مستقل لكل بند (توريد/تأجير معمل مقابل خدمة تعليمية أو صيانة).</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="tax001InputVatThreeConditions" checked />
+          <span><strong>شروط قبول ضريبة المدخلات (12060701):</strong> فاتورة إلكترونية/ضريبية مستوفية باسم المنشأة ورقمها الضريبي + إثبات السداد/التسوية + ارتباط الشراء بنشاط خاضع.</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="tax001IsolateFixedAsset110103" checked />
+          <span><strong>فصل الأصول الثابتة:</strong> عزل ضريبة معدات المعامل (110103) عن ضريبة التشغيل اليومي في تقارير المشتريات لتسهيل فحص الاسترداد.</span>
+        </label>
+        <div>
+          <label class="field-label" for="tax001VatNotes">ملاحظات قاعدة VAT (TAX-001)</label>
+          <textarea id="tax001VatNotes"></textarea>
+        </div>
+      </article>
+
+      <!-- TAX-001-WHT -->
+      <article class="card tax-card">
+        <div class="card-head">
+          <h3 class="card-title">2. الخصم والتحصيل والعقود المختلطة (TAX-001)</h3>
+          <span class="codes tax-code">220402 / 12060702</span>
+        </div>
+        <label class="check-row warn">
+          <input type="checkbox" id="tax001WhtManualPhase1" checked />
+          <span><strong>المسار المعتمد:</strong> يدوي للمراجعة قبل الترحيل مع منع الاستقطاع الآلي في المرحلة الأولى.</span>
+        </label>
+        <label class="check-row indigo">
+          <input type="checkbox" id="tax001WhtMixedSplitOrLegal" checked />
+          <span><strong>العقود المختلطة (توريد + تركيب/تشغيل):</strong> فصل الوعاء الخاضع للخصم بحسب قيمة كل مكون في العقد أو الفاتورة؛ وفي حال تعذّر الفصل يُحال البند للمراجعة القانونية قبل أي ترحيل.</span>
+        </label>
+        <div>
+          <label class="field-label" for="tax001WhtNotes">ملاحظات قاعدة WHT والعقود المختلطة</label>
+          <textarea id="tax001WhtNotes"></textarea>
+        </div>
+      </article>
+
+      <!-- TAX-001-RECON -->
+      <article class="card tax-card">
+        <div class="card-head">
+          <h3 class="card-title">3. ضابط المطابقة الشهرية قبل إقفال الشهر</h3>
+          <span class="codes tax-code">PRE-CLOSE TAX GATE</span>
+        </div>
+        <label class="check-row indigo">
+          <input type="checkbox" id="tax001MonthlyVatRecon" checked />
+          <span><strong>مطابقة القيمة المضافة:</strong> مطابقة إلزامية قبل إقفال الشهر بين أرصدة (220401 / 12060701) وإقرار القيمة المضافة.</span>
+        </label>
+        <label class="check-row indigo">
+          <input type="checkbox" id="tax001MonthlyWhtRecon" checked />
+          <span><strong>مطابقة الخصم والتحصيل:</strong> مطابقة إلزامية بين أرصدة (220402 / 12060702) ونماذج/شهادات الخصم والتحصيل المسلّمة والمستلمة.</span>
+        </label>
+        <label class="check-row warn">
+          <input type="checkbox" id="tax001DocumentTimingDiff" checked />
+          <span><strong>الفروق الزمنية:</strong> توثيق أي فرق زمني كبند تسوية مستقل قبل السماح بإغلاق الشهر.</span>
+        </label>
+        <div>
+          <label class="field-label" for="tax001ReconNotes">ملاحظات المطابقة الشهرية والفروق الزمنية</label>
+          <textarea id="tax001ReconNotes"></textarea>
+        </div>
+      </article>
+    </section>
+
+    <section class="meta-footer">
+      <div class="meta-row">
+        <div>
+          <label class="field-label" for="cfoSignerName">اسم المعتمد (المدير المالي)</label>
+          <input type="text" id="cfoSignerName" />
+        </div>
+        <div>
+          <label class="field-label" for="approvalDate">تاريخ الاعتماد</label>
+          <input type="text" id="approvalDate" />
+        </div>
+        <div>
+          <label class="field-label" for="orderRef">رقم أمر الاعتماد الموحّد</label>
+          <input type="text" id="orderRef" readonly />
+        </div>
+      </div>
+      <div>
+        <label class="field-label" for="generalNotes">ملاحظات تنفيذية عامة لمرحلة الاختبار التشغيلي الأوسع (SIT/UAT المعزولة + TAX-001)</label>
+        <textarea id="generalNotes"></textarea>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "ifms_cfo_sit_uat_approval_v1";
+
+      const CFO_DEFAULTS = {
+        orderRef: "CFO-SIT-UAT-ORDER-2026-12-29",
+        taxRuleRef: "TAX-001",
+        fieldPilotMode: "PILOT / NON-STATUTORY",
+        nonStatutoryNotice: "المخرجات والتقارير الحالية مخصّصة للاختبار التجريبي الميداني فقط (PILOT / NON-STATUTORY)، وليست اعتماداً رسمياً أو إقراراً ضريبياً.",
+        approvalDate: "2026-12-29",
+        cfoSignerName: "المدير المالي (CFO)",
+        invariants: {
+          glPosted: false,
+          coa407Unchanged: true,
+          budgetModuleEnabled: false,
+          budgetControlEnabled: false,
+          budgetPlanningMode: "DISABLED"
+        },
+        // Part I: 6 Financial Checklist Decisions
+        vatDecision: "REVIEW_MODE_WITH_EXEMPT_CONTRACTS",
+        vatExemptExcluded: true,
+        vatNotes: "إبقاء الفوترة على وضع (مراجعة) لحسابي 220401 و12060701 مع استثناء العقود المعفاة إن وُجدت لحين استكمال الاعتماد النهائي مع المحاسب القانوني.",
+        whtDecision: "MANUAL_FOR_REVIEW_NO_AUTO_DEDUCTION",
+        whtBlockAuto: true,
+        whtNotes: "اعتماد المسار (يدوي للمراجعة) لحسابي 220402 و12060702 ومنع أي استقطاع آلي غير مراجع على الموردين.",
+        banksDecision: "LOCAL_AND_FOREIGN_WITH_CAIRO_ALEX_TREASURIES",
+        banksIncludeTreasuries: true,
+        banksNotes: "اعتماد الحسابات المحلية (12010201) والأجنبية (12010202) معاً مع خزينة القاهرة (12010101) وخزينة الإسكندرية (12010102) ضمن نطاق الاختبار.",
+        fxDecision: "CBE_REF_PLUS_MANUAL_AND_BANK002_MANUAL",
+        bank002ManualOnly: true,
+        fxNotes: "اعتماد مرجع سعر البنك المركزي على 12010202 مع إتاحة الإدخال اليدوي، وإبقاء عمولات البنك (BANK-002) يدوية للمراجعة.",
+        labLifeMonths: 60,
+        labLifeLockedStandard: true,
+        labLifeNotes: "تثبيت 60 شهراً (5 سنوات) كإطار قياسي للاختبار على 110103 مع مجمع الإهلاك 11019008 ومصروف الإهلاك 550107.",
+        vehiclesDecision: "DEFERRED_FOR_INVENTORY_POSTING_CLOSED",
+        vehiclesPostingClosed: true,
+        vehiclesNotes: "إبقاء الحد الأدنى للرسملة والسيارات (110104) مؤجل للحصر مع إغلاق الترحيل على 110104 والأصول الإضافية حتى اكتمال الجرد الفعلي.",
+        // Part II: TAX-001 Concise Tax Posting & Monthly Reconciliation Rule
+        tax001VatLineSeparation: true,
+        tax001InputVatThreeConditions: true,
+        tax001IsolateFixedAsset110103: true,
+        tax001VatNotes: "الفصل الإلزامي بين البنود الخاضعة 14% والمعفاة في أسطر الفاتورة، تطبيق شروط 12060701 الثلاثة، وعزل ضريبة معدات المعامل (110103) عن ضريبة التشغيل اليومي.",
+        tax001WhtManualPhase1: true,
+        tax001WhtMixedSplitOrLegal: true,
+        tax001WhtNotes: "الخصم والتحصيل يدوي للمراجعة فقط؛ في العقود المختلطة يُفصل الوعاء بحسب كل مكون وإلا يُحال البند للمراجعة القانونية قبل أي ترحيل.",
+        tax001MonthlyVatRecon: true,
+        tax001MonthlyWhtRecon: true,
+        tax001DocumentTimingDiff: true,
+        tax001ReconNotes: "مطابقة إلزامية قبل إقفال الشهر بين 220401/12060701 وإقرار القيمة المضافة، وبين 220402/12060702 ونماذج/شهادات الخصم والتحصيل مع توثيق أي فرق زمني كبند تسوية مستقل.",
+        generalNotes: "تطبق جميع بنود أمر الاعتماد الموحّد وقاعدة TAX-001 داخل بيئة SIT/UAT المعزولة فقط (GL Posted = FALSE) دون تعديل شجرة الـ 407 حسابات ومع بقاء الموازنة معطلة بالكامل.",
+        savedAt: "2026-12-29T12:15:00Z"
+      };
+
+      const FIELD_IDS = [
+        "vatDecision", "vatExemptExcluded", "vatNotes",
+        "whtDecision", "whtBlockAuto", "whtNotes",
+        "banksDecision", "banksIncludeTreasuries", "banksNotes",
+        "fxDecision", "bank002ManualOnly", "fxNotes",
+        "labLifeMonths", "labLifeLockedStandard", "labLifeNotes",
+        "vehiclesDecision", "vehiclesPostingClosed", "vehiclesNotes",
+        "tax001VatLineSeparation", "tax001InputVatThreeConditions", "tax001IsolateFixedAsset110103", "tax001VatNotes",
+        "tax001WhtManualPhase1", "tax001WhtMixedSplitOrLegal", "tax001WhtNotes",
+        "tax001MonthlyVatRecon", "tax001MonthlyWhtRecon", "tax001DocumentTimingDiff", "tax001ReconNotes",
+        "cfoSignerName", "approvalDate", "orderRef", "generalNotes"
+      ];
+
+      function readFormState() {
+        const state = Object.assign({}, CFO_DEFAULTS, {
+          taxRuleRef: "TAX-001",
+          fieldPilotMode: "PILOT / NON-STATUTORY",
+          nonStatutoryNotice: CFO_DEFAULTS.nonStatutoryNotice,
+          invariants: CFO_DEFAULTS.invariants
+        });
+        FIELD_IDS.forEach(function (id) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (el.type === "checkbox") state[id] = Boolean(el.checked);
+          else if (el.type === "number") state[id] = Number(el.value) || 60;
+          else state[id] = el.value;
+        });
+        state.savedAt = new Date().toISOString();
+        return state;
+      }
+
+      function applyStateToForm(state) {
+        FIELD_IDS.forEach(function (id) {
+          const el = document.getElementById(id);
+          if (!el || state[id] === undefined) return;
+          if (el.type === "checkbox") el.checked = Boolean(state[id]);
+          else el.value = String(state[id]);
+        });
+      }
+
+      function setStatus(msg) {
+        const el = document.getElementById("saveStatus");
+        if (el) el.textContent = msg;
+      }
+
+      function persistState(manual) {
+        const state = readFormState();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          setStatus(
+            (manual ? "تم الحفظ بنجاح في localStorage — " : "محفوظ تلقائياً في localStorage — ") +
+            new Date().toLocaleString("ar-EG")
+          );
+        } catch (err) {
+          setStatus("تعذر الوصول إلى localStorage؛ تم الاحتفاظ بالقيم في الجلسة الحالية.");
+        }
+      }
+
+      function loadInitialState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            const merged = Object.assign({}, CFO_DEFAULTS, parsed, {
+              taxRuleRef: "TAX-001",
+              fieldPilotMode: "PILOT / NON-STATUTORY",
+              nonStatutoryNotice: CFO_DEFAULTS.nonStatutoryNotice,
+              invariants: CFO_DEFAULTS.invariants
+            });
+            applyStateToForm(merged);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+            setStatus("تم تحميل القيم المحفوظة من localStorage (مرجع CFO-SIT-UAT-ORDER-2026-12-29 + TAX-001).");
+            return;
+          }
+        } catch (err) {
+          // fall back to CFO defaults
+        }
+        applyStateToForm(CFO_DEFAULTS);
+        persistState(false);
+        setStatus("تم تهيئة وحفظ قرارات المدير المالي الموحّدة + TAX-001 في localStorage (جاهز للتعديل والتصدير).");
+      }
+
+      function yesNo(flag) {
+        return flag ? "نعم (مفعّل)" : "لا (غير مفعّل)";
+      }
+
+      function buildMarkdownReport(state) {
+        return [
+          "# تقرير أمر الاعتماد الموحّد للمدير المالي — IFMS SIT/UAT + قاعدة TAX-001",
+          "",
+          "> **تنبيه وضع التشغيل التجريبي الميداني (`PILOT / NON-STATUTORY`):** المخرجات والتقارير الحالية مخصّصة للاختبار التجريبي الميداني فقط، وليست اعتماداً رسمياً أو إقراراً ضريبياً.",
+          "",
+          "- **وضع التشغيل:** `" + state.fieldPilotMode + "`",
+          "- **مرجع الاعتماد:** `" + state.orderRef + "`",
+          "- **قاعدة الترحيل الضريبي:** `" + state.taxRuleRef + "`",
+          "- **المعتمد:** " + state.cfoSignerName,
+          "- **تاريخ الاعتماد:** " + state.approvalDate,
+          "- **آخر حفظ:** `" + state.savedAt + "`",
+          "",
+          "## القيود الثابتة الإلزامية (غير قابلة للتجاوز)",
+          "- `GL Posted = FALSE` (صفر ترحيل حي على الدفاتر)",
+          "- شجرة الـ `407` حسابات المعتمدة (`01_COA_Master_Current.xlsx`): **بدون أي تعديل أو إضافة**",
+          "- الموازنة: `BUDGET_MODULE_ENABLED = FALSE` | `BUDGET_CONTROL_ENABLED = FALSE` | `BUDGET_PLANNING_MODE = DISABLED`",
+          "",
+          "## أولاً: قرارات قائمة التحقق المالية (البنود الستة)",
+          "1. **ضريبة القيمة المضافة (`220401` / `12060701`):** `" + state.vatDecision + "` | استثناء العقود المعفاة: " + yesNo(state.vatExemptExcluded) + " — " + state.vatNotes,
+          "2. **الخصم والتحصيل (`220402` / `12060702`):** `" + state.whtDecision + "` | منع الاستقطاع الآلي: " + yesNo(state.whtBlockAuto) + " — " + state.whtNotes,
+          "3. **الحسابات البنكية والخزائن (`12010201` / `12010202` / `12010101` / `12010102`):** `" + state.banksDecision + "` | تفعيل الخزائن: " + yesNo(state.banksIncludeTreasuries) + " — " + state.banksNotes,
+          "4. **سعر الصرف وعمولات البنك (`12010202` / `BANK-002`):** `" + state.fxDecision + "` | عمولات BANK-002 يدوية: " + yesNo(state.bank002ManualOnly) + " — " + state.fxNotes,
+          "5. **العمر الإنتاجي لمعدات المعامل (`110103` / `11019008` / `550107`):** `" + state.labLifeMonths + "` شهراً | تثبيت المعيار: " + yesNo(state.labLifeLockedStandard) + " — " + state.labLifeNotes,
+          "6. **الحد الأدنى للرسملة والسيارات (`110104`):** `" + state.vehiclesDecision + "` | إغلاق الترحيل على 110104: " + yesNo(state.vehiclesPostingClosed) + " — " + state.vehiclesNotes,
+          "",
+          "## ثانياً: قاعدة الترحيل الضريبي المختصرة (`TAX-001`)",
+          "1. **ضريبة القيمة المضافة (`220401` / `12060701`):**",
+          "   - الفصل الإلزامي للبنود الخاضعة (14%) عن المعفاة في أسطر الفاتورة: " + yesNo(state.tax001VatLineSeparation),
+          "   - شروط قبول ضريبة المدخلات (`12060701` — فاتورة ضريبية/إلكترونية + إثبات سداد + ارتباط بنشاط خاضع): " + yesNo(state.tax001InputVatThreeConditions),
+          "   - عزل ضريبة معدات المعامل (`110103`) عن ضريبة التشغيل اليومي: " + yesNo(state.tax001IsolateFixedAsset110103),
+          "   - ملاحظات: " + state.tax001VatNotes,
+          "2. **الخصم والتحصيل (`220402` / `12060702`):**",
+          "   - مسار يدوي للمراجعة فقط ومنع الاستقطاع الآلي بالمرحلة الأولى: " + yesNo(state.tax001WhtManualPhase1),
+          "   - فصل وعاء العقود المختلطة أو الإحالة للمراجعة القانونية قبل أي ترحيل: " + yesNo(state.tax001WhtMixedSplitOrLegal),
+          "   - ملاحظات: " + state.tax001WhtNotes,
+          "3. **ضابط المطابقة الشهرية قبل إقفال الشهر:**",
+          "   - مطابقة (`220401` / `12060701`) مع إقرار القيمة المضافة: " + yesNo(state.tax001MonthlyVatRecon),
+          "   - مطابقة (`220402` / `12060702`) مع نماذج وشهادات الخصم والتحصيل: " + yesNo(state.tax001MonthlyWhtRecon),
+          "   - توثيق أي فرق زمني كبند تسوية مستقل: " + yesNo(state.tax001DocumentTimingDiff),
+          "   - ملاحظات: " + state.tax001ReconNotes,
+          "",
+          "## ملاحظات عامة",
+          state.generalNotes,
+          ""
+        ].join("\n");
+      }
+
+      function triggerDownload(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      FIELD_IDS.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (!el || el.readOnly) return;
+        el.addEventListener("change", function () { persistState(false); });
+        el.addEventListener("input", function () { persistState(false); });
+      });
+
+      document.getElementById("btnSave").addEventListener("click", function () {
+        persistState(true);
+      });
+
+      document.getElementById("btnReset").addEventListener("click", function () {
+        applyStateToForm(CFO_DEFAULTS);
+        persistState(true);
+        setStatus("تمت استعادة القرارات الموحّدة + قاعدة TAX-001 وحفظها في localStorage.");
+      });
+
+      document.getElementById("btnPrint").addEventListener("click", function () {
+        window.print();
+      });
+
+      document.getElementById("btnExport").addEventListener("click", function () {
+        const state = readFormState();
+        triggerDownload(
+          "IFMS_CFO_Unified_Approval_" + (state.approvalDate || "2026-12-29") + ".json",
+          JSON.stringify(state, null, 2),
+          "application/json;charset=utf-8"
+        );
+      });
+
+      document.getElementById("btnExportReport").addEventListener("click", function () {
+        const state = readFormState();
+        triggerDownload(
+          "IFMS_CFO_Unified_Approval_Report_" + (state.approvalDate || "2026-12-29") + ".md",
+          buildMarkdownReport(state),
+          "text/markdown;charset=utf-8"
+        );
+      });
+
+      loadInitialState();
+    })();
+  </script>
+</body>
+</html>

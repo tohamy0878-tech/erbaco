@@ -1371,6 +1371,7 @@ export function isValidAcademicYearCode(code: string): boolean {
 }
 
 export interface ActivityDimensionCheckInput {
+  account_code?: string | null;
   cost_center_code?: string | null;
   activity_code?: string | null;
   school_code?: string | null;
@@ -1387,6 +1388,15 @@ export interface ActivityDimensionCheckInput {
   is_registered_project?: boolean;
 }
 
+export const IFMS_ACTIVITY_ACCOUNT_CLASS_WHITELIST = {
+  always_allowed_prefixes: ["4", "5"] as const,
+  wip_account_code: "120403" as const,
+  wip_allowed_activity_code: "202" as const,
+  entitlement_exact_accounts: ["110109", "110201"] as const,
+  entitlement_cip_detail_prefix: "1103" as const,
+  blocked_cip_parent_accounts: ["1103", "110301", "110302"] as const,
+} as const;
+
 export interface ActivityDimensionCheckResult {
   valid: boolean;
   errors_ar: string[];
@@ -1397,7 +1407,11 @@ export interface ActivityDimensionCheckResult {
 
 /**
  * Validates analytical dimension combinations strictly against the approved
- * IFMS Reference PDF (17-Dec-2026) and F13 Rev7/Rev7.1 (OD-01–OD-07).
+ * IFMS Reference PDF (17-Dec-2026) and F13 Rev7/Rev7.1 (OD-01–OD-07),
+ * including:
+ *   1. Account-class guard for Activities 101–404 (4xxx/5xxx + explicit whitelist only).
+ *   2. Rejection of any Activity without an executing Cost Center (01–04).
+ *   3. Hard blocking enforcement of OD-02 (Academic Year prohibited on 401–404).
  */
 export function validateIfmsActivityDimensions(
   input: ActivityDimensionCheckInput
@@ -1407,12 +1421,35 @@ export function validateIfmsActivityDimensions(
   const warnings_ar: string[] = [];
   const warnings_en: string[] = [];
 
-  const cc = getIfmsCostCenterByCode(input.cost_center_code);
-  const act = getIfmsActivityByCode(input.activity_code);
+  const rawCc = input.cost_center_code?.trim() ?? "";
+  const rawAct = input.activity_code?.trim() ?? "";
+  const rawAccount = input.account_code?.trim() ?? "";
 
-  if (input.activity_code && !act) {
-    errors_ar.push(`كود النشاط (${input.activity_code}) غير موجود ضمن الأنشطة الـ 17 المعتمدة.`);
-    errors_en.push(`Activity code (${input.activity_code}) is not among the 17 approved activities.`);
+  const cc = getIfmsCostCenterByCode(rawCc || null);
+  const act = getIfmsActivityByCode(rawAct || null);
+
+  if (rawCc && !cc) {
+    errors_ar.push(
+      `كود مركز التكلفة (${rawCc}) غير موجود ضمن مراكز التكلفة العشرة المعتمدة (01–10).`
+    );
+    errors_en.push(
+      `Cost Center code (${rawCc}) is not among the 10 approved Cost Centers (01–10).`
+    );
+  }
+
+  if (rawAct && !act) {
+    errors_ar.push(`كود النشاط (${rawAct}) غير موجود ضمن الأنشطة الـ 17 المعتمدة.`);
+    errors_en.push(`Activity code (${rawAct}) is not among the 17 approved activities.`);
+  }
+
+  // Guard #2: Reject Activity whenever cost_center_code is empty / null
+  if (rawAct && !rawCc) {
+    errors_ar.push(
+      `مخالف لقاعدة ارتباط النشاط بمركز التكلفة: يُمنع إدخال النشاط (${rawAct}) دون تحديد مركز التكلفة التنفيذي المرتبط به (01–04).`
+    );
+    errors_en.push(
+      `Missing Cost Center Violation: Activity (${rawAct}) cannot be posted without specifying its executing Cost Center (01–04).`
+    );
   }
 
   if (cc && !cc.has_activities && act) {
@@ -1431,6 +1468,47 @@ export function validateIfmsActivityDimensions(
     errors_en.push(
       `Activity ${act.code} (${act.name_en}) belongs to Cost Center ${act.cost_center_code}, not ${cc.code}.`
     );
+  }
+
+  // Guard #1: Account-Class Activity Guard (101–404 restricted to 4xxx/5xxx + explicit whitelist only)
+  if (act && rawAccount) {
+    const isRevOrExp = rawAccount.startsWith("4") || rawAccount.startsWith("5");
+    if (!isRevOrExp) {
+      if (rawAccount === IFMS_ACTIVITY_ACCOUNT_CLASS_WHITELIST.wip_account_code) {
+        if (act.code !== IFMS_ACTIVITY_ACCOUNT_CLASS_WHITELIST.wip_allowed_activity_code) {
+          errors_ar.push(
+            `مخالف لحاجز فئة الحساب (120403 WIP): يُسمح بربط الحساب 120403 حصراً بالنشاط 202 (الإنتاج — مركز 02) وليس بالنشاط ${act.code}.`
+          );
+          errors_en.push(
+            `Account-Class Guard Violation (120403 WIP): Account 120403 is strictly restricted to Activity 202 (Production — CC 02), not Activity ${act.code}.`
+          );
+        }
+      } else if (
+        (IFMS_ACTIVITY_ACCOUNT_CLASS_WHITELIST.blocked_cip_parent_accounts as readonly string[]).includes(
+          rawAccount
+        )
+      ) {
+        errors_ar.push(
+          `مخالف لحاجز فئة الحساب (W-02/W-06): الحساب ${rawAccount} حساب أب غير قابل للترحيل ضمن 1103؛ يُسمح بالربط فقط على حسابات 1103* التفصيلية المعتمدة.`
+        );
+        errors_en.push(
+          `Account-Class Guard Violation (W-02/W-06): ${rawAccount} is a non-postable parent CIP account; only approved detail 1103* accounts are permitted.`
+        );
+      } else {
+        const isWhitelistedExact = (
+          IFMS_ACTIVITY_ACCOUNT_CLASS_WHITELIST.entitlement_exact_accounts as readonly string[]
+        ).includes(rawAccount);
+        const isWhitelistedCipDetail = /^1103\d{2,}$/.test(rawAccount);
+        if (!isWhitelistedExact && !isWhitelistedCipDetail) {
+          errors_ar.push(
+            `مخالف لحاجز فئة الحساب: يُمنع ربط النشاط ${act.code} (${act.name_ar}) بحساب (${rawAccount}) خارج فئتي الإيرادات والمصروفات (4xxx/5xxx)؛ الاستثناءات البيضاء المعتمدة محصورة في 120403 (مع النشاط 202 فقط)، و110109 و110201 وتفصيلي 1103* عند الاستحقاق المعتمد.`
+          );
+          errors_en.push(
+            `Account-Class Activity Guard Violation: Activity ${act.code} (${act.name_en}) cannot be linked to account (${rawAccount}) outside 4xxx/5xxx; approved whitelist exceptions are strictly 120403 (Activity 202 only), 110109, 110201, and detail 1103* upon approved entitlement.`
+          );
+        }
+      }
+    }
   }
 
   if (input.academic_year_code && !isValidAcademicYearCode(input.academic_year_code)) {
@@ -1460,12 +1538,13 @@ export function validateIfmsActivityDimensions(
         `OD-01 Violation: School Reference is Not Applicable for Activities 401–404; no School or dummy value permitted.`
       );
     }
+    // Guard #3: Upgraded OD-02 from warning to hard blocking error (valid = false)
     if (input.academic_year_code?.trim()) {
-      warnings_ar.push(
-        `تنبيه OD-02: السنة الدراسية غير مطلوبة كبعد إلزامي للأنشطة 401–404؛ لا يجوز فرضها أو استنتاجها تلقائياً.`
+      errors_ar.push(
+        `مخالف لقرار OD-02 (خطأ مانع): يُمنع ربط السنة الدراسية (${input.academic_year_code.trim()}) بالأنشطة 401–404 أو فرضها أو استنتاجها تلقائياً.`
       );
-      warnings_en.push(
-        `OD-02 Notice: Academic Year is Not Applicable as mandatory for Activities 401–404; do not infer or default.`
+      errors_en.push(
+        `OD-02 Blocking Violation: Academic Year (${input.academic_year_code.trim()}) is strictly prohibited on Activities 401–404; do not attach, infer, or default.`
       );
     }
     if (input.contract_code?.trim()) {
@@ -1590,4 +1669,80 @@ export function parseLineIfmsDimensions(
   }
 
   return parsed;
+}
+
+export interface JournalLineIfmsServerCheckInput {
+  lineNumber: number;
+  accountCode: string | null;
+  costCenterCode: string | null;
+  description?: string | null;
+  activityCode?: string | null;
+}
+
+export interface JournalLinesIfmsServerCheckResult {
+  valid: boolean;
+  failedLineNumber: number | null;
+  errors_ar: string[];
+  errors_en: string[];
+}
+
+/**
+ * Server-side IFMS validation bridge used by `createJournalEntryAction` to
+ * enforce Account-Class Activity Guard, Missing Cost Center Guard, and F13
+ * OD-01..OD-07 (including blocking OD-02) consistently with the UI workstation.
+ */
+export function validateJournalLinesIfmsDimensions(
+  lines: readonly JournalLineIfmsServerCheckInput[]
+): JournalLinesIfmsServerCheckResult {
+  for (const line of lines) {
+    const parsed = parseLineIfmsDimensions(line.description);
+    const effectiveActivity = line.activityCode?.trim() || parsed.activityCode || null;
+
+    const hasAnyIfmsDimension = Boolean(
+      effectiveActivity ||
+        line.costCenterCode?.trim() ||
+        parsed.schoolCode ||
+        parsed.academicYear ||
+        parsed.contractCode ||
+        parsed.courseCode ||
+        parsed.courseType ||
+        parsed.supportType ||
+        parsed.inspectionType ||
+        parsed.projectClassification ||
+        parsed.productSku
+    );
+
+    if (!hasAnyIfmsDimension) continue;
+
+    const check = validateIfmsActivityDimensions({
+      account_code: line.accountCode,
+      cost_center_code: line.costCenterCode,
+      activity_code: effectiveActivity,
+      school_code: parsed.schoolCode ?? null,
+      academic_year_code: parsed.academicYear ?? null,
+      contract_code: parsed.contractCode ?? null,
+      course_code: parsed.courseCode ?? null,
+      course_type_code: parsed.courseType ?? null,
+      support_type_code: parsed.supportType ?? null,
+      inspection_type_code: parsed.inspectionType ?? null,
+      project_classification_code: parsed.projectClassification ?? null,
+      product_sku: parsed.productSku ?? null,
+    });
+
+    if (!check.valid) {
+      return {
+        valid: false,
+        failedLineNumber: line.lineNumber,
+        errors_ar: check.errors_ar,
+        errors_en: check.errors_en,
+      };
+    }
+  }
+
+  return {
+    valid: true,
+    failedLineNumber: null,
+    errors_ar: [],
+    errors_en: [],
+  };
 }

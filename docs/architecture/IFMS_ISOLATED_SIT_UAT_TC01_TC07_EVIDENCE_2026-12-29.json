@@ -1,0 +1,163 @@
+{
+  "report_id": "IFMS-SIT-UAT-TC01-TC07-2026-12-29",
+  "order_ref": "CFO-SIT-UAT-ORDER-2026-12-29",
+  "tax_rule_ref": "TAX-001",
+  "field_pilot_mode": "PILOT / NON-STATUTORY",
+  "non_statutory_notice": "المخرجات والتقارير الحالية مخصّصة للاختبار التجريبي الميداني فقط (PILOT / NON-STATUTORY)، وليست اعتماداً رسمياً أو إقراراً ضريبياً.",
+  "execution_date": "2026-12-29",
+  "mode": "PILOT / NON-STATUTORY — ISOLATED SIT/UAT (GL Posted = FALSE)",
+  "invariants": {
+    "gl_posting_executed": false,
+    "base_coa_407_count": 407,
+    "base_coa_407_unchanged": true,
+    "budget_module_enabled": false,
+    "budget_control_enabled": false,
+    "budget_planning_mode": "DISABLED"
+  },
+  "financial_statements_snapshot": {
+    "trial_balance_balanced": true,
+    "trial_balance_ending_debit": "1767200.0000",
+    "trial_balance_ending_credit": "1767200.0000",
+    "income_statement_total_revenue": "220000.0000",
+    "income_statement_b2b_51020201_cogs": "117400.0000",
+    "income_statement_b2c_510201_cogs": "26200.0000",
+    "income_statement_net_profit": "12200.0000",
+    "balance_sheet_balanced": true,
+    "balance_sheet_total_assets": "1555200.0000",
+    "balance_sheet_total_liabilities_and_equity": "1555200.0000"
+  },
+  "test_cases_tc01_to_tc06": [
+    {
+      "test_id": "TC-01",
+      "status": "PASS",
+      "title_ar": "قاعدة TAX-001 — ضريبة القيمة المضافة (الفصل الإلزامي + شروط 12060701 + عزل 110103)",
+      "title_en": "TAX-001 VAT — Line Separation, 3 Input-VAT Conditions & 110103 FA Isolation",
+      "governing_accounts": [
+        "220401",
+        "12060701",
+        "110103"
+      ],
+      "governing_codes": [
+        "TAX-001",
+        "REVIEW_MODE",
+        "BLOCKED_TAX001_MIXED_LINE_SEPARATION",
+        "BLOCKED_TAX001_INPUT_VAT_INELIGIBLE",
+        "SIMULATED_TAX001_VAT_REVIEW_READY_NON_POSTING"
+      ],
+      "evidence_ar": "وضع مراجعة مع استثناء المعفى؛ رفض دمج 14% ومعفى في سطر واحد؛ رفض 12060701 عند نقص الفاتورة الضريبية/السداد؛ عزل ضريبة معمل 110103 (25,200.0000 = 14% × 180,000) في سلة FIXED_ASSET_LAB_110103 مع GL=FALSE.",
+      "evidence_en": "REVIEW_MODE with exempt contracts excluded; mixed 14%/exempt line blocked; incomplete 12060701 blocked; 110103 lab VAT (25,200.0000) isolated in FIXED_ASSET_LAB_110103 with GL=FALSE.",
+      "gl_posting_executed": false
+    },
+    {
+      "test_id": "TC-02",
+      "status": "PASS",
+      "title_ar": "قاعدة TAX-001 — الخصم والتحصيل (يدوي للمراجعة + العقود المختلطة والتصعيد القانوني)",
+      "title_en": "TAX-001 WHT — Manual Review Only & Mixed-Contract Split / Legal Escalation",
+      "governing_accounts": [
+        "220402",
+        "12060702"
+      ],
+      "governing_codes": [
+        "TAX-001",
+        "BLOCKED_AUTO_WHT_PROHIBITED",
+        "ESCALATED_TAX001_LEGAL_REVIEW_REQUIRED",
+        "SIMULATED_TAX001_WHT_MANUAL_REVIEW_NON_POSTING"
+      ],
+      "evidence_ar": "منع الاستقطاع الآلي غير المراجع على الموردين؛ تصعيد العقد المختلط غير القابل للفصل للمراجعة القانونية (requires_legal_review=true)؛ قبول العقد المفصول يدوياً (120,000 توريد + 30,000 تركيب) على 220402 مع GL=FALSE.",
+      "evidence_en": "Unreviewed auto-WHT blocked; inseparable mixed contract escalated to Legal Review; separated mixed contract (120k supply + 30k install) passed manual review on 220402 with GL=FALSE.",
+      "gl_posting_executed": false
+    },
+    {
+      "test_id": "TC-03",
+      "status": "PASS",
+      "title_ar": "الحسابات البنكية والخزائن وسعر الصرف (CBE + يدوي) وعمولات البنك (BANK-002)",
+      "title_en": "Active Banks & Treasuries, CBE FX + Manual Override & BANK-002 Charges",
+      "governing_accounts": [
+        "12010201",
+        "12010202",
+        "12010101",
+        "12010102",
+        "120102 (BLOCKED)"
+      ],
+      "governing_codes": [
+        "BANK-002",
+        "CENTRAL_BANK_OF_EGYPT",
+        "MANUAL_FOR_REVIEW",
+        "W-02",
+        "W-06"
+      ],
+      "evidence_ar": "تأكيد فاعلية وقابلية الترحيل للبنوك المحلية/الأجنبية وخزينتي القاهرة والإسكندرية مع استمرار حظر الأب 120102؛ تفعيل مرجع البنك المركزي مع الإدخال اليدوي؛ إبقاء BANK-002 يدوية للمراجعة ومنع القيد الآلي (GL=FALSE).",
+      "evidence_en": "Verified active/postable 12010201, 12010202, 12010101, 12010102 while parent 120102 stays blocked; CBE FX + manual override active; BANK-002 manual-for-review with auto-posting blocked.",
+      "gl_posting_executed": false
+    },
+    {
+      "test_id": "TC-04",
+      "status": "PASS",
+      "title_ar": "الأصول الثابتة FA-001 (إهلاك 110103 على 60 شهراً + أبعاد 101/104 + فصل البيع B2B/B2C)",
+      "title_en": "FA-001 Lab Equipment 60-Month Depreciation (110103) & B2B/B2C Resale Separation",
+      "governing_accounts": [
+        "110103",
+        "11019008",
+        "550107",
+        "120405",
+        "120404",
+        "51020201",
+        "510201"
+      ],
+      "governing_codes": [
+        "FA-001",
+        "CFO-FA-001-2026-12-29",
+        "BLOCKED_DIMENSION_VIOLATION",
+        "BLOCKED_CHANNEL_COGS_MISMATCH"
+      ],
+      "evidence_ar": "تثبيت 60 شهراً (180,000 ← 3,000/شهر نشاط 104 + 72,000 ← 1,200/شهر نشاط 101 = 4,200/شهر على 550107 / 11019008)؛ رفض نقص الأبعاد؛ منع إدراج البيع في 110103 وفصل تكلفة B2B (51020201) عن B2C (510201) عند POD فقط.",
+      "evidence_en": "60-month life locked (3,000 + 1,200 = 4,200/mo on 550107/11019008); missing Contract/School/AY blocked; resale blocked from 110103; B2B 51020201 vs B2C 510201 mismatch blocked.",
+      "gl_posting_executed": false
+    },
+    {
+      "test_id": "TC-05",
+      "status": "PASS",
+      "title_ar": "إغلاق 110104 والأصول الإضافية + ثوابت الـ 407 حسابات والموازنة المعطّلة",
+      "title_en": "110104 & Additional Assets Closure + 407 COA & Disabled Budget Invariants",
+      "governing_accounts": [
+        "110104 (CLOSED/HOLD)"
+      ],
+      "governing_codes": [
+        "DEFERRED_FOR_PHYSICAL_INVENTORY",
+        "W-02",
+        "W-06",
+        "BUDGET_MODULE_ENABLED=FALSE",
+        "BUDGET_CONTROL_ENABLED=FALSE"
+      ],
+      "evidence_ar": "تأكيد إغلاق الترحيل على 110104 (posting_allowed=false + رفض validatePilotAssetAssignment) وبقاء الأصول الإضافية بقائمة الحصر؛ شجرة الـ 407 حسابات دون أي تعديل؛ الموازنة معطّلة بالكامل (FALSE/DISABLED) وGL=FALSE.",
+      "evidence_en": "Confirmed 110104 closed/non-postable and additional assets held for inventory; 407 base COA untouched; Budget Module/Control OFF/DISABLED; GL=FALSE.",
+      "gl_posting_executed": false
+    },
+    {
+      "test_id": "TC-06",
+      "status": "PASS",
+      "title_ar": "بوابة إقفال الشهر الموحّدة (PAY-009 + INV-011 + مطابقة TAX-001 + توازن القوائم التجريبية)",
+      "title_en": "Composite Month-Close Gate (PAY-009 + INV-011 + TAX-001 Recon + Balanced Statements)",
+      "governing_accounts": [
+        "120403",
+        "OH_CLEARING_PENDING",
+        "220401",
+        "12060701",
+        "220402",
+        "12060702"
+      ],
+      "governing_codes": [
+        "BLOCKED_PERIOD_CLOSE_UNDISTRIBUTED_LABOR",
+        "EXCEPTION_APPROVED_BY_CFO_ESCALATION_NON_POSTING",
+        "READY_FOR_MONTH_CLOSE_100_PCT_DISTRIBUTED",
+        "BLOCKED_DISALLOWED_DRIVER_BASIS",
+        "BLOCKED_CFO_VARIANCE_REVIEW_REQUIRED",
+        "BLOCKED_TAX001_UNRECONCILED_MONTH_CLOSE",
+        "TAX001_RECONCILED_WITH_DOCUMENTED_TIMING_ITEM_NON_POSTING"
+      ],
+      "evidence_ar": "منع الإقفال عند عمالة غير موزّعة ثم الفتح بتصعيد CFO أو توزيع 100%؛ حظر نسبة المواد في INV-011 وفرض مراجعة CFO للفروق؛ منع الإقفال عند فرق ضريبي غير موثّق (1,500) والفتح بتوثيق البند الزمني؛ ميزان مراجعة متوازن (1,767,200) وصافي ربح (+12,200) ومركز مالي متوازن (1,555,200) بـ GL=FALSE.",
+      "evidence_en": "PAY-009 close block/escalation/100% verified; INV-011 materials % blocked & CFO variance review enforced; TAX-001 close block (1,500 diff) & documented timing pass verified; TB (1,767,200), P&L (+12,200), BS (1,555,200) balanced with GL=FALSE.",
+      "gl_posting_executed": false
+    }
+  ]
+}

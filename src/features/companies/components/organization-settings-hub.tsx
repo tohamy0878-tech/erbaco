@@ -43,6 +43,7 @@ import {
 } from "@/features/companies/actions";
 import type { ActiveCompanyWorkspaceData } from "@/features/companies/services/company-workspace-service";
 import type { ErpAuthSessionContext } from "@/features/auth/services/auth-service";
+import { IfmsReadinessGovernancePanel } from "@/features/companies/components/ifms-readiness-governance-panel";
 import { tryCreateSupabaseBrowserClient } from "@/lib/supabase/client";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -582,6 +583,14 @@ export function OrganizationSettingsHub({
               {locale === "ar"
                 ? "إعدادات النظام والعملات"
                 : "System & Currencies"}
+            </span>
+          </TabsTrigger>
+          <TabsTrigger value="ifms-governance" className="gap-1.5 text-xs">
+            <ShieldCheck className="h-3.5 w-3.5 text-orange-600" />
+            <span>
+              {locale === "ar"
+                ? "حوكمة وجاهزية IFMS (16 • 53 HOLD)"
+                : "IFMS Readiness & Governance (16 • 53 HOLD)"}
             </span>
           </TabsTrigger>
         </TabsList>
@@ -2113,6 +2122,13 @@ export function OrganizationSettingsHub({
               </CardContent>
             </Card>
           </div>
+        </TabsContent>
+
+        {/* ===================================================================
+            TAB 7: IFMS MODULE READINESS, BUDGET GOVERNANCE & HOLD REGISTER
+        =================================================================== */}
+        <TabsContent value="ifms-governance" className="space-y-6">
+          <IfmsReadinessGovernancePanel />
         </TabsContent>
       </Tabs>
     </div>
